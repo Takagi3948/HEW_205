@@ -40,6 +40,7 @@ SceneGame::SceneGame()
 
 SceneGame::~SceneGame()
 {
+
 	if (m_pGoal)
 	{
 		delete m_pGoal;

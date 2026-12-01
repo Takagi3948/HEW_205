@@ -1,31 +1,36 @@
-#ifndef __SCENE_GAME_H__
-#define __SCENE_GAME_H__
 
+#pragma once
 #include "Scene.h"
 #include "Camera.h"
 #include "Model.h"
 #include "SceneGame.h"
+#include "SceneGameover.h"
+#include "SceneResult.h"
+#include "SceneSelect.h"
+#include "SceneTitle.h"
 #include "Defines.h"
 
-enum SCENE {
+//シーンまとめ
+enum SCENE_LIST {
+	SCENE_NONE, //何もない
 	SCENE_TITLE,
 	SCENE_SELECT,
 	SCENE_GAME,
 	SCENE_RESULT,
+	SCENE_GAMEOVER,
+	SCENE_MAX
 };
 
-class CSceneManager
-{
-public:
-	CSceneManager();
-	~CSceneManager();
-	void Update();
-	void Draw();
+//プロトタイプ宣言
+//プロトタイプ宣言
+void InitSceneManager();
+void UninitSceneManager();
+void UpdateSceneManager();
+void DrawSceneManager();
 
-private:
+//シーンの変更
+void ChangeScene(SCENE_LIST nextscene);
 
 
 
-};
 
-#endif // __SCENE_GAME_H__
