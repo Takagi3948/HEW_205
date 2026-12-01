@@ -36,7 +36,7 @@ SceneGame::SceneGame()
 	//m_pFruit->SetGround(m_pGround);
 	m_pFruit->SetStand(m_pStand);
 	m_pCheckpoint = new Checkpoint();
-	m_pCheckpoint->SetPos(0.0f, 0.5f, 0.0f);
+	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
 
 }
 
@@ -124,13 +124,13 @@ void SceneGame::Draw()
 	ShaderList::SetProjection(m_pCamera->GetProjectionMatrix());
 
 	m_pStageManager->Draw();
-	//Geometory::DrawBox(); 
+	//Geometory::DrawBox();
 	m_pGoal->Draw();
 	m_pPlayerManager->Draw();
 	m_pStand->Draw();
 
 	m_pFruit->Draw();
-	//m_pCheckpoint->Draw();
+	m_pCheckpoint->Draw();
 }
 
 

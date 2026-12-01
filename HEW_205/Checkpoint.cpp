@@ -6,7 +6,7 @@
 
 Checkpoint::Checkpoint()
 	:m_pos{ 0.0,0.0f,0.0f }
-	,m_time(0)
+	,m_time(0.0f)
 {
 }
 
@@ -27,7 +27,7 @@ void Checkpoint::Draw()
 	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(m_time);
 	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(m_time);
 	DirectX::XMMATRIX R = Rx * Ry * Rz;
-	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f);
+	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(0.5f, 0.5f, 0.5f);
 	DirectX::XMMATRIX mat = S * R * T;
 
 	//ïœä∑çsóÒÇGPUÇ…ìnÇ∑ÇΩÇﬂÇÃëOèàóù

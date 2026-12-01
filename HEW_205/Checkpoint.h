@@ -4,7 +4,7 @@ class Checkpoint
 {
 public:
 	float m_pos[3];		//座標
-	int m_time;//中間地点のアニメーション
+	float m_time;//中間地点のアニメーション
 
 	Checkpoint();
 	~Checkpoint();
