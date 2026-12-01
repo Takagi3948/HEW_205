@@ -12,12 +12,13 @@ SceneGame::SceneGame()
 	,m_pStand(nullptr)
 	,m_pFruit(nullptr)
 	,m_pStageManager(nullptr)
+	,m_pCheckpoint(nullptr)
 {
 	m_pStageManager = new CStageManager(1, 1);
 
 	m_pGoal = new Goal;
 	m_pGoal->SetPos(0.0f, 1.0f, 0.0f);
-
+	
 	//m_pCamera = new CameraDebug(); //Œp³‚³‚ê‚½Debug‚ÌƒNƒ‰ƒX‚ð“ü‚ê‚é
 
 	m_pCamera = new MainCamera();
@@ -34,12 +35,18 @@ SceneGame::SceneGame()
 	m_pFruit->SetCamera(m_pCamera);
 	//m_pFruit->SetGround(m_pGround);
 	m_pFruit->SetStand(m_pStand);
-
+	m_pCheckpoint = new Checkpoint();
+	m_pCheckpoint->SetPos(0.0f, 0.5f, 0.0f);
 
 }
 
 SceneGame::~SceneGame()
 {
+	if (m_pCheckpoint)
+	{
+		delete m_pCheckpoint;
+		m_pCheckpoint = nullptr;
+	}
 	if (m_pGoal)
 	{
 		delete m_pGoal;
@@ -102,7 +109,7 @@ void SceneGame::Update()
 	m_pStand->Update();
 
 	m_pFruit->Update();
-
+	m_pCheckpoint->Update();
 }
 
 void SceneGame::Draw()
@@ -117,13 +124,13 @@ void SceneGame::Draw()
 	ShaderList::SetProjection(m_pCamera->GetProjectionMatrix());
 
 	m_pStageManager->Draw();
-	//Geometory::DrawBox(); 
+	//Geometory::DrawBox();
 	//m_pGoal->Draw();
 	m_pPlayerManager->Draw();
 	m_pStand->Draw();
 
 	m_pFruit->Draw();
-
+	//m_pCheckpoint->Draw();
 }
 
 
