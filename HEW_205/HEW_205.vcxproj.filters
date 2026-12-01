@@ -34,22 +34,28 @@
     <Filter Include="ソース ファイル\System\DirectX">
       <UniqueIdentifier>{36a071c1-5faa-4aab-876a-ec9bef09e703}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Game">
+    <Filter Include="ソース ファイル\Scene">
+      <UniqueIdentifier>{5ec5b35b-d7c5-42b1-8790-07e5010444a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Scene">
+      <UniqueIdentifier>{a44bfab0-2659-4941-a5c1-290bbaaf0f66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Scene\Game">
       <UniqueIdentifier>{1ca4c73d-38dd-45b1-890c-405eeb373a05}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Game\Player">
+    <Filter Include="ソース ファイル\Scene\Game\Player">
       <UniqueIdentifier>{a442c01f-92a6-4df9-8a51-d02880af64cd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\Game">
-      <UniqueIdentifier>{7f538f6b-5a51-453d-b2af-81944253f825}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\Game\Player">
-      <UniqueIdentifier>{6972a149-7573-40b2-9628-85b4150e656a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Game\Stage">
+    <Filter Include="ソース ファイル\Scene\Game\Stage">
       <UniqueIdentifier>{68a14bc9-98bf-494e-8a6c-893d05e7bf11}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\Game\Stage">
+    <Filter Include="ヘッダー ファイル\Scene\Game">
+      <UniqueIdentifier>{7f538f6b-5a51-453d-b2af-81944253f825}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Scene\Game\Player">
+      <UniqueIdentifier>{6972a149-7573-40b2-9628-85b4150e656a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Scene\Game\Stage">
       <UniqueIdentifier>{ae1cbd52-1e15-4015-a35c-f37431393560}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -63,9 +69,6 @@
     <ClCompile Include="Geometory.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
-    <ClCompile Include="SceneGame.cpp">
-      <Filter>ソース ファイル\Application</Filter>
-    </ClCompile>
     <ClCompile Include="Main.cpp">
       <Filter>ソース ファイル\Application</Filter>
     </ClCompile>
@@ -76,9 +79,6 @@
       <Filter>ソース ファイル\Work</Filter>
     </ClCompile>
     <ClCompile Include="Model.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
     <ClCompile Include="DirectX.cpp">
@@ -96,9 +96,6 @@
     <ClCompile Include="Texture.cpp">
       <Filter>ソース ファイル\System\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="Goal.cpp">
-      <Filter>ソース ファイル\Work</Filter>
-    </ClCompile>
     <ClCompile Include="Camera.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
@@ -106,34 +103,46 @@
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
-      <Filter>ソース ファイル\Game\Player</Filter>
+      <Filter>ソース ファイル\Scene\Game\Player</Filter>
     </ClCompile>
     <ClCompile Include="Stand.cpp">
-      <Filter>ソース ファイル\Game</Filter>
+      <Filter>ソース ファイル\Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="Collision.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
     <ClCompile Include="Fruit.cpp">
-      <Filter>ソース ファイル\Game</Filter>
+      <Filter>ソース ファイル\Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="MainCamera.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
     <ClCompile Include="PlayerManager.cpp">
-      <Filter>ソース ファイル\Game\Player</Filter>
+      <Filter>ソース ファイル\Scene\Game\Player</Filter>
     </ClCompile>
     <ClCompile Include="Startup.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
     <ClCompile Include="StageManager.cpp">
-      <Filter>ソース ファイル\Game\Stage</Filter>
+      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
     </ClCompile>
     <ClCompile Include="Ground.cpp">
-      <Filter>ソース ファイル\Game\Stage</Filter>
+      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
     </ClCompile>
     <ClCompile Include="Enemy.cpp">
-      <Filter>ソース ファイル\Game\Stage</Filter>
+      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Goal.cpp">
+      <Filter>ソース ファイル\Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>ソース ファイル\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneGame.cpp">
+      <Filter>ソース ファイル\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneManager.cpp">
+      <Filter>ソース ファイル\Scene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -152,13 +161,7 @@
     <ClInclude Include="Main.h">
       <Filter>ヘッダー ファイル\Application</Filter>
     </ClInclude>
-    <ClInclude Include="SceneGame.h">
-      <Filter>ヘッダー ファイル\Application</Filter>
-    </ClInclude>
     <ClInclude Include="Model.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene.h">
       <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
     <ClInclude Include="DirectX.h">
@@ -186,31 +189,40 @@
       <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
     <ClInclude Include="Player.h">
-      <Filter>ヘッダー ファイル\Game\Player</Filter>
+      <Filter>ヘッダー ファイル\Scene\Game\Player</Filter>
     </ClInclude>
     <ClInclude Include="Stand.h">
-      <Filter>ヘッダー ファイル\Game\Player</Filter>
+      <Filter>ヘッダー ファイル\Scene\Game\Player</Filter>
     </ClInclude>
     <ClInclude Include="Collision.h">
       <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
     <ClInclude Include="PlayerManager.h">
-      <Filter>ヘッダー ファイル\Game\Player</Filter>
+      <Filter>ヘッダー ファイル\Scene\Game\Player</Filter>
     </ClInclude>
     <ClInclude Include="Fruit.h">
-      <Filter>ヘッダー ファイル\Game</Filter>
+      <Filter>ヘッダー ファイル\Scene\Game</Filter>
     </ClInclude>
     <ClInclude Include="MainCamera.h">
       <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
     <ClInclude Include="Enemy.h">
-      <Filter>ヘッダー ファイル\Game\Stage</Filter>
+      <Filter>ヘッダー ファイル\Scene\Game\Stage</Filter>
     </ClInclude>
     <ClInclude Include="Ground.h">
-      <Filter>ヘッダー ファイル\Game\Stage</Filter>
+      <Filter>ヘッダー ファイル\Scene\Game\Stage</Filter>
     </ClInclude>
     <ClInclude Include="StageManager.h">
-      <Filter>ヘッダー ファイル\Game\Stage</Filter>
+      <Filter>ヘッダー ファイル\Scene\Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneGame.h">
+      <Filter>ヘッダー ファイル\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>ヘッダー ファイル\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneManager.h">
+      <Filter>ヘッダー ファイル\Scene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

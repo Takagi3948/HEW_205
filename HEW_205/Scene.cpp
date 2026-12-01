@@ -1,5 +1,6 @@
 #include "Scene.h"
 
+//‰½‚©Œp³‚µ‚Ä‚éScene.cpp
 Scene::Scene()
 {
 }
