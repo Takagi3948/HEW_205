@@ -34,4 +34,5 @@ static const float	DEBUG_GRID_MARGIN	= METER(1.0f);	// グリッド配置幅
 #define WORLD_NUM (3)
 #define STAGE_NUM (3)
 
+
 #endif // __DEFINES_H__

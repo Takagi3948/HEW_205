@@ -1,6 +1,10 @@
 #ifndef __SCENE_GAME_H__
 #define __SCENE_GAME_H__
 
+//ーーーーーーーーーー
+// 　　ゲーム画面
+//ーーーーーーーーーー
+
 #include "Goal.h"
 #include "Scene.h"
 #include "Camera.h"
@@ -10,6 +14,8 @@
 #include "Fruit.h"
 #include "StageManager.h"
 #include"Checkpoint.h"
+#include "SceneManager.h"
+
 
 class SceneGame : public Scene
 {

@@ -4,12 +4,10 @@
 #include "Geometory.h"
 #include "Sprite.h"
 #include "Input.h"
-#include "SceneGame.h"
 #include "Defines.h"
 #include "ShaderList.h"
+#include "SceneManager.h"
 
-//--- グローバル変数aa
-Scene* g_pScene;
 
 HRESULT Init(HWND hWnd, UINT width, UINT height)
 {
@@ -24,15 +22,16 @@ HRESULT Init(HWND hWnd, UINT width, UINT height)
 	InitInput();
 	ShaderList::Init();
 
-	// シーン
-	g_pScene = new SceneGame();
+	//シーン
+	InitSceneManager();
 
 	return hr;
 }
 
 void Uninit()
 {
-	if (g_pScene) delete g_pScene;
+	//シーン
+	UninitSceneManager();
 
 	ShaderList::Uninit();
 	UninitInput();
@@ -44,7 +43,7 @@ void Uninit()
 void Update()
 {
 	UpdateInput();
-	g_pScene->RootUpdate();
+	UpdateSceneManager();
 }
 
 void Draw()
@@ -119,7 +118,7 @@ void Draw()
 	Geometory::SetProjection(mat[1]);
 #endif
 
-	g_pScene->RootDraw();
+	DrawSceneManager();
 	EndDrawDirectX();
 }
 
