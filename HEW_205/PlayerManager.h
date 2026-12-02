@@ -44,4 +44,7 @@ public:
 	void LeftOnSideCollision(Collision::Result collision, int side);
 
 	void Reset();
+
+	// チェックポイントへ移動
+	void CheckpointRespawn(float x, float y, float z);
 };

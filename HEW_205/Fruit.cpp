@@ -314,3 +314,11 @@ float CFruit::GetRadius()
 	return radius;
 }
 
+// チェックポイントへ移動
+void CFruit::CheckpointRespawn(float x, float y, float z)
+{
+	m_pos.x = x;
+	m_pos.y = y;
+	m_pos.z = z;
+	m_vel = { 0.0f, 0.0f, 0.0f };   // 速度リセット
+}
