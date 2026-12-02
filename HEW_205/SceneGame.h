@@ -9,7 +9,7 @@
 #include "Stand.h"
 #include "Fruit.h"
 #include "StageManager.h"
-
+#include"Checkpoint.h"
 
 class SceneGame : public Scene
 {
@@ -35,6 +35,7 @@ private:
 	CStand* m_pStand;
 	CFruit* m_pFruit;
 	CStageManager* m_pStageManager;
+	Checkpoint* m_pCheckpoint;
 
 	
 

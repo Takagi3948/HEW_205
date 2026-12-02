@@ -67,4 +67,6 @@ public:
 		m_pGround = pGround;
 	}
 
+	// チェックポイントへ移動
+	void CheckpointRespawn(float x, float y, float z);
 };

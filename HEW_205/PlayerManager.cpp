@@ -255,6 +255,23 @@ void CPlayerManager::Reset()
 	R_IsSideGround = false;
 }
 
+void CPlayerManager::CheckpointRespawn(float x, float y, float z)
+{
+	const float PLAYER_DISTANCE = 2.0f;
+
+	L_Pos = { x - PLAYER_DISTANCE * 0.5f, y, z };
+	R_Pos = { x + PLAYER_DISTANCE * 0.5f, y, z };
+
+	// 落下・ジャンプ状態をリセット
+	leftVelocityY = 0.0f;
+	rightVelocityY = 0.0f;
+	leftJump = false;
+	rightJump = false;
+
+	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
+	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
+}
+
 
 
 

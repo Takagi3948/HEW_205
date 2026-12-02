@@ -135,6 +135,9 @@
     <ClCompile Include="Enemy.cpp">
       <Filter>ソース ファイル\Game\Stage</Filter>
     </ClCompile>
+    <ClCompile Include="Checkpoint.cpp">
+      <Filter>ソース ファイル\Game\Stage</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -210,6 +213,9 @@
       <Filter>ヘッダー ファイル\Game\Stage</Filter>
     </ClInclude>
     <ClInclude Include="StageManager.h">
+      <Filter>ヘッダー ファイル\Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Checkpoint.h">
       <Filter>ヘッダー ファイル\Game\Stage</Filter>
     </ClInclude>
   </ItemGroup>
