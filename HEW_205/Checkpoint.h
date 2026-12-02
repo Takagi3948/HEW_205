@@ -1,29 +1,33 @@
 #pragma once
+#include"Collision.h"
 
 class Checkpoint
 {
 public:
-	float m_pos[3];		//座標
-	float m_time;//中間地点のアニメーション
-
-	Checkpoint();
-	~Checkpoint();
+private:
+    float m_pos[3];   // 座標
+    float m_time;     // 中間地点のアニメーション
 
 
+    bool m_isActive;              // 有効になったか
+    Collision::Box m_collision;   // 四角の当たり判定
 
 public:
+    Checkpoint();
+    ~Checkpoint();
 
+    // 更新処理
+    void Update();
+    // 描画処理
+    void Draw();
+    // 座標の設定
+    void SetPos(float x, float y, float z);
+    // 座標の取得
+    float* GetCheckpoint();
 
-	//更新処理
-	void Update();
-
-	//描画処理
-	void Draw();
-
-
-	//座標の設定
-	void SetPos(float x, float y, float z);
-	float GetCheckpoint();
+    void CheckPlayerCollision(DirectX::XMFLOAT4 playerPos);
+    // 有効か
+    bool IsActive();
 };
 
 

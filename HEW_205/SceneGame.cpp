@@ -100,6 +100,8 @@ void SceneGame::Update()
 	R_IsHitSideGround();
 	L_IsHitSideGround();
 	FruitIsHitEnemy();
+	// プレイヤーとチェックポイントの接触判定
+	m_pCheckpoint->CheckPlayerCollision(m_pPlayerManager->GetPos());
 	FruitIsHitGround();
 
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
@@ -110,6 +112,7 @@ void SceneGame::Update()
 
 	m_pFruit->Update();
 	m_pCheckpoint->Update();
+	
 }
 
 void SceneGame::Draw()
@@ -389,6 +392,17 @@ void SceneGame::FruitIsHitGround()
 				result = Collision::Hit(point, triangle[i]);
 				if (result.isHit) {
 					m_pFruit->OnGroundCollision(result);
+					// チェックポイントが有効なら復帰
+					if (m_pCheckpoint->IsActive())
+					{
+						// チェックポイントの座標取得
+						float* pos = m_pCheckpoint->GetCheckpoint();
+						float offsetX = 2.0f;// 復活位置ずらす
+						// プレイヤー2人を移動
+						m_pPlayerManager->CheckpointRespawn(pos[0]- offsetX,pos[1] + 1.0f,pos[2]);
+						// フルーツを移動
+						m_pFruit->CheckpointRespawn(pos[0]- offsetX,pos[1] + 2.0f,pos[2]);
+					}
 					break;
 				}
 

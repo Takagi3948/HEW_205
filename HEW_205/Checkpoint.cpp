@@ -1,12 +1,15 @@
 #include"Checkpoint.h"
-#include "Goal.h"
 #include "Geometory.h"
 #include <DirectXMath.h>
 #include"Defines.h"
+#include "PlayerManager.h"
+#include "Fruit.h"
 
 Checkpoint::Checkpoint()
-	:m_pos{ 0.0,0.0f,0.0f }
-	,m_time(0.0f)
+	: m_pos{ 0.0f, 0.0f, 0.0f }
+	, m_time(0.0f)
+	, m_isActive(false)
+	, m_collision{ {0.0f,0.0f,0.0f},{1.0f,1.0f,1.0f} }
 {
 }
 
@@ -17,6 +20,7 @@ Checkpoint::~Checkpoint()
 void Checkpoint::Update()
 {
 	m_time += 1.0f / FPS;
+	
 }
 
 void Checkpoint::Draw()
@@ -43,11 +47,69 @@ void Checkpoint::Draw()
 
 }
 
+
+
 void Checkpoint::SetPos(float x, float y, float z)
 {
 	m_pos[0] = x;
 	m_pos[1] = y;
 	m_pos[2] = z;
+	m_collision.center.x = x;
+	m_collision.center.y = y;
+	m_collision.center.z = z;
+}
+
+float* Checkpoint::GetCheckpoint()
+{
+	return m_pos;
+}
+
+void Checkpoint::CheckPlayerCollision(DirectX::XMFLOAT4 playerPos)
+{
+    // すでに有効なら判定しない
+    if (m_isActive)return;
+
+    // 左プレイヤーのBox
+    Collision::Box leftBox;
+
+    leftBox.center.x = playerPos.x;
+    leftBox.center.y = playerPos.y;
+    leftBox.center.z = 0.0f;
+    leftBox.size.x = 0.5f;
+    leftBox.size.y = 1.0f;
+    leftBox.size.z = 0.5f;
+
+
+
+    // 右プレイヤーのBox
+    Collision::Box rightBox;
+
+    rightBox.center.x = playerPos.z;
+    rightBox.center.y = playerPos.w;
+    rightBox.center.z = 0.0f;
+    rightBox.size.x = 0.5f;
+    rightBox.size.y = 1.0f;
+    rightBox.size.z = 0.5f;
+
+
+
+    // 左右プレイヤーとの当たり判定
+    Collision::Result leftResult = Collision::Hit(leftBox, m_collision);
+    Collision::Result rightResult = Collision::Hit(rightBox, m_collision);
+
+    // どちらかが接触したら有効にする
+    if (leftResult.isHit || rightResult.isHit)
+    {
+        m_isActive = true;
+		m_pos[1] += 0.5f;
+    }
+}
+
+
+
+bool Checkpoint::IsActive()
+{
+	return m_isActive;
 }
 
 
