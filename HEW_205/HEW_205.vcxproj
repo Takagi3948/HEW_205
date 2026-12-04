@@ -143,6 +143,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Beetle.cpp" />
     <ClCompile Include="Breeze.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="CameraDebug.cpp" />
@@ -172,6 +173,7 @@
     <ClCompile Include="SceneResult.cpp" />
     <ClCompile Include="SceneSelect.cpp" />
     <ClCompile Include="SceneTitle.cpp" />
+    <ClCompile Include="Scorpion.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderList.cpp" />
     <ClCompile Include="Sprite.cpp" />
@@ -183,6 +185,7 @@
     <ClCompile Include="_model.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Beetle.h" />
     <ClInclude Include="Breeze.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="CameraDebug.h" />
@@ -209,6 +212,7 @@
     <ClInclude Include="SceneResult.h" />
     <ClInclude Include="SceneSelect.h" />
     <ClInclude Include="SceneTitle.h" />
+    <ClInclude Include="Scorpion.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderList.h" />
     <ClInclude Include="Sprite.h" />

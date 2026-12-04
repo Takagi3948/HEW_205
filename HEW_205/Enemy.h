@@ -2,7 +2,8 @@
 #include "Shader.h"
 #include "MeshBuffer.h"
 #include "Collision.h"
-
+#include "ShaderList.h"
+#include "Model.h"
 
 class CEnemy {
 private:
@@ -10,6 +11,8 @@ private:
 	float m_scale[3];	//拡大率
 	int type;			//タイプ名
 	Collision::Info m_collision;		//当たり判定の情報
+	Model* m_pModel;			//モデル
+
 
 public:
 	CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez,int type);
