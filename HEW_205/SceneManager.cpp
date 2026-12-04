@@ -8,7 +8,7 @@ void InitSceneManager()
 {
 	g_sceneState = SCENE_NONE;
 	//‰‚ß‚ÉÀs‚³‚ê‚éƒV[ƒ“
-    ChangeScene(SCENE_TITLE);
+    ChangeScene(SCENE_GAME);
 }
 
 void UninitSceneManager()
