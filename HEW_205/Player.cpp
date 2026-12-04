@@ -11,9 +11,16 @@ CPlayer::CPlayer()
     , m_collision()
     , m_sidecollision()
     , m_pModel(nullptr)
+    , m_modelOffset{ 0.0f,-0.5f,0.0f }
 {
     m_collision.type = Collision::eLine;
     m_sidecollision.type = Collision::eLine;
+
+    m_pModel = new Model();
+    m_pModel->Load("Assets/Model/Running.fbx", 0.008f); // モーション込みのファイルから見た目だけ読込
+    m_pModel->AddAnimation("Assets/Model/Running.fbx"); // モーションのデータだけ追加
+    m_pModel->PlayAnime(0, true);
+
 }
 
 CPlayer::~CPlayer()
@@ -53,6 +60,7 @@ void CPlayer::Update()
     }
     */
 
+    m_pModel->Step(1.0f / 60.0f);
 
     // 当たり判定の更新
     m_collision.line.start = {
@@ -88,13 +96,16 @@ void CPlayer::Draw()
     // 変換行列の計算
     DirectX::XMMATRIX T =
         DirectX::XMMatrixTranslation(
-            m_pos[0], m_pos[1], m_pos[2]);
+            m_pos[0] + m_modelOffset.x,
+            m_pos[1] + m_modelOffset.y,
+            m_pos[2] + m_modelOffset.z
+        );
 
     DirectX::XMMATRIX Rx =
         DirectX::XMMatrixRotationX(0);
 
     DirectX::XMMATRIX Ry =
-        DirectX::XMMatrixRotationY(0);
+        DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(45.0f));
 
     DirectX::XMMATRIX Rz =
         DirectX::XMMatrixRotationZ(0);
@@ -102,7 +113,7 @@ void CPlayer::Draw()
     DirectX::XMMATRIX R = Rx * Ry * Rz;
 
     DirectX::XMMATRIX S =
-        DirectX::XMMatrixScaling(0.5f, 1.0f, 0.5f);
+        DirectX::XMMatrixScaling(1.5f, 1.0f, 0.5f);
 
     DirectX::XMMATRIX mat = S * R * T;
 
@@ -141,9 +152,25 @@ void CPlayer::Draw()
             // シェーダーへマテリアルを設定 
             ShaderList::SetMaterial(material);
 
+            m_pModel->SetVertexShader(ShaderList::GetVS(ShaderList::VS_ANIME));
+            DirectX::XMFLOAT4X4 bones[200];
+            for (int boneIdx = 0; boneIdx < mesh->bones.size(); ++boneIdx)
+            {
+                const Model::Bone& bone = mesh->bones[boneIdx];
+                DirectX::XMStoreFloat4x4(
+                    &bones[boneIdx],
+                    DirectX::XMMatrixTranspose(bone.invOffset * m_pModel->GetBoneMatrix(bone.nodeIndex))
+                );
+            }
+            ShaderList::SetBones(bones);
+
             // モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
             m_pModel->Draw(i);
         }
+
+
+       
+
     }
     else
     {

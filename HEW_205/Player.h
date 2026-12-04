@@ -15,6 +15,7 @@ private:
 	float m_speedY;
 	bool  m_isGround;
 	Model* m_pModel;
+	DirectX::XMFLOAT3 m_modelOffset;	// ƒ‚ƒfƒ‹‚ÌˆÊ’u•â³
 
 public:
 	CPlayer();
