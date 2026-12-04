@@ -1,9 +1,9 @@
-#ifndef __SCENE_GAME_H__
+ï¿½ï½¿#ifndef __SCENE_GAME_H__
 #define __SCENE_GAME_H__
 
-//[[[[[[[[[[
-// @@ƒQ[ƒ€‰æ–Ê
-//[[[[[[[[[[
+//ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼
+// ã€€ã€€ã‚²ãƒ¼ãƒ ç”»é¢
+//ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼
 
 #include "Goal.h"
 #include "Scene.h"
@@ -13,6 +13,7 @@
 #include "Stand.h"
 #include "Fruit.h"
 #include "StageManager.h"
+#include "Breeze.h"
 #include"Checkpoint.h"
 #include "SceneManager.h"
 
@@ -34,16 +35,16 @@ public:
 
 
 private:
-	Goal* m_pGoal; //ƒS[ƒ‹ƒIƒuƒWƒFƒNƒg
-	Camera* m_pCamera; //Œp³Œ³‚ÌƒJƒƒ‰ƒNƒ‰ƒX‚Ì‚İ
+	Goal* m_pGoal; //ç¹§ï½´ç¹ï½¼ç¹ï½«ç¹§ï½ªç¹æ‚¶ãšç¹§ï½§ç¹§ï½¯ç¹
+	Camera* m_pCamera; //é‚¯å‘ä¾¡èœˆï¿½ï¿½ç¹§ï½«ç¹ï½¡ç¹ï½©ç¹§ï½¯ç¹ï½©ç¹§ï½¹ç¸ºï½®ç¸ºï½¿
 	Model* m_pModel;
 	CPlayerManager* m_pPlayerManager;
 	CStand* m_pStand;
 	CFruit* m_pFruit;
 	CStageManager* m_pStageManager;
+	Breeze* m_pBreeze;
 	Checkpoint* m_pCheckpoint;
 
-	
 
 };
 
