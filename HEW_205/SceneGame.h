@@ -1,4 +1,4 @@
-�ｿ#ifndef __SCENE_GAME_H__
+#ifndef __SCENE_GAME_H__
 #define __SCENE_GAME_H__
 
 //ーーーーーーーーーー
