@@ -8,12 +8,15 @@ CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, flo
 	,type(type)
 	,m_collision()
 	,m_pModel(nullptr)
+    ,m_pCamera(nullptr)
 {
 	m_collision.type = Collision::eBox;
+    m_pModel = new Model();
 }
 
 CEnemy::~CEnemy()
 {
+    m_pCamera = nullptr;
 	if (m_pModel)
 	{
 		delete m_pModel;
