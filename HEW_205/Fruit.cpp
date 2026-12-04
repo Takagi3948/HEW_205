@@ -196,6 +196,9 @@ void CFruit::Draw()
 		// メッシュに割り当てられているマテリアルを取得
 		Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
 
+		material.ambient.x = -0.5f; // xは赤(r)を示す 
+		material.ambient.y = -0.5f; // yは緑(g)を示す 
+		material.ambient.z = -0.5f; // zは青(b)を示す
 
 		// シェーダーへマテリアルを設定
 		ShaderList::SetMaterial(material);
@@ -311,3 +314,11 @@ float CFruit::GetRadius()
 	return radius;
 }
 
+// チェックポイントへ移動
+void CFruit::CheckpointRespawn(float x, float y, float z)
+{
+	m_pos.x = x;
+	m_pos.y = y;
+	m_pos.z = z;
+	m_vel = { 0.0f, 0.0f, 0.0f };   // 速度リセット
+}
