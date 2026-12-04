@@ -158,6 +158,10 @@
     <ClCompile Include="MainCamera.cpp" />
     <ClCompile Include="MeshBuffer.cpp" />
     <ClCompile Include="Model.cpp" />
+    <ClCompile Include="Model_anime.cpp" />
+    <ClCompile Include="Model_check.cpp" />
+    <ClCompile Include="Model_get.cpp" />
+    <ClCompile Include="Model_morph.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerManager.cpp" />
     <ClCompile Include="Scene.cpp" />
