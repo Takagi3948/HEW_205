@@ -3,6 +3,9 @@
 #include "Shader.h"
 #include "MeshBuffer.h"
 #include "Collision.h"
+#include "Model.h"
+#include "Sprite.h"
+#include "ShaderList.h"
 
 class CPlayer {
 private:
@@ -11,6 +14,7 @@ private:
 	Collision::Info m_sidecollision; //  ‰¡‚Ì“–‚½‚è”»’è‚Ìî•ñ
 	float m_speedY;
 	bool  m_isGround;
+	Model* m_pModel;
 
 public:
 	CPlayer();
