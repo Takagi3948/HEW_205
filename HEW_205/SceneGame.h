@@ -1,4 +1,4 @@
-�ｿ#ifndef __SCENE_GAME_H__
+﻿#ifndef __SCENE_GAME_H__
 #define __SCENE_GAME_H__
 
 //ーーーーーーーーーー
@@ -35,8 +35,8 @@ public:
 
 
 private:
-	Goal* m_pGoal; //繧ｴ繝ｼ繝ｫ繧ｪ繝悶ず繧ｧ繧ｯ繝
-	Camera* m_pCamera; //邯呎価蜈��繧ｫ繝｡繝ｩ繧ｯ繝ｩ繧ｹ縺ｮ縺ｿ
+	Goal* m_pGoal; //ゴールオブジェクト
+	Camera* m_pCamera; //継承元のカメラクラスのみ
 	Model* m_pModel;
 	CPlayerManager* m_pPlayerManager;
 	CStand* m_pStand;
