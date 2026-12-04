@@ -1,4 +1,4 @@
-#ifndef __SCENE_GAME_H__
+ï»¿#ifndef __SCENE_GAME_H__
 #define __SCENE_GAME_H__
 
 #include "Goal.h"
@@ -9,6 +9,7 @@
 #include "Stand.h"
 #include "Fruit.h"
 #include "StageManager.h"
+#include "Breeze.h"
 
 
 class SceneGame : public Scene
@@ -28,15 +29,15 @@ public:
 
 
 private:
-	Goal* m_pGoal; //ƒS[ƒ‹ƒIƒuƒWƒFƒNƒg
-	Camera* m_pCamera; //Œp³Œ³‚ÌƒJƒƒ‰ƒNƒ‰ƒX‚Ì‚İ
+	Goal* m_pGoal; //ã‚´ãƒ¼ãƒ«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	Camera* m_pCamera; //ç¶™æ‰¿å…ƒã®ã‚«ãƒ¡ãƒ©ã‚¯ãƒ©ã‚¹ã®ã¿
 	Model* m_pModel;
 	CPlayerManager* m_pPlayerManager;
 	CStand* m_pStand;
 	CFruit* m_pFruit;
 	CStageManager* m_pStageManager;
+	Breeze* m_pBreeze;
 
-	
 
 };
 

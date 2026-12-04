@@ -1,4 +1,4 @@
-#include "SceneGame.h"
+﻿#include "SceneGame.h"
 #include "Geometory.h"
 #include "MainCamera.h"
 #include "ShaderList.h"
@@ -12,6 +12,7 @@ SceneGame::SceneGame()
 	,m_pStand(nullptr)
 	,m_pFruit(nullptr)
 	,m_pStageManager(nullptr)
+	,m_pBreeze(nullptr)
 {
 	m_pStageManager = new CStageManager(1, 1);
 
@@ -35,7 +36,8 @@ SceneGame::SceneGame()
 	//m_pFruit->SetGround(m_pGround);
 	m_pFruit->SetStand(m_pStand);
 
-
+	m_pBreeze = new Breeze();
+	m_pBreeze->SetFruit(m_pFruit);
 }
 
 SceneGame::~SceneGame()
@@ -75,6 +77,11 @@ SceneGame::~SceneGame()
 		delete m_pStageManager;
 		m_pStageManager = nullptr;
 	}
+	if (m_pBreeze)
+	{
+		delete m_pBreeze;
+		m_pBreeze = nullptr;
+	}
 }
 
 void SceneGame::Update()
@@ -82,7 +89,7 @@ void SceneGame::Update()
 	m_pStageManager->Update();
 
 	m_pGoal->Update(m_pFruit);
-	
+
 	m_pPlayerManager->Update();
 	m_pPlayerManager->Reset();
 
@@ -101,7 +108,9 @@ void SceneGame::Update()
 	m_pStand->SetPos(m_pPlayerManager->GetPos());
 	m_pStand->Update();
 
+	m_pBreeze->Update();
 	m_pFruit->Update();
+
 
 }
 
@@ -117,13 +126,12 @@ void SceneGame::Draw()
 	ShaderList::SetProjection(m_pCamera->GetProjectionMatrix());
 
 	m_pStageManager->Draw();
-	//Geometory::DrawBox(); 
+	//Geometory::DrawBox();
 	m_pGoal->Draw();
 	m_pPlayerManager->Draw();
 	m_pStand->Draw();
 
 	m_pFruit->Draw();
-
 }
 
 
@@ -151,24 +159,24 @@ void SceneGame::ModelDraw(Model* model,float posX,float posY,float posZ, float s
 		ShaderList::SetView(m_pCamera->GetViewMatrix());
 		ShaderList::SetProjection(m_pCamera->GetProjectionMatrix());
 
-		// モデルに使用する各種シェーダーを設定 
+		// モデルに使用する各種シェーダーを設定
 		model->SetVertexShader(ShaderList::GetVS(ShaderList::VS_WORLD));
 		model->SetPixelShader(ShaderList::GetPS(ShaderList::PS_LAMBERT));
 
-		// メッシュ別にモデルを表示 
+		// メッシュ別にモデルを表示
 		for (int i = 0; i < model->GetMeshNum(); ++i) {
 
-			// モデルのメッシュを取得 
+			// モデルのメッシュを取得
 			const Model::Mesh* mesh = model->GetMesh(i);
 
-			// メッシュに割り当てられているマテリアルを取得 
+			// メッシュに割り当てられているマテリアルを取得
 			Model::Material material = *model->GetMaterial(mesh->materialID);
 
 
-			// シェーダーへマテリアルを設定 
+			// シェーダーへマテリアルを設定
 			ShaderList::SetMaterial(material);
 
-			// モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
+			// モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更)
 			model->Draw(i);
 		}
 	}
@@ -189,7 +197,7 @@ void SceneGame::R_IsHitGround()
 		Collision::Info groundCollision = m_pStageManager->GetGroundCollision(g);
 
 		Collision::Result Rightresult = Collision::Hit(m_pPlayerManager->RightGetCollision(), groundCollision);
-		
+
 		//判定
 		if (Rightresult.isHit)
 		{
@@ -211,7 +219,7 @@ void SceneGame::R_IsHitGround()
 		}
 	}
 
-	
+
 
 }
 
@@ -225,7 +233,7 @@ void SceneGame::L_IsHitGround()
 		Collision::Info groundCollision = m_pStageManager->GetGroundCollision(g);
 
 		Collision::Result Leftresult = Collision::Hit(m_pPlayerManager->LeftGetCollision(), groundCollision);
-		
+
 		//判定
 		if (Leftresult.isHit)
 		{
