@@ -46,10 +46,10 @@ public:
 	//座標の設定
 	void SetPos(float x, float y, float z);
 
-	// ���W�̎擾
+	// 座標の取得
 	DirectX::XMFLOAT3 GetPos();
 
-	// ���a�̎擾
+	// 半径の取得
 	float GetRadius();
 
 	void SetCamera(Camera* pCamera)
