@@ -11,14 +11,19 @@ CPlayer::CPlayer()
     , m_collision()
     , m_sidecollision()
     , m_pModel(nullptr)
-    , m_modelOffset{ 0.0f,-0.5f,0.0f }
+    , m_modelOffset{ -0.6f,-0.4f,0.5f }
+    //プレイヤー赤　：　-0.6f,-0.4f,0.5f
+    //プレイヤー青　：　0.6f,-0.4f,-1.0
 {
     m_collision.type = Collision::eLine;
     m_sidecollision.type = Collision::eLine;
 
     m_pModel = new Model();
-    m_pModel->Load("Assets/Model/Running.fbx", 0.008f); // モーション込みのファイルから見た目だけ読込
-    m_pModel->AddAnimation("Assets/Model/Running.fbx"); // モーションのデータだけ追加
+    if (!m_pModel->Load("Assets/Model/player/playerred.fbx", 1.0f))
+    {
+        MessageBox(NULL, "地面モデル読み込み失敗", "Load Error", MB_OK);
+    }
+    m_pModel->AddAnimation("Assets/Model/player/playerred.fbx"); // モーションのデータだけ追加
     m_pModel->PlayAnime(0, true);
 
 }
@@ -105,7 +110,7 @@ void CPlayer::Draw()
         DirectX::XMMatrixRotationX(0);
 
     DirectX::XMMATRIX Ry =
-        DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(45.0f));
+        DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(145.0f));
 
     DirectX::XMMATRIX Rz =
         DirectX::XMMatrixRotationZ(0);
@@ -113,7 +118,7 @@ void CPlayer::Draw()
     DirectX::XMMATRIX R = Rx * Ry * Rz;
 
     DirectX::XMMATRIX S =
-        DirectX::XMMatrixScaling(1.5f, 1.0f, 0.5f);
+        DirectX::XMMatrixScaling(0.25f, 0.25f, 0.25f);
 
     DirectX::XMMATRIX mat = S * R * T;
 
@@ -166,10 +171,27 @@ void CPlayer::Draw()
 
             // モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
             m_pModel->Draw(i);
-        }
+        } 
 
 
-       
+        //元の四角の表示
+        DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
+
+        DirectX::XMMATRIX Ry =
+            DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(90.0f));
+        DirectX::XMMATRIX S = DirectX::XMMatrixScaling(1.5f, 1.0f, 0.5f);//新たにm_sizeを作ったのでこちらで代用。
+        DirectX::XMMATRIX mat = S * Ry * T;
+
+        //変換行列をGPUに渡すための前処理
+        mat = DirectX::XMMatrixTranspose(mat);
+        DirectX::XMFLOAT4X4 fMat;
+        //matをfMatに格納
+        DirectX::XMStoreFloat4x4(&fMat, mat);
+
+
+        //描画処理
+        Geometory::SetWorld(fMat);
+        Geometory::DrawBox();
 
     }
     else

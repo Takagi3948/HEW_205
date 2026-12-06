@@ -21,7 +21,7 @@ Ground::Ground(float posx, float posy, float posz, float sizex, float sizey, flo
     m_sideCollision[1].type = Collision::ePlane;
 
     m_pModel = new Model();
-    if (!m_pModel->Load("Assets/Model/ground/地面.fbx", 0.55f))
+    if (!m_pModel->Load("Assets/Model/ground/zimen.fbx", 0.55f))
     {
         MessageBox(NULL, "地面モデル読み込み失敗", "Load Error", MB_OK);
     }
