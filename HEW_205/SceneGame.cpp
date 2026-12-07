@@ -127,7 +127,8 @@ void SceneGame::Update()
 	m_pStand->SetPos(m_pPlayerManager->GetPos());
 	m_pStand->Update();
 
-	m_pBreeze->Update();
+	//一旦風を消す
+	//m_pBreeze->Update();
 	m_pFruit->Update();
 
 
