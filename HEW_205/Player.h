@@ -17,6 +17,7 @@ enum PLAYER_MOVE
 	PLAYER_MAX
 };
 
+
 class CPlayer {
 private:
 	float m_pos[3];		//座標
@@ -25,9 +26,9 @@ private:
 	float m_speedY;
 	bool  m_isGround;	
 	Model* m_pModel;
+	DirectX::XMFLOAT3 m_modelOffset;	// モデルの位置補正
 	Model* m_pRedModel[PLAYER_MAX];	//赤プレイヤーモデル
 	Model* m_pBlueModel[PLAYER_MAX];//青プレイヤーモデル
-	DirectX::XMFLOAT3 m_modelOffset;	// モデルの位置補正
 
 public:
 	CPlayer();
@@ -42,11 +43,10 @@ public:
 	}
 
 	//更新処理
-	void Update();
+	void Update(int player, PLAYER_MOVE type);
 
 	//描画処理
-	void Draw();
-
+	void Draw(int player , PLAYER_MOVE type);
 
 	//座標の設定
 	void SetPos(float x, float y, float z);

@@ -18,6 +18,8 @@ CPlayerManager::CPlayerManager()
 	, R_isGround(false)
 	, R_IsSideGround(false)
 	, L_IsSideGround(false)
+	, RedType(PLAYER_IDLE)
+	, BlueType(PLAYER_IDLE)
 {
 	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, L_Pos.z);
 	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, R_Pos.z);
@@ -37,6 +39,8 @@ CPlayerManager::~CPlayerManager()
 		delete m_pRightPlayer;
 		m_pRightPlayer = nullptr;
 	}
+
+
 }
 
 void CPlayerManager::Update()
@@ -123,21 +127,23 @@ void CPlayerManager::Update()
 		rightVelocityY -= JUMPGRAVITY;
 	}
 	
-	
+	//仮置きのタイプ変更
+	RedType = PLAYER_RUN;
+	BlueType = PLAYER_RUN;
 
 	// 座標を反映
 	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
 	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
 
-	m_pLeftPlayer->Update();
-	m_pRightPlayer->Update();
+	m_pLeftPlayer->Update(0, RedType);
+	m_pRightPlayer->Update(1, BlueType);
 
 }
 
 void CPlayerManager::Draw()
 {
-	m_pLeftPlayer->Draw();
-	m_pRightPlayer->Draw();
+	m_pLeftPlayer->Draw(0 , RedType);
+	m_pRightPlayer->Draw(1 ,BlueType);
 }
 
 

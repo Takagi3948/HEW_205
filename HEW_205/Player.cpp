@@ -4,9 +4,19 @@
 #include "Defines.h"
 #include "Input.h"
 
-const char* PlayerModelPath[] =
+//赤プレイヤーのモデル
+const char* RedModelPath[PLAYER_MAX] =
 {
     "Assets/Model/player/playerred.fbx",
+    "Assets/Model/player/playerred.fbx",
+    "Assets/Model/player/playerred.fbx",
+};
+
+//青プレイヤーのモデル
+const char* BlueModelPath[PLAYER_MAX] =
+{
+    "Assets/Model/player/playerblue.fbx",
+    "Assets/Model/player/playerblue.fbx",
     "Assets/Model/player/playerblue.fbx",
 };
 
@@ -16,26 +26,37 @@ CPlayer::CPlayer()
     , m_isGround(false)
     , m_collision()
     , m_sidecollision()
-    , m_pRedModel{ nullptr }
-    , m_pBlueModel{ nullptr }
     , m_pModel(nullptr)
-    , m_modelOffset{ -0.6f,-0.4f,0.5f }
+    , m_modelOffset{ 0.0f,0.0f,0.0f }
+    , m_pBlueModel{ nullptr }
+    , m_pRedModel{ nullptr }
     //プレイヤー赤　：　-0.6f,-0.4f,0.5f
-    //プレイヤー青　：　0.6f,-0.4f,-1.0
+    //プレイヤー青　：　0.6f,-0.4f,-1.0f
 {
     m_collision.type = Collision::eLine;
     m_sidecollision.type = Collision::eLine;
 
-    m_pModel = new Model();
-    if (!m_pModel->Load("Assets/Model/player/playerred.fbx", 1.0f))
+    for (int i = 0; i < PLAYER_MAX; i++)
     {
-        MessageBox(NULL, "プレイヤーモデル読み込み失敗", "Load Error", MB_OK);
+        m_pBlueModel[i] = new Model();
+        m_pRedModel[i] = new Model();
+
+        if (!m_pRedModel[i]->Load(RedModelPath[i], 1.0f))
+        {
+            MessageBox(NULL, "赤プレイヤーラン読み込み失敗", "Load Error", MB_OK);
+        }
+        m_pRedModel[i]->AddAnimation(RedModelPath[i]); // モーションのデータだけ追加
+        m_pRedModel[i]->PlayAnime(0, true);
+
+
+        if (!m_pBlueModel[i]->Load(BlueModelPath[i], 1.0f))
+        {
+            MessageBox(NULL, "青プレイヤーラン読み込み失敗", "Load Error", MB_OK);
+        }
+        m_pBlueModel[i]->AddAnimation(BlueModelPath[i]); // モーションのデータだけ追加
+        m_pBlueModel[i]->PlayAnime(0, true);
     }
-    m_pModel->AddAnimation("Assets/Model/player/playerred.fbx"); // モーションのデータだけ追加
-    m_pModel->PlayAnime(0, true);
-
-
-
+    
 }
 
 CPlayer::~CPlayer()
@@ -53,15 +74,11 @@ CPlayer::~CPlayer()
             m_pBlueModel[i] = nullptr;
         }
     }
-    if (m_pModel)
-    {
-        delete m_pModel;
-        m_pModel = nullptr;
-    }
+    m_pModel = nullptr;
 
 }
 
-void CPlayer::Update()
+void CPlayer::Update(int player, PLAYER_MOVE type)
 {
     /*
     // 移動速度
@@ -88,7 +105,17 @@ void CPlayer::Update()
     }
     */
 
-    m_pModel->Step(1.0f / 60.0f);
+    switch (player)
+    {
+    case 0: //青
+        m_pBlueModel[type]->Step(1.0f / 60.0f);
+        break;
+
+    case 1: //赤
+        m_pRedModel[type]->Step(1.0f / 60.0f);
+        break;
+    }
+    
 
     // 当たり判定の更新
     m_collision.line.start = {
@@ -119,8 +146,21 @@ void CPlayer::Update()
 
 }
 
-void CPlayer::Draw()
+void CPlayer::Draw(int player, PLAYER_MOVE type)
 {
+    switch (player)
+    {
+    case 0: //青
+        m_pModel = m_pBlueModel[type];
+        m_modelOffset = { 0.6f,-0.4f,-1.0f };
+        break;
+
+    case 1: //赤
+        m_pModel = m_pRedModel[type];
+        m_modelOffset = { -0.6f,-0.4f,0.5f };
+        break;
+    }
+
     // 変換行列の計算
     DirectX::XMMATRIX T =
         DirectX::XMMatrixTranslation(

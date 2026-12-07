@@ -19,6 +19,9 @@ private:
 	bool R_isGround;
 	bool L_IsSideGround;
 	bool R_IsSideGround;
+	PLAYER_MOVE RedType;
+	PLAYER_MOVE BlueType;
+
 	
 public:
 	CPlayerManager();
