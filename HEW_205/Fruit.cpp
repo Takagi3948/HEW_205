@@ -29,6 +29,7 @@ CFruit::CFruit()
 	, m_pGround(nullptr)
 	, m_EnemyCollision()
 	, m_GroundCollision()
+	, b_CheckRespown(false)
 {
 	m_pModel = new Model();
 
@@ -65,7 +66,7 @@ void CFruit::Update()
 	m_vel.y -= Fruit_GRAVITY;
 	m_pos.x += m_vel.x;
 	m_pos.y += m_vel.y;
-	
+
 	DirectX::XMFLOAT3 cur = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
 
 	//台との判定
@@ -139,7 +140,7 @@ void CFruit::Update()
 			}
 		}
 	}
-	
+
 	//当たり判定の計算
 	m_EnemyCollision.sphere.center = m_pos;
 	m_EnemyCollision.sphere.radius = radius;
@@ -196,8 +197,8 @@ void CFruit::Draw()
 		// メッシュに割り当てられているマテリアルを取得
 		Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
 
-		material.ambient.x = -0.5f; // xは赤(r)を示す 
-		material.ambient.y = -0.5f; // yは緑(g)を示す 
+		material.ambient.x = -0.5f; // xは赤(r)を示す
+		material.ambient.y = -0.5f; // yは緑(g)を示す
 		material.ambient.z = -0.5f; // zは青(b)を示す
 
 		// シェーダーへマテリアルを設定
@@ -295,6 +296,7 @@ void CFruit::OnGroundCollision(Collision::Result collision)
 {
 	m_pos.x = -100.0f;
 	MessageBox(NULL, "死！！！", "死！！！", MB_OK);
+	b_CheckRespown = true;
 }
 
 void CFruit::SetPos(float x, float y, float z)
@@ -312,6 +314,11 @@ DirectX::XMFLOAT3 CFruit::GetPos()
 float CFruit::GetRadius()
 {
 	return radius;
+}
+
+bool CFruit::CheckRespown()
+{
+	return b_CheckRespown;
 }
 
 // チェックポイントへ移動

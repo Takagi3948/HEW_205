@@ -31,7 +31,7 @@ SceneGame::SceneGame()
 
 	m_pStand = new CStand();
 
-	
+
 
 	m_pFruit = new CFruit();
 	m_pFruit->SetCamera(m_pCamera);
@@ -102,6 +102,7 @@ SceneGame::~SceneGame()
 
 void SceneGame::Update()
 {
+	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
 	m_pStageManager->Update();
 
 	m_pGoal->Update(m_pFruit);
