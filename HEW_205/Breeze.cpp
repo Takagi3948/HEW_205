@@ -43,11 +43,11 @@ void Breeze::Update()
 		ResetBeeze();
 	}
 
-	if(Seconds >= 5)//30秒なら風を開始->10秒に(発生しやすく)
+	if(Seconds >= 10)//30秒なら風を開始->10秒に(発生しやすく)
 	{
 		MoveBreeze(DirectX::XMFLOAT3(0.01f,0.0f,0.0f));//思ったより吹っ飛ぶので値は小さく！
 	}
-	if (Seconds >= 10)//35秒なら秒数リセット(0に)->5秒風が出るよう調整。
+	if (Seconds >= 15)//35秒なら秒数リセット(0に)->5秒風が出るよう調整。
 	{
 		Seconds = 0;
 	}
