@@ -56,17 +56,13 @@ void CPlayerManager::Update()
     float leftMoveSpeed = MOVE_SPEED;
     float rightMoveSpeed = MOVE_SPEED;
 
-    // 左プレイヤーがジャンプ中なら速度を半分にする
-    if (leftJump)
+    // どっちかのプレイヤーがジャンプ中なら速度を半分にする
+    if (leftJump || rightJump)
     {
+        rightMoveSpeed = JUMP_MOVE_SPEED;
         leftMoveSpeed = JUMP_MOVE_SPEED;
     }
 
-    // 右プレイヤーがジャンプ中なら速度を半分にする
-    if (rightJump)
-    {
-        rightMoveSpeed = JUMP_MOVE_SPEED;
-    }
 
     // 左移動
     if (IsKeyPress('A') && !L_IsSideGround)
