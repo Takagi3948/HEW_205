@@ -11,7 +11,7 @@ Goal::Goal()
 	, m_time(0)	
 {
 	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1], m_pos[2]);
-	m_box.size = DirectX::XMFLOAT3(0.5f, 0.5f, 0.5f);
+	m_box.size = DirectX::XMFLOAT3(0.5f, 2.0f, 0.5f);
 }
 
 Goal::~Goal()
