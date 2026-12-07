@@ -26,5 +26,7 @@ public:
 
 	//À•W‚Ìİ’è
 	void SetPos(float x, float y, float z);
+	// ƒS[ƒ‹‚ÌXÀ•W‚ğæ“¾
+	float* GetPos();
 
 };
