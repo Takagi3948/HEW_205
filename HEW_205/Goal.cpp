@@ -75,4 +75,7 @@ void Goal::SetPos(float x, float y, float z)
 
 	m_box.center = DirectX::XMFLOAT3(x, y, z);
 }
-
+float* Goal::GetPos()
+{
+	return m_pos;
+}
