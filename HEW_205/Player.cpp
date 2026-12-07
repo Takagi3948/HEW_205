@@ -4,12 +4,20 @@
 #include "Defines.h"
 #include "Input.h"
 
+const char* PlayerModelPath[] =
+{
+    "Assets/Model/player/playerred.fbx",
+    "Assets/Model/player/playerblue.fbx",
+};
+
 CPlayer::CPlayer()
     : m_pos{ 0.0f,0.0f,0.0f }
     , m_speedY(0.012f)
     , m_isGround(false)
     , m_collision()
     , m_sidecollision()
+    , m_pRedModel{ nullptr }
+    , m_pBlueModel{ nullptr }
     , m_pModel(nullptr)
     , m_modelOffset{ -0.6f,-0.4f,0.5f }
     //プレイヤー赤　：　-0.6f,-0.4f,0.5f
@@ -21,15 +29,30 @@ CPlayer::CPlayer()
     m_pModel = new Model();
     if (!m_pModel->Load("Assets/Model/player/playerred.fbx", 1.0f))
     {
-        MessageBox(NULL, "地面モデル読み込み失敗", "Load Error", MB_OK);
+        MessageBox(NULL, "プレイヤーモデル読み込み失敗", "Load Error", MB_OK);
     }
     m_pModel->AddAnimation("Assets/Model/player/playerred.fbx"); // モーションのデータだけ追加
     m_pModel->PlayAnime(0, true);
+
+
 
 }
 
 CPlayer::~CPlayer()
 {
+    for (int i = 0; i < PLAYER_MAX; i++)
+    {
+        if (m_pRedModel[i])
+        {
+            delete m_pRedModel[i];
+            m_pRedModel[i] = nullptr;
+        }
+        if (m_pBlueModel[i])
+        {
+            delete m_pBlueModel[i];
+            m_pBlueModel[i] = nullptr;
+        }
+    }
     if (m_pModel)
     {
         delete m_pModel;
@@ -173,25 +196,31 @@ void CPlayer::Draw()
             m_pModel->Draw(i);
         } 
 
+#ifdef _DEBUG
+        if (0)
+        {
+            //元の四角の表示
+            DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
 
-        //元の四角の表示
-        DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
+            DirectX::XMMATRIX Ry =
+                DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(90.0f));
+            DirectX::XMMATRIX S = DirectX::XMMatrixScaling(1.5f, 1.0f, 0.5f);//新たにm_sizeを作ったのでこちらで代用。
+            DirectX::XMMATRIX mat = S * Ry * T;
 
-        DirectX::XMMATRIX Ry =
-            DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(90.0f));
-        DirectX::XMMATRIX S = DirectX::XMMatrixScaling(1.5f, 1.0f, 0.5f);//新たにm_sizeを作ったのでこちらで代用。
-        DirectX::XMMATRIX mat = S * Ry * T;
-
-        //変換行列をGPUに渡すための前処理
-        mat = DirectX::XMMatrixTranspose(mat);
-        DirectX::XMFLOAT4X4 fMat;
-        //matをfMatに格納
-        DirectX::XMStoreFloat4x4(&fMat, mat);
+            //変換行列をGPUに渡すための前処理
+            mat = DirectX::XMMatrixTranspose(mat);
+            DirectX::XMFLOAT4X4 fMat;
+            //matをfMatに格納
+            DirectX::XMStoreFloat4x4(&fMat, mat);
 
 
-        //描画処理
-        Geometory::SetWorld(fMat);
-        Geometory::DrawBox();
+            //描画処理
+            Geometory::SetWorld(fMat);
+            Geometory::DrawBox();
+        }
+#endif // _DEBUG
+
+
 
     }
     else

@@ -151,26 +151,31 @@ void CStand::Draw()
 	}
 
 
+#ifdef _DEBUG
+	if (0)
+	{
+		//変換行列の計算　元の四角
+		T = DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, m_pos.z);
+		DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(0);
+		DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(0);
+		DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(angle);
+		R = Rx * Ry * Rz;
+		S = DirectX::XMMatrixScaling(m_size.x, m_size.y, m_size.z);//新たにm_sizeを作ったのでこちらで代用。
+		mat = S * R * T;
+
+		//変換行列をGPUに渡すための前処理
+		mat = DirectX::XMMatrixTranspose(mat);
+		//matをfMatに格納
+		DirectX::XMStoreFloat4x4(&fMat, mat);
 
 
-	//変換行列の計算　元の四角
-	T = DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, m_pos.z);
-	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(0);
-	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(0);
-	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(angle);
-	 R = Rx * Ry * Rz;
-	S = DirectX::XMMatrixScaling(m_size.x,m_size.y, m_size.z);//新たにm_sizeを作ったのでこちらで代用。
-	 mat = S * R * T;
+		//描画処理
+		Geometory::SetWorld(fMat);
+		Geometory::DrawBox();
+	}
 
-	//変換行列をGPUに渡すための前処理
-	mat = DirectX::XMMatrixTranspose(mat);
-	//matをfMatに格納
-	DirectX::XMStoreFloat4x4(&fMat, mat);
+#endif // DEBUG
 
-
-	//描画処理
-	Geometory::SetWorld(fMat);
-	Geometory::DrawBox();
 	
 }
 
