@@ -147,6 +147,9 @@
     <ClCompile Include="SceneManager.cpp">
       <Filter>ソース ファイル\Scene</Filter>
     </ClCompile>
+    <ClCompile Include="Breeze.cpp">
+      <Filter>ソース ファイル\Application</Filter>
+    </ClCompile>
     <ClCompile Include="Model.cpp">
       <Filter>ソース ファイル\System\Model</Filter>
     </ClCompile>
@@ -177,8 +180,8 @@
     <ClCompile Include="SceneTitle.cpp">
       <Filter>ソース ファイル\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Breeze.cpp">
-      <Filter>ソース ファイル\Application</Filter>
+    <ClCompile Include="Minimap.cpp">
+      <Filter>ソース ファイル\System</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -254,6 +257,9 @@
     <ClInclude Include="SceneManager.h">
       <Filter>ヘッダー ファイル\Scene</Filter>
     </ClInclude>
+    <ClInclude Include="Breeze.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
     <ClInclude Include="Model.h">
       <Filter>ヘッダー ファイル\System\Model</Filter>
     </ClInclude>
@@ -275,8 +281,8 @@
     <ClInclude Include="SceneResult.h">
       <Filter>ヘッダー ファイル\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Breeze.h">
-      <Filter>ヘッダー ファイル\Game</Filter>
+    <ClInclude Include="Minimap.h">
+      <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

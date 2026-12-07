@@ -2,6 +2,8 @@
 #include <DirectXMath.h>
 #include "Shader.h"
 #include "MeshBuffer.h"
+#include "Geometory.h"
+
 
 //おすすめ
 //プレイヤー⇔地面	Line(Ray)+Plane+Triangle
@@ -95,5 +97,8 @@ public:
 	static Result Hit(Plane plane, Line line);
 	//点と三角形の当たり判定
 	static Result Hit(Point point, Triangle triangle);
+
+	//当たり判定表示用デバッグ
+	static void Draw(Box box);
 };
 

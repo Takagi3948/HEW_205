@@ -242,3 +242,18 @@ Collision::Result Collision::Hit(Point point, Triangle triangle)
 
 	return out;
 }
+
+void Collision::Draw(Box box)
+{
+	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(
+		box.size.x, box.size.y, box.size.z);
+	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(
+		box.center.x, box.center.y, box.center.z);
+
+	DirectX::XMFLOAT4X4 fMat;
+	DirectX::XMMATRIX mat = S * T;
+	mat = DirectX::XMMatrixTranspose(mat);
+	DirectX::XMStoreFloat4x4(&fMat, mat);
+	Geometory::SetWorld(fMat);
+	Geometory::DrawBox();
+}

@@ -14,6 +14,7 @@ SceneGame::SceneGame()
 	,m_pStageManager(nullptr)
 	,m_pBreeze(nullptr)
 	,m_pCheckpoint(nullptr)
+	,m_pMinimap(nullptr)
 {
 	m_pStageManager = new CStageManager(1, 1);
 
@@ -30,7 +31,7 @@ SceneGame::SceneGame()
 
 	m_pStand = new CStand();
 
-
+	
 
 	m_pFruit = new CFruit();
 	m_pFruit->SetCamera(m_pCamera);
@@ -42,10 +43,16 @@ SceneGame::SceneGame()
 	m_pCheckpoint = new Checkpoint();
 	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
 
+	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
 }
 
 SceneGame::~SceneGame()
 {
+	if (m_pMinimap)
+	{
+		delete m_pMinimap;
+		m_pMinimap = nullptr;
+	}
 	if (m_pCheckpoint)
 	{
 		delete m_pCheckpoint;
@@ -125,7 +132,7 @@ void SceneGame::Update()
 
 
 	m_pCheckpoint->Update();
-	
+	m_pMinimap->Update();
 }
 
 void SceneGame::Draw()
@@ -147,6 +154,11 @@ void SceneGame::Draw()
 
 	m_pFruit->Draw();
 	m_pCheckpoint->Draw();
+
+	// 深度テストを無効化
+	SetDepthTest(DEPTH_DISABLE);
+	m_pMinimap->Draw();
+	SetDepthTest(DEPTH_ENABLE);
 }
 
 
