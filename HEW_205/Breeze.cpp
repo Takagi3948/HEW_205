@@ -20,6 +20,12 @@ void Breeze::MoveBreeze(DirectX::XMFLOAT3 MovePower)
 	m_pFruit->SetPos((MovePower.x + FruitPos.x), (MovePower.y + FruitPos.y), (MovePower.z + FruitPos.z));
 }
 
+void Breeze::ResetBeeze()
+{
+	Count60 = 0;
+	Seconds = 0;
+}
+
 void Breeze::Update()
 {
 	Count60++;
@@ -28,11 +34,20 @@ void Breeze::Update()
 		Seconds++;
 		Count60 = 0;
 	}
-	if(Seconds >= 30)//30秒なら風を開始
+
+	//今後ステージとして実装するならここから下をいじってください。
+	//(上のは時間用です。60FPS = 1s計算用)
+
+	if (m_pFruit->CheckRespown())//こちらで現在の値を確認する。
+	{
+		ResetBeeze();
+	}
+
+	if(Seconds >= 5)//30秒なら風を開始->10秒に(発生しやすく)
 	{
 		MoveBreeze(DirectX::XMFLOAT3(0.01f,0.0f,0.0f));//思ったより吹っ飛ぶので値は小さく！
 	}
-	if (Seconds >= 35)//35秒なら秒数リセット(0に)
+	if (Seconds >= 10)//35秒なら秒数リセット(0に)->5秒風が出るよう調整。
 	{
 		Seconds = 0;
 	}

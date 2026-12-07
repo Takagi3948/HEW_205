@@ -21,6 +21,7 @@ private:
 	CStand* m_pStand;
 	Collision::Info m_GroundCollision;	//対地面
 	Collision::Info m_EnemyCollision;	//対エネミー
+	bool b_CheckRespown;
 
 public:
 
@@ -69,4 +70,14 @@ public:
 
 	// チェックポイントへ移動
 	void CheckpointRespawn(float x, float y, float z);
+
+	//こちらで現在リスポーン状態を送り返す。
+	bool CheckRespown();
+	//SceneGame.cppにb_Checkrespownをfalseにしてもらうだけの関数。
+	void ResetRespown()
+	{
+		b_CheckRespown = false;
+	}
+	//上2つの関数をわざわざ作らずにOnGroundCollisionでBreezeのReset関数呼び出せばいいって？？
+	//Fruit.hとBreeze.hの無限ループ呼び出しでできなかったんだよ！！ちくしょう！！
 };
