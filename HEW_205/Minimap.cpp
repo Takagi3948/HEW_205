@@ -18,15 +18,15 @@ Minimap::Minimap(CPlayerManager* playerManager, Goal* goal)
 	m_pGoalTex = new Texture();
 
 	//ミニマップ画像読み込み
-	if (FAILED(m_pBarTex->Create("Assets/Model/StageProgressBar.png")))
+	if (FAILED(m_pBarTex->Create("Assets/Texture/StageProgressBar.png")))
 	{
 		MessageBox(NULL, "ステージバーの読み込み失敗", "Error", MB_OK);
 	}
-	if (FAILED(m_pPlayerTex->Create("Assets/Model/PlayerIcon.png")))
+	if (FAILED(m_pPlayerTex->Create("Assets/Texture/PlayerIcon.png")))
 	{
 		MessageBox(NULL, "プレイヤーアイコンの読み込み失敗", "Error", MB_OK);
 	}
-	if (FAILED(m_pGoalTex->Create("Assets/Model/Goal.png")))
+	if (FAILED(m_pGoalTex->Create("Assets/Texture/Goal.png")))
 	{
 		MessageBox(NULL, "ゴールアイコンの読み込み失敗", "Error", MB_OK);
 	}
