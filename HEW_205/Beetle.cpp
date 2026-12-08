@@ -15,3 +15,8 @@ CBeetle::~CBeetle()
 	}
 }
 
+void CBeetle::Update()
+{
+
+}
+
