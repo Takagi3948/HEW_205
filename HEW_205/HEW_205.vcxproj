@@ -177,6 +177,7 @@
     <ClCompile Include="Scorpion.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderList.cpp" />
+    <ClCompile Include="Sound.cpp" />
     <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="StageManager.cpp" />
     <ClCompile Include="Stand.cpp" />
@@ -217,6 +218,7 @@
     <ClInclude Include="Scorpion.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderList.h" />
+    <ClInclude Include="Sound.h" />
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="StageManager.h" />
     <ClInclude Include="Stand.h" />

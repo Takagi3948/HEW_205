@@ -17,6 +17,7 @@
 #include"Checkpoint.h"
 #include "SceneManager.h"
 #include"Minimap.h"
+#include "Sound.h"
 
 class SceneGame : public Scene
 {
@@ -45,7 +46,8 @@ private:
 	Breeze* m_pBreeze;
 	Checkpoint* m_pCheckpoint;
 	Minimap* m_pMinimap;
-
+	XAUDIO2_BUFFER* m_pBGM;	
+	IXAudio2SourceVoice* m_pBGMVoice;
 
 };
 
