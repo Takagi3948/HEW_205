@@ -9,23 +9,13 @@
 Goal::Goal()
 	:m_pos{ 0.0f,0.0f,0.0f }
 	, m_time(0)	
-	, m_pSE(nullptr)
-	, m_pSEVoice(nullptr)
 {
 	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1], m_pos[2]);
 	m_box.size = DirectX::XMFLOAT3(0.5f, 8.0f, 0.5f);
-
-	m_pSE = LoadSound("Sound/SE/goal.mp3", false);
 }
 
 Goal::~Goal()
 {
-	if (m_pSEVoice != nullptr)
-	{
-		m_pSEVoice->Stop();
-		m_pSEVoice->DestroyVoice();
-		m_pSEVoice = nullptr;
-	}
 }
 
 void Goal::Update(CFruit* fruit)
@@ -34,31 +24,28 @@ void Goal::Update(CFruit* fruit)
 
 	m_time += 1.0f / FPS;
 
-	// ã‚´ãƒ¼ãƒ«ã®å½“ãŸã‚Šåˆ¤å®šæƒ…å ±
+	// ƒS[ƒ‹‚Ì“–‚½‚è”»’èî•ñ
 	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1] +2.0f, m_pos[2]);
 
-	// ãƒ•ãƒ«ãƒ¼ãƒ„ã®å½“ãŸã‚Šåˆ¤å®šæƒ…å ±
+	// ƒtƒ‹[ƒc‚Ì“–‚½‚è”»’èî•ñ
 	Collision::Sphere sphere;
 
 	sphere.center = fruit->GetPos();
 	sphere.radius = fruit->GetRadius();
 
-	// çƒã¨å››è§’ã®å½“ãŸã‚Šåˆ¤å®š
+	// ‹…‚ÆlŠp‚Ì“–‚½‚è”»’è
 	Collision::Result result = Collision::Hit(sphere, m_box);
 
 	if (result.isHit)
 	{
-		m_pSEVoice = PlaySound(m_pSE);
-		m_pSEVoice->SetVolume(1.0f);
-
 		m_pos[1] = 100.0f;
-		MessageBox(NULL, "ã‚´ãƒ¼ãƒ«ï¼ï¼ï¼", "ã‚´ãƒ¼ãƒ«ï¼ï¼ï¼", MB_OK);
+		MessageBox(NULL, "ƒS[ƒ‹III", "ƒS[ƒ‹III", MB_OK);
 	}
 }
 
 void Goal::Draw()
 {
-	//å¤‰æ›è¡Œåˆ—ã®è¨ˆç®—
+	//•ÏŠ·s—ñ‚ÌŒvZ
 	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
 	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(m_time);
 	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(m_time);
@@ -67,18 +54,18 @@ void Goal::Draw()
 	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(1.0f,1.0f,1.0f);
 	DirectX::XMMATRIX mat = S * R * T;
 
-	//å¤‰æ›è¡Œåˆ—ã‚’GPUã«æ¸¡ã™ãŸã‚ã®å‰å‡¦ç†
+	//•ÏŠ·s—ñ‚ğGPU‚É“n‚·‚½‚ß‚Ì‘Oˆ—
 	mat = DirectX::XMMatrixTranspose(mat);
 	DirectX::XMFLOAT4X4 fMat;
-	//matã‚’fMatã«æ ¼ç´
+	//mat‚ğfMat‚ÉŠi”[
 	DirectX::XMStoreFloat4x4(&fMat, mat);
 
 
-	//æç”»å‡¦ç†
+	//•`‰æˆ—
 	Geometory::SetWorld(fMat);
 	Geometory::DrawBox();
 
-	//ãƒ‡ãƒãƒƒã‚°ç”¨å½“ãŸã‚Šåˆ¤å®šã®è¡¨ç¤º
+	//ƒfƒoƒbƒO—p“–‚½‚è”»’è‚Ì•\¦
 	//Collision::Draw(m_box);
 
 }

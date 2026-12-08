@@ -64,18 +64,6 @@
     <Filter Include="ヘッダー ファイル\System\Model">
       <UniqueIdentifier>{a2f5f2bb-c3d4-4249-afa3-5b6890d8117a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Scene\Game\Gimmick">
-      <UniqueIdentifier>{c6aa0b1e-6ea4-4a0d-a780-3cd72a6b0bf0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Scene\Game\Enemy">
-      <UniqueIdentifier>{2d0d5542-555a-410d-9d38-8d2898afe092}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\Scene\Game\Gimmick">
-      <UniqueIdentifier>{63f8c1ba-29b3-4ed2-a5ba-839507d9ce47}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\Scene\Game\Enemy">
-      <UniqueIdentifier>{28e8d976-7c62-4636-b31a-9728427c7dc6}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sprite.cpp">
@@ -120,6 +108,9 @@
     <ClCompile Include="Player.cpp">
       <Filter>ソース ファイル\Scene\Game\Player</Filter>
     </ClCompile>
+    <ClCompile Include="Stand.cpp">
+      <Filter>ソース ファイル\Scene\Game</Filter>
+    </ClCompile>
     <ClCompile Include="Collision.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
@@ -141,6 +132,12 @@
     <ClCompile Include="Ground.cpp">
       <Filter>ソース ファイル\Scene\Game\Stage</Filter>
     </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Goal.cpp">
+      <Filter>ソース ファイル\Scene\Game</Filter>
+    </ClCompile>
     <ClCompile Include="Scene.cpp">
       <Filter>ソース ファイル\Scene</Filter>
     </ClCompile>
@@ -149,6 +146,9 @@
     </ClCompile>
     <ClCompile Include="SceneManager.cpp">
       <Filter>ソース ファイル\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Breeze.cpp">
+      <Filter>ソース ファイル\Application</Filter>
     </ClCompile>
     <ClCompile Include="Model.cpp">
       <Filter>ソース ファイル\System\Model</Filter>
@@ -165,6 +165,9 @@
     <ClCompile Include="Model_morph.cpp">
       <Filter>ソース ファイル\System\Model</Filter>
     </ClCompile>
+    <ClCompile Include="Checkpoint.cpp">
+      <Filter>ソース ファイル\Scene\Game</Filter>
+    </ClCompile>
     <ClCompile Include="SceneGameover.cpp">
       <Filter>ソース ファイル\Scene</Filter>
     </ClCompile>
@@ -179,27 +182,6 @@
     </ClCompile>
     <ClCompile Include="Minimap.cpp">
       <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>ソース ファイル\Scene\Game\Enemy</Filter>
-    </ClCompile>
-    <ClCompile Include="Beetle.cpp">
-      <Filter>ソース ファイル\Scene\Game\Enemy</Filter>
-    </ClCompile>
-    <ClCompile Include="Scorpion.cpp">
-      <Filter>ソース ファイル\Scene\Game\Enemy</Filter>
-    </ClCompile>
-    <ClCompile Include="Stand.cpp">
-      <Filter>ソース ファイル\Scene\Game\Player</Filter>
-    </ClCompile>
-    <ClCompile Include="Breeze.cpp">
-      <Filter>ソース ファイル\Scene\Game\Gimmick</Filter>
-    </ClCompile>
-    <ClCompile Include="Checkpoint.cpp">
-      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
-    </ClCompile>
-    <ClCompile Include="Goal.cpp">
-      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -257,6 +239,9 @@
     <ClInclude Include="MainCamera.h">
       <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>ヘッダー ファイル\Scene\Game\Stage</Filter>
+    </ClInclude>
     <ClInclude Include="Ground.h">
       <Filter>ヘッダー ファイル\Scene\Game\Stage</Filter>
     </ClInclude>
@@ -272,8 +257,17 @@
     <ClInclude Include="SceneManager.h">
       <Filter>ヘッダー ファイル\Scene</Filter>
     </ClInclude>
+    <ClInclude Include="Breeze.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
     <ClInclude Include="Model.h">
       <Filter>ヘッダー ファイル\System\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Checkpoint.h">
+      <Filter>ヘッダー ファイル\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Goal.h">
+      <Filter>ヘッダー ファイル\Scene\Game</Filter>
     </ClInclude>
     <ClInclude Include="SceneGameover.h">
       <Filter>ヘッダー ファイル\Scene</Filter>
@@ -289,24 +283,6 @@
     </ClInclude>
     <ClInclude Include="Minimap.h">
       <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Enemy.h">
-      <Filter>ヘッダー ファイル\Scene\Game\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="Beetle.h">
-      <Filter>ヘッダー ファイル\Scene\Game\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="Scorpion.h">
-      <Filter>ヘッダー ファイル\Scene\Game\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="Breeze.h">
-      <Filter>ヘッダー ファイル\Scene\Game\Gimmick</Filter>
-    </ClInclude>
-    <ClInclude Include="Goal.h">
-      <Filter>ヘッダー ファイル\Scene\Game\Stage</Filter>
-    </ClInclude>
-    <ClInclude Include="Checkpoint.h">
-      <Filter>ヘッダー ファイル\Scene\Game\Stage</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

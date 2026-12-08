@@ -7,7 +7,6 @@
 #include "Defines.h"
 #include "ShaderList.h"
 #include "SceneManager.h"
-#include "Sound.h"
 
 
 HRESULT Init(HWND hWnd, UINT width, UINT height)
@@ -26,17 +25,11 @@ HRESULT Init(HWND hWnd, UINT width, UINT height)
 	//シーン
 	InitSceneManager();
 
-	//サウンド
-	//InitSound();
-
 	return hr;
 }
 
 void Uninit()
 {
-	// サウンド
-	//UninitSound();
-
 	//シーン
 	UninitSceneManager();
 

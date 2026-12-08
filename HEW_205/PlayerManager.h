@@ -3,7 +3,6 @@
 #include "Shader.h"
 #include "MeshBuffer.h"
 #include "Player.h"
-#include "Sound.h"
 
 class CPlayerManager {
 private:
@@ -12,17 +11,14 @@ private:
 	DirectX::XMFLOAT4 Position;
 	DirectX::XMFLOAT3 R_Pos;
 	DirectX::XMFLOAT3 L_Pos;
-	float leftVelocityY;		//ã‚¸ãƒ£ãƒ³ãƒ—ç”¨
-	float rightVelocityY;		//ã‚¸ãƒ£ãƒ³ãƒ—ç”¨
+	float leftVelocityY;		//ƒWƒƒƒ“ƒv—p
+	float rightVelocityY;		//ƒWƒƒƒ“ƒv—p
 	bool leftJump;
 	bool rightJump;
 	bool L_isGround;
 	bool R_isGround;
 	bool L_IsSideGround;
 	bool R_IsSideGround;
-	bool m_isMoving;
-	XAUDIO2_BUFFER* m_pSE[2];				// SEãƒ‡ãƒ¼ã‚¿
-	IXAudio2SourceVoice* m_pSEVoice[2];	// SEå†ç”Ÿç”¨ãƒœã‚¤ã‚¹
 	PLAYER_MOVE RedType;
 	PLAYER_MOVE BlueType;
 
@@ -31,10 +27,10 @@ public:
 	CPlayerManager();
 	~CPlayerManager();
 
-	//æ›´æ–°å‡¦ç†
+	//XVˆ—
 	void Update();
 
-	//æç”»å‡¦ç†
+	//•`‰æˆ—
 	void Draw();
 
 	DirectX::XMFLOAT4 GetPos();
@@ -52,6 +48,6 @@ public:
 
 	void Reset();
 
-	// ãƒã‚§ãƒƒã‚¯ãƒã‚¤ãƒ³ãƒˆã¸ç§»å‹•
+	// ƒ`ƒFƒbƒNƒ|ƒCƒ“ƒg‚ÖˆÚ“®
 	void CheckpointRespawn(float x, float y, float z);
 };

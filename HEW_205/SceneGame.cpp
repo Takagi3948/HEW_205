@@ -15,12 +15,8 @@ SceneGame::SceneGame()
 	,m_pBreeze(nullptr)
 	,m_pCheckpoint(nullptr)
 	,m_pMinimap(nullptr)
-	,m_pBGM(nullptr)
-	,m_pBGMVoice(nullptr)
 {
 	m_pStageManager = new CStageManager(1, 1);
-
-	InitSound();
 
 	m_pGoal = new Goal;
 	m_pGoal->SetPos(30.0f, 2.0f, 0.0f);
@@ -48,23 +44,10 @@ SceneGame::SceneGame()
 	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
 
 	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
-
-	m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
-	if (m_pBGM != nullptr)
-	{
-		m_pBGMVoice = PlaySound(m_pBGM);
-		m_pBGMVoice->SetVolume(0.05f);
-	}
 }
 
 SceneGame::~SceneGame()
 {
-	if (m_pBGMVoice)
-	{
-		m_pBGMVoice->Stop();
-		m_pBGMVoice->DestroyVoice();
-		m_pBGMVoice = nullptr;
-	}
 	if (m_pMinimap)
 	{
 		delete m_pMinimap;
@@ -115,8 +98,6 @@ SceneGame::~SceneGame()
 		delete m_pBreeze;
 		m_pBreeze = nullptr;
 	}
-	
-	UninitSound();
 }
 
 void SceneGame::Update()

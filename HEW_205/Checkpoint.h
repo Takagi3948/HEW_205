@@ -1,6 +1,5 @@
 #pragma once
 #include"Collision.h"
-#include "Sound.h"
 
 class Checkpoint
 {
@@ -12,9 +11,6 @@ private:
 
     bool m_isActive;              // 有効になったか
     Collision::Box m_collision;   // 四角の当たり判定
-
-    XAUDIO2_BUFFER* m_pSE;				// SEデータ
-    IXAudio2SourceVoice* m_pSEVoice;	// SE再生用ボイス
 
 public:
     Checkpoint();

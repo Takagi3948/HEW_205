@@ -10,20 +10,11 @@ Checkpoint::Checkpoint()
 	, m_time(0.0f)
 	, m_isActive(false)
 	, m_collision{ {0.0f,0.0f,0.0f},{1.0f,1.0f,1.0f} }
-	, m_pSE(nullptr)
-	, m_pSEVoice(nullptr)
 {
-	m_pSE = LoadSound("Sound/SE/checkpoint.mp3", false);
 }
 
 Checkpoint::~Checkpoint()
 {
-	if (m_pSEVoice != nullptr)
-	{
-		m_pSEVoice->Stop();
-		m_pSEVoice->DestroyVoice();
-		m_pSEVoice = nullptr;
-	}
 }
 
 void Checkpoint::Update()
@@ -111,9 +102,6 @@ void Checkpoint::CheckPlayerCollision(DirectX::XMFLOAT4 playerPos)
     {
         m_isActive = true;
 		m_pos[1] += 0.5f;
-
-		m_pSEVoice = PlaySound(m_pSE);
-		m_pSEVoice->SetVolume(1.0f);
     }
 }
 

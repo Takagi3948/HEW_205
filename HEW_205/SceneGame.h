@@ -17,7 +17,6 @@
 #include"Checkpoint.h"
 #include "SceneManager.h"
 #include"Minimap.h"
-#include "Sound.h"
 
 class SceneGame : public Scene
 {
@@ -26,7 +25,7 @@ public:
 	~SceneGame();
 	void Update() final;
 	void Draw() final;
-	void ModelDraw(Model* model, float posX, float posY, float posZ, float sizeX, float sizeY, float sizeZ);
+	void ModelDraw(Model* model,float posX, float posY, float posZ, float sizeX, float sizeY, float sizeZ);
 	void R_IsHitGround();
 	void L_IsHitGround();
 	void R_IsHitSideGround();
@@ -46,8 +45,8 @@ private:
 	Breeze* m_pBreeze;
 	Checkpoint* m_pCheckpoint;
 	Minimap* m_pMinimap;
-	XAUDIO2_BUFFER* m_pBGM;				// BGMデータ
-	IXAudio2SourceVoice* m_pBGMVoice;	// BGM再生用ボイス
+
+
 };
 
 #endif // __SCENE_GAME_H__
