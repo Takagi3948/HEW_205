@@ -90,8 +90,7 @@ CStageManager::CStageManager(int World, int Stage)
 				// 対応するステージのコンテナにEnemyを生成
 				v_Enemy.emplace_back(new CEnemy(
 					StageInfo.Pos[0], StageInfo.Pos[1], StageInfo.Pos[2],
-					StageInfo.Size[0], StageInfo.Size[1], StageInfo.Size[2],
-					StageInfo.type));
+					StageInfo.Size[0], StageInfo.Size[1], StageInfo.Size[2]));
 				break;
 
 			}

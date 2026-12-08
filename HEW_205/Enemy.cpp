@@ -2,10 +2,9 @@
 #include "Geometory.h"
 #include <DirectXMath.h>
 
-CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez, int type)
+CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez)
 	:m_pos{ posx,posy,posz }
 	,m_scale{ sizex,sizey,sizez }
-	,type(type)
 	,m_collision()
 	,m_pModel(nullptr)
     ,m_pCamera(nullptr)

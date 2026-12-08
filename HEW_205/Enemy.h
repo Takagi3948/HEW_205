@@ -10,13 +10,12 @@ class CEnemy {
 private:
 	float m_pos[3];		//座標
 	float m_scale[3];	//拡大率
-	int type;			//タイプ名
 	Collision::Info m_collision;		//当たり判定の情報
 	Model* m_pModel;			//モデル
 	Camera* m_pCamera;
 
 public:
-	CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez,int type);
+	CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez);
 	~CEnemy();
 
 	//更新処理
