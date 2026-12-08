@@ -4,6 +4,7 @@
 #include "MeshBuffer.h"
 
 #include "Collision.h"
+#include "Sound.h"
 
 class CFruit;
 
@@ -13,6 +14,9 @@ private:
 	float m_time;	//アニメーション経過時間
 
 	Collision::Box m_box;
+
+	XAUDIO2_BUFFER* m_pSE;				// SEデータ
+	IXAudio2SourceVoice* m_pSEVoice;	// SE再生用ボイス
 public:
 	Goal();
 	~Goal();
