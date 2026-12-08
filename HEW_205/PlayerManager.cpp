@@ -19,20 +19,35 @@ CPlayerManager::CPlayerManager()
 	, R_isGround(false)
 	, R_IsSideGround(false)
 	, L_IsSideGround(false)
+	, m_isMoving(false)
+	, m_pSE{nullptr, nullptr}
+	, m_pSEVoice{nullptr, nullptr}
 	, RedType(PLAYER_IDLE)
 	, BlueType(PLAYER_IDLE)
 {
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, L_Pos.z);
     m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, R_Pos.z);
+    m_pSE[0] = LoadSound("Sound/SE/run.mp3", true);
+	 m_pSE[1] = LoadSound("Sound/SE/jump.mp3", false);
 }
 
 CPlayerManager::~CPlayerManager()
 {
-    if (m_pLeftPlayer)
-    {
-        delete m_pLeftPlayer;
-        m_pLeftPlayer = nullptr;
-    }
+	for (int i = 0; i < 2; i++)
+	{
+		if (m_pSEVoice[i] != nullptr)
+		{
+			m_pSEVoice[i]->Stop();
+			m_pSEVoice[i]->DestroyVoice();
+			m_pSEVoice[i] = nullptr;
+		}
+	}
+
+	if (m_pLeftPlayer)
+	{
+		delete m_pLeftPlayer;
+		m_pLeftPlayer = nullptr;
+	}
 
 	if (m_pRightPlayer)
 	{
@@ -45,104 +60,131 @@ CPlayerManager::~CPlayerManager()
 
 void CPlayerManager::Update()
 {
-    // ˆÚ“®‘¬“x
-    const float MOVE_SPEED = 0.03f;
-    const float JUMP_MOVE_SPEED = MOVE_SPEED * 0.5f;
+	m_isMoving = false;
 
-    // d—Í
-    const float PLAYERGRAVITY = 0.012f;
-    const float JUMPGRAVITY = 0.015f;
+	//ç§»å‹•å‰ã®åº§æ¨™ã‚’ã‚»ãƒƒãƒˆ
+	//m_pLeftPlayer->SetLineStart(L_Pos);
+	//m_pRightPlayer->SetLineStart(R_Pos);
 
-    // ƒWƒƒƒ“ƒv—Í
-    const float JUMP_POWER = 0.15f;
+	// ç§»å‹•é€Ÿåº¦
+	const float MOVE_SPEED = 0.03f;
 
-    // ¶‰E‚»‚ê‚¼‚ê‚ÌˆÚ“®‘¬“x
-    float leftMoveSpeed = MOVE_SPEED;
-    float rightMoveSpeed = MOVE_SPEED;
+	// é‡åŠ›
+	const float PLAYERGRAVITY = 0.012f;
+	const float JUMPGRAVITY = 0.015f;
 
-    // ‚Ç‚Á‚¿‚©‚ÌƒvƒŒƒCƒ„[‚ªƒWƒƒƒ“ƒv’†‚È‚ç‘¬“x‚ğ”¼•ª‚É‚·‚é
-    if (leftJump || rightJump)
-    {
-        rightMoveSpeed = JUMP_MOVE_SPEED;
-        leftMoveSpeed = JUMP_MOVE_SPEED;
-    }
+	// ã‚¸ãƒ£ãƒ³ãƒ—åŠ›
+	const float JUMP_POWER = 0.15f;
+
+	// å£ã«ã¶ã¤ã‹ã£ã¦ã„ãªã„ã¨ãã®ã¿ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ç§»å‹•
+	if (IsKeyPress('A') && !L_IsSideGround)
+	{
+		L_Pos.x -= MOVE_SPEED;
+		R_Pos.x -= MOVE_SPEED;
+
+		m_isMoving = true;
+	}
+	if (IsKeyPress(VK_LEFT) && !L_IsSideGround)
+	{
+		L_Pos.x -= MOVE_SPEED;
+		R_Pos.x -= MOVE_SPEED;
+
+		m_isMoving = true;
+	}
 
 
-    // ¶ˆÚ“®
-    if (IsKeyPress('A') && !L_IsSideGround)
-    {
-        L_Pos.x -= leftMoveSpeed;
-        R_Pos.x -= rightMoveSpeed;
-    }
+	if (IsKeyPress('D') && !R_IsSideGround)
+	{
+		L_Pos.x += MOVE_SPEED;
+		R_Pos.x += MOVE_SPEED;
 
-    if (IsKeyPress(VK_LEFT) && !L_IsSideGround)
-    {
-        L_Pos.x -= leftMoveSpeed;
-        R_Pos.x -= rightMoveSpeed;
-    }
+		m_isMoving = true;
+	}
+	if (IsKeyPress(VK_RIGHT) && !R_IsSideGround)
+	{
+		L_Pos.x += MOVE_SPEED;
+		R_Pos.x += MOVE_SPEED;
 
-    // ‰EˆÚ“®
-    if (IsKeyPress('D') && !R_IsSideGround)
-    {
-        L_Pos.x += leftMoveSpeed;
-        R_Pos.x += rightMoveSpeed;
-    }
+		m_isMoving = true;
+	}
 
-    if (IsKeyPress(VK_RIGHT) && !R_IsSideGround)
-    {
-        L_Pos.x += leftMoveSpeed;
-        R_Pos.x += rightMoveSpeed;
-    }
+	if (m_isMoving)
+	{
+		if (m_pSEVoice[0] == nullptr)
+		{
+			m_pSEVoice[0] = PlaySound(m_pSE[0]);
+			
+			if (m_pSEVoice[0] != nullptr)
+			{
+				m_pSEVoice[0]->SetVolume(1.0f);
+			}
+		}
+	}
+	else
+	{
+		if (m_pSEVoice[0] != nullptr)
+		{
+			m_pSEVoice[0]->Stop();
+			m_pSEVoice[0]->DestroyVoice();
+			m_pSEVoice[0] = nullptr;
+		}
+	}
 
-    // ’n–Ê‚É‚¢‚é‚Æ‚«‚¾‚¯ƒWƒƒƒ“ƒv
-    // ¶ƒvƒŒƒCƒ„[ƒWƒƒƒ“ƒv
-    if (IsKeyTrigger('W') && !leftJump && L_isGround)
-    {
-        leftVelocityY = JUMP_POWER;
-        leftJump = true;
-        L_isGround = false;
-    }
+	//åœ°é¢ã«ã„ã‚‹ã¨ãã ã‘ã‚¸ãƒ£ãƒ³ãƒ—
+	// å·¦ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¸ãƒ£ãƒ³ãƒ—
+	if (IsKeyTrigger('W') && !leftJump && L_isGround)
+	{
+		leftVelocityY = JUMP_POWER;
+		leftJump = true;
+		L_isGround = false;
 
-    // ‰EƒvƒŒƒCƒ„[ƒWƒƒƒ“ƒv
-    if (IsKeyTrigger(VK_UP) && !rightJump && R_isGround)
-    {
-        rightVelocityY = JUMP_POWER;
-        rightJump = true;
-        R_isGround = false;
-    }
+		m_pSEVoice[1] = PlaySound(m_pSE[1]);
+		m_pSEVoice[1]->SetVolume(1.0f);
+	}
 
-    // ’n–Ê‚É‚¢‚È‚¢‚©‚ÂƒWƒƒƒ“ƒv‚µ‚Ä‚¢‚È‚¯‚ê‚Îd—Íˆ—
-    if (!L_isGround && !leftJump)
-    {
-        L_Pos.y -= leftVelocityY;
-        leftVelocityY += PLAYERGRAVITY;
-    }
+	// å³ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¸ãƒ£ãƒ³ãƒ—
+	if (IsKeyTrigger(VK_UP) && !rightJump && R_isGround)
+	{
+		rightVelocityY = JUMP_POWER;
+		rightJump = true;
+		R_isGround = false;
 
-    if (!R_isGround && !rightJump)
-    {
-        R_Pos.y -= rightVelocityY;
-        rightVelocityY += PLAYERGRAVITY;
-    }
+		m_pSEVoice[1] = PlaySound(m_pSE[1]);
+		m_pSEVoice[1]->SetVolume(1.0f);
+	}
 
-    // ¶ƒWƒƒƒ“ƒvXV
-    if (leftJump)
-    {
-        L_Pos.y += leftVelocityY;
-        leftVelocityY -= JUMPGRAVITY;
-    }
+	//åœ°é¢ã«ã„ãªã„ã‹ã¤ã‚¸ãƒ£ãƒ³ãƒ—ã—ã¦ã„ãªã‘ã‚Œã°é‡åŠ›ã®å‡¦ç†
+	if (!L_isGround && !leftJump)
+	{
+		L_Pos.y -= leftVelocityY;
+		leftVelocityY += PLAYERGRAVITY;
+	}
+		
+	if (!R_isGround && !rightJump)
+	{
+		R_Pos.y -= rightVelocityY;
+		rightVelocityY += PLAYERGRAVITY;
+	}
+		
+	// å·¦ã‚¸ãƒ£ãƒ³ãƒ—æ›´æ–°
+	if (leftJump)
+	{
+		L_Pos.y += leftVelocityY;
+		leftVelocityY -= JUMPGRAVITY;
+	}
 
-	// ‰EƒWƒƒƒ“ƒvXV
+	// å³ã‚¸ãƒ£ãƒ³ãƒ—æ›´æ–°
 	if (rightJump)
 	{
 		R_Pos.y += rightVelocityY;
 		rightVelocityY -= JUMPGRAVITY;
 	}
 	
-	//‰¼’u‚«‚Ìƒ^ƒCƒv•ÏX
+	//ä»®ç½®ãã®ã‚¿ã‚¤ãƒ—å¤‰æ›´
 	RedType = PLAYER_RUN;
 	BlueType = PLAYER_RUN;
 
-	// À•W‚ğ”½‰f
+	// åº§æ¨™ã‚’åæ˜ 
 	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
 	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
 
@@ -167,25 +209,25 @@ DirectX::XMFLOAT4 CPlayerManager::GetPos()
     return Position;
 }
 
-// ‰E“–‚½‚è”»’è
+// å³å½“ãŸã‚Šåˆ¤å®š
 Collision::Info CPlayerManager::RightGetCollision()
 {
     return m_pRightPlayer->GetCollision();
 }
 
-// ‰E“–‚½‚è”»’èi‰¡j
+// å³å½“ãŸã‚Šåˆ¤å®šï¼ˆæ¨ªï¼‰
 Collision::Info CPlayerManager::RightGetSideCollision()
 {
     return m_pRightPlayer->GetSideCollision();
 }
 
-// ¶“–‚½‚è”»’è
+// å·¦å½“ãŸã‚Šåˆ¤å®š
 Collision::Info CPlayerManager::LeftGetCollision()
 {
     return m_pLeftPlayer->GetCollision();
 }
 
-// ¶“–‚½‚è”»’èi‰¡j
+// å·¦å½“ãŸã‚Šåˆ¤å®šï¼ˆæ¨ªï¼‰
 Collision::Info CPlayerManager::LeftGetSideCollision()
 {
     return m_pLeftPlayer->GetSideCollision();
@@ -230,7 +272,7 @@ void CPlayerManager::RightOnSideCollision(Collision::Result collision, int side)
         break;
     }
 
-    // “ñl‚Ì‹——£‚ğˆê’è‚É‚·‚é
+    // äºŒäººã®è·é›¢ã‚’ä¸€å®šã«ã™ã‚‹
     L_Pos.x = R_Pos.x - PLAYER_DISTANCE;
 
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
@@ -254,7 +296,7 @@ void CPlayerManager::LeftOnSideCollision(Collision::Result collision, int side)
         break;
     }
 
-    // “ñl‚Ì‹——£‚ğˆê’è‚É‚·‚é
+    // äºŒäººã®è·é›¢ã‚’ä¸€å®šã«ã™ã‚‹
     R_Pos.x = L_Pos.x + PLAYER_DISTANCE;
 
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
@@ -276,7 +318,7 @@ void CPlayerManager::CheckpointRespawn(float x, float y, float z)
     L_Pos = { x - PLAYER_DISTANCE * 0.5f, y, z };
     R_Pos = { x + PLAYER_DISTANCE * 0.5f, y, z };
 
-    // —‰ºEƒWƒƒƒ“ƒvó‘Ô‚ğƒŠƒZƒbƒg
+    // è½ä¸‹ãƒ»ã‚¸ãƒ£ãƒ³ãƒ—çŠ¶æ…‹ã‚’ãƒªã‚»ãƒƒãƒˆ
     leftVelocityY = 0.0f;
     rightVelocityY = 0.0f;
     leftJump = false;

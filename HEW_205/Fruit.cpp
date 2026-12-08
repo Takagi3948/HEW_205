@@ -29,6 +29,8 @@ CFruit::CFruit()
 	, m_pGround(nullptr)
 	, m_EnemyCollision()
 	, m_GroundCollision()
+	, m_pSE{nullptr, nullptr, nullptr}
+	, m_pSEVoice(nullptr)
 	, b_CheckRespown(false)
 {
 	m_pModel = new Model();
@@ -41,10 +43,20 @@ CFruit::CFruit()
 	m_EnemyCollision.type = Collision::eSphere;
 	m_GroundCollision.type = Collision::eLine;
 
+	m_pSE[0] = LoadSound("Sound/SE/bound.mp3", false);
+	m_pSE[1] = LoadSound("Sound/SE/damage.mp3", false);
+	m_pSE[2] = LoadSound("Sound/SE/dead.mp3", false);
 }
 
 CFruit::~CFruit()
 {
+	if (m_pSEVoice != nullptr)
+	{
+		m_pSEVoice->Stop();
+		m_pSEVoice->DestroyVoice();
+		m_pSEVoice = nullptr;
+	}
+
 	m_pCamera = nullptr;
 	m_pGround = nullptr;
 
@@ -137,6 +149,9 @@ void CFruit::Update()
 				// 台へのめり込み防止
 				m_pos.x = hitPos.x + n.x * PUSH_OUT;
 				m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
+
+				m_pSEVoice = PlaySound(m_pSE[0]);
+				m_pSEVoice->SetVolume(1.0f);
 			}
 		}
 	}
@@ -290,10 +305,15 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	m_pos.x = closestX + nx * (radius + PUSH_OUT);
 	m_pos.y = closestY + ny * (radius + PUSH_OUT);
 
+	m_pSEVoice = PlaySound(m_pSE[1]);
+	m_pSEVoice->SetVolume(1.0f);
 }
 
 void CFruit::OnGroundCollision(Collision::Result collision)
 {
+	m_pSEVoice = PlaySound(m_pSE[2]);
+	m_pSEVoice->SetVolume(1.0f);
+
 	m_pos.x = -100.0f;
 	MessageBox(NULL, "死！！！", "死！！！", MB_OK);
 	b_CheckRespown = true;
