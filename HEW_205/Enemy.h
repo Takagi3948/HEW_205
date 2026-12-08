@@ -11,15 +11,17 @@ private:
 	float m_pos[3];		//座標
 	float m_scale[3];	//拡大率
 	Collision::Info m_collision;		//当たり判定の情報
-	Model* m_pModel;			//モデル
 	Camera* m_pCamera;
+
+protected:
+	Model* m_pModel;			//モデル
 
 public:
 	CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez);
-	~CEnemy();
+	virtual ~CEnemy();
 
-	//更新処理
-	void Update();
+	//更新処理 
+	virtual void Update();
 
 	//描画処理
 	void Draw();
