@@ -69,14 +69,14 @@ void CEnemy::Draw()
             // メッシュに割り当てられているマテリアルを取得 
             Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
 
-            material.ambient.x = 1.0f; // xは赤(r)を示す 
-            material.ambient.y = 1.0f; // yは緑(g)を示す 
-            material.ambient.z = 1.0f; // zは青(b)を示す
+            material.ambient.x = 3.0f; // xは赤(r)を示す 
+            material.ambient.y = 3.0f; // yは緑(g)を示す 
+            material.ambient.z = 3.0f; // zは青(b)を示す
 
             // シェーダーへマテリアルを設定 
             ShaderList::SetMaterial(material);
 
-            //アニメーション（保留）
+            //アニメーション
 
             m_pModel->SetVertexShader(ShaderList::GetVS(ShaderList::VS_ANIME));
             DirectX::XMFLOAT4X4 bones[200];
@@ -92,6 +92,10 @@ void CEnemy::Draw()
 
             // モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
             m_pModel->Draw(i);
+
+
+
+
         }
 
     }

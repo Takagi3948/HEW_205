@@ -13,6 +13,8 @@
 #include "Defines.h"
 #include "Ground.h"
 #include "Enemy.h"
+#include "Beetle.h"
+#include "Scorpion.h"
 #include "Camera.h"
 #include <vector>	// 1.€”õ
 using namespace std;

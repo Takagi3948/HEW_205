@@ -1,3 +1,4 @@
+#pragma once
 #include <DirectXMath.h>
 #include "Shader.h"
 #include "MeshBuffer.h"
@@ -15,6 +16,7 @@ private:
 
 protected:
 	Model* m_pModel;			//ƒ‚ƒfƒ‹
+	DirectX::XMFLOAT3 m_modelOffset;	// ƒ‚ƒfƒ‹‚ÌˆÊ’u•â³
 
 public:
 	CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez);

@@ -88,7 +88,7 @@ CStageManager::CStageManager(int World, int Stage)
 
 			case 1://障害物
 				// 対応するステージのコンテナにEnemyを生成
-				v_Enemy.emplace_back(new CEnemy(
+				v_Enemy.emplace_back(new CBeetle(
 					StageInfo.Pos[0], StageInfo.Pos[1], StageInfo.Pos[2],
 					StageInfo.Size[0], StageInfo.Size[1], StageInfo.Size[2]));
 				break;
@@ -240,7 +240,7 @@ int CStageManager::GetEnemyCount()
 //敵の当たり判定の取得
 Collision::Info CStageManager::GetEnemyCollision(int num)
 {
-	if (num < 0 || num >= v_Ground.size())
+	if (num < 0 || num >= v_Enemy.size())
 	{
 		return Collision::Info();
 	}

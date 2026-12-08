@@ -11,7 +11,7 @@
 class CBeetle : public CEnemy
 {
 
-private:
+public:
 	CBeetle(float posx, float posy, float posz, float sizex, float sizey, float sizez);
 	~CBeetle();
 
