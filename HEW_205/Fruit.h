@@ -24,6 +24,7 @@ private:
 	Collision::Info m_EnemyCollision;	//対エネミー
 	XAUDIO2_BUFFER* m_pSE[3];				// SEデータ
 	IXAudio2SourceVoice* m_pSEVoice;	// SE再生用ボイス
+	bool b_CheckRespown;
 
 public:
 
@@ -72,4 +73,14 @@ public:
 
 	// チェックポイントへ移動
 	void CheckpointRespawn(float x, float y, float z);
+
+	//こちらで現在リスポーン状態を送り返す。
+	bool CheckRespown();
+	//SceneGame.cppにb_Checkrespownをfalseにしてもらうだけの関数。
+	void ResetRespown()
+	{
+		b_CheckRespown = false;
+	}
+	//上2つの関数をわざわざ作らずにOnGroundCollisionでBreezeのReset関数呼び出せばいいって？？
+	//Fruit.hとBreeze.hの無限ループ呼び出しでできなかったんだよ！！ちくしょう！！
 };

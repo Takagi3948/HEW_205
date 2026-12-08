@@ -13,6 +13,7 @@
 #include "Defines.h"
 #include "Ground.h"
 #include "Enemy.h"
+#include "Camera.h"
 #include <vector>	// 1.準備
 using namespace std;
 
@@ -30,8 +31,8 @@ typedef struct StageInfo{
 class CStageManager{
 private:
 	StageInfo StageInfo;	//オブジェクト情報
-	vector<Ground> v_Ground;	//ステージごとの足場格納コンテナ(形きもすぎ)
-	vector<CEnemy> v_Enemy;//ステージごとの障害物格納コンテナ(形きもすぎ)
+	vector<Ground*> v_Ground;	//ステージごとの足場格納コンテナ(形きもすぎ)
+	vector<CEnemy*> v_Enemy;//ステージごとの障害物格納コンテナ(形きもすぎ)
 
 public:
 	CStageManager(int World = 1, int Stage = 1);
@@ -40,6 +41,8 @@ public:
 	void Update();
 
 	void Draw();
+
+	void SetCamera(Camera* camera);
 
 	Collision::Info GetGroundCollision();
 	Collision::Info GetEnemyCollision();

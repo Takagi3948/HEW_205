@@ -3,6 +3,20 @@
 #include "Shader.h"
 #include "MeshBuffer.h"
 #include "Collision.h"
+#include "Model.h"
+#include "Sprite.h"
+#include "ShaderList.h"
+
+enum PLAYER_MOVE
+{
+	PLAYER_IDLE,	//待機
+	PLAYER_RUN,		//走る
+	PLAYER_JUMP,	//ジャンプ
+
+
+	PLAYER_MAX
+};
+
 
 class CPlayer {
 private:
@@ -10,7 +24,11 @@ private:
 	Collision::Info m_collision; //  当たり判定の情報
 	Collision::Info m_sidecollision; //  横の当たり判定の情報
 	float m_speedY;
-	bool  m_isGround;
+	bool  m_isGround;	
+	Model* m_pModel;
+	DirectX::XMFLOAT3 m_modelOffset;	// モデルの位置補正
+	Model* m_pRedModel[PLAYER_MAX];	//赤プレイヤーモデル
+	Model* m_pBlueModel[PLAYER_MAX];//青プレイヤーモデル
 
 public:
 	CPlayer();
@@ -25,11 +43,10 @@ public:
 	}
 
 	//更新処理
-	void Update();
+	void Update(int player, PLAYER_MOVE type);
 
 	//描画処理
-	void Draw();
-
+	void Draw(int player , PLAYER_MOVE type);
 
 	//座標の設定
 	void SetPos(float x, float y, float z);

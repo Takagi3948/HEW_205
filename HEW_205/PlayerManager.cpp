@@ -1,7 +1,8 @@
+
 #include "PlayerManager.h"
 #include "Geometory.h"
 #include <DirectXMath.h>
-#include"Defines.h"
+#include "Defines.h"
 #include "Input.h"
 
 CPlayerManager::CPlayerManager()
@@ -21,14 +22,14 @@ CPlayerManager::CPlayerManager()
 	, m_isMoving(false)
 	, m_pSE{nullptr, nullptr}
 	, m_pSEVoice{nullptr, nullptr}
+	, RedType(PLAYER_IDLE)
+	, BlueType(PLAYER_IDLE)
 {
-	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, L_Pos.z);
-	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, R_Pos.z);
-
-	m_pSE[0] = LoadSound("Sound/SE/run.mp3", true);
-	m_pSE[1] = LoadSound("Sound/SE/jump.mp3", false);
+    m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, L_Pos.z);
+    m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, R_Pos.z);
+    m_pSE[0] = LoadSound("Sound/SE/run.mp3", true);
+	 m_pSE[1] = LoadSound("Sound/SE/jump.mp3", false);
 }
-
 
 CPlayerManager::~CPlayerManager()
 {
@@ -53,27 +54,29 @@ CPlayerManager::~CPlayerManager()
 		delete m_pRightPlayer;
 		m_pRightPlayer = nullptr;
 	}
+
+
 }
 
 void CPlayerManager::Update()
 {
 	m_isMoving = false;
 
-	//ˆÚ“®‘O‚ÌÀ•W‚ðƒZƒbƒg
+	//ç§»å‹•å‰ã®åº§æ¨™ã‚’ã‚»ãƒƒãƒˆ
 	//m_pLeftPlayer->SetLineStart(L_Pos);
 	//m_pRightPlayer->SetLineStart(R_Pos);
 
-	// ˆÚ“®‘¬“x
+	// ç§»å‹•é€Ÿåº¦
 	const float MOVE_SPEED = 0.03f;
 
-	// d—Í
+	// é‡åŠ›
 	const float PLAYERGRAVITY = 0.012f;
 	const float JUMPGRAVITY = 0.015f;
 
-	// ƒWƒƒƒ“ƒv—Í
+	// ã‚¸ãƒ£ãƒ³ãƒ—åŠ›
 	const float JUMP_POWER = 0.15f;
 
-	// •Ç‚É‚Ô‚Â‚©‚Á‚Ä‚¢‚È‚¢‚Æ‚«‚Ì‚ÝƒvƒŒƒCƒ„[ˆÚ“®
+	// å£ã«ã¶ã¤ã‹ã£ã¦ã„ãªã„ã¨ãã®ã¿ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ç§»å‹•
 	if (IsKeyPress('A') && !L_IsSideGround)
 	{
 		L_Pos.x -= MOVE_SPEED;
@@ -127,8 +130,8 @@ void CPlayerManager::Update()
 		}
 	}
 
-	//’n–Ê‚É‚¢‚é‚Æ‚«‚¾‚¯ƒWƒƒƒ“ƒv
-	// ¶ƒvƒŒƒCƒ„[ƒWƒƒƒ“ƒv
+	//åœ°é¢ã«ã„ã‚‹ã¨ãã ã‘ã‚¸ãƒ£ãƒ³ãƒ—
+	// å·¦ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¸ãƒ£ãƒ³ãƒ—
 	if (IsKeyTrigger('W') && !leftJump && L_isGround)
 	{
 		leftVelocityY = JUMP_POWER;
@@ -139,7 +142,7 @@ void CPlayerManager::Update()
 		m_pSEVoice[1]->SetVolume(1.0f);
 	}
 
-	// ‰EƒvƒŒƒCƒ„[ƒWƒƒƒ“ƒv
+	// å³ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¸ãƒ£ãƒ³ãƒ—
 	if (IsKeyTrigger(VK_UP) && !rightJump && R_isGround)
 	{
 		rightVelocityY = JUMP_POWER;
@@ -150,7 +153,7 @@ void CPlayerManager::Update()
 		m_pSEVoice[1]->SetVolume(1.0f);
 	}
 
-	//’n–Ê‚É‚¢‚È‚¢‚©‚ÂƒWƒƒƒ“ƒv‚µ‚Ä‚¢‚È‚¯‚ê‚Îd—Í‚Ìˆ—
+	//åœ°é¢ã«ã„ãªã„ã‹ã¤ã‚¸ãƒ£ãƒ³ãƒ—ã—ã¦ã„ãªã‘ã‚Œã°é‡åŠ›ã®å‡¦ç†
 	if (!L_isGround && !leftJump)
 	{
 		L_Pos.y -= leftVelocityY;
@@ -163,170 +166,164 @@ void CPlayerManager::Update()
 		rightVelocityY += PLAYERGRAVITY;
 	}
 		
-	// ¶ƒWƒƒƒ“ƒvXV
+	// å·¦ã‚¸ãƒ£ãƒ³ãƒ—æ›´æ–°
 	if (leftJump)
 	{
 		L_Pos.y += leftVelocityY;
 		leftVelocityY -= JUMPGRAVITY;
 	}
 
-	// ‰EƒWƒƒƒ“ƒvXV
+	// å³ã‚¸ãƒ£ãƒ³ãƒ—æ›´æ–°
 	if (rightJump)
 	{
 		R_Pos.y += rightVelocityY;
 		rightVelocityY -= JUMPGRAVITY;
 	}
 	
-	
+	//ä»®ç½®ãã®ã‚¿ã‚¤ãƒ—å¤‰æ›´
+	RedType = PLAYER_RUN;
+	BlueType = PLAYER_RUN;
 
-	// À•W‚ð”½‰f
+	// åº§æ¨™ã‚’åæ˜ 
 	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
 	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
 
-	m_pLeftPlayer->Update();
-	m_pRightPlayer->Update();
+	m_pLeftPlayer->Update(0, RedType);
+	m_pRightPlayer->Update(1, BlueType);
 
 }
 
 void CPlayerManager::Draw()
 {
-	m_pLeftPlayer->Draw();
-	m_pRightPlayer->Draw();
+	m_pLeftPlayer->Draw(0 , RedType);
+	m_pRightPlayer->Draw(1 ,BlueType);
 }
-
 
 DirectX::XMFLOAT4 CPlayerManager::GetPos()
 {
-	DirectX::XMFLOAT2 Left = m_pLeftPlayer->GetPos();
-	DirectX::XMFLOAT2 Right = m_pRightPlayer->GetPos();
-	Position = { Left.x,Left.y,Right.x,Right.y };
+    DirectX::XMFLOAT2 Left = m_pLeftPlayer->GetPos();
+    DirectX::XMFLOAT2 Right = m_pRightPlayer->GetPos();
 
-	return Position;
+    Position = { Left.x,Left.y,Right.x,Right.y };
+
+    return Position;
 }
 
-//‰E“–‚½‚è”»’è
+// å³å½“ãŸã‚Šåˆ¤å®š
 Collision::Info CPlayerManager::RightGetCollision()
 {
-	return m_pRightPlayer->GetCollision();
+    return m_pRightPlayer->GetCollision();
 }
 
-//‰E“–‚½‚è”»’èi‰¡j
+// å³å½“ãŸã‚Šåˆ¤å®šï¼ˆæ¨ªï¼‰
 Collision::Info CPlayerManager::RightGetSideCollision()
 {
-	return m_pRightPlayer->GetSideCollision();
+    return m_pRightPlayer->GetSideCollision();
 }
 
-//¶“–‚½‚è”»’è
+// å·¦å½“ãŸã‚Šåˆ¤å®š
 Collision::Info CPlayerManager::LeftGetCollision()
 {
-	return m_pLeftPlayer->GetCollision();
+    return m_pLeftPlayer->GetCollision();
 }
 
-//¶“–‚½‚è”»’èi‰¡j
+// å·¦å½“ãŸã‚Šåˆ¤å®šï¼ˆæ¨ªï¼‰
 Collision::Info CPlayerManager::LeftGetSideCollision()
 {
-	return m_pLeftPlayer->GetSideCollision();
+    return m_pLeftPlayer->GetSideCollision();
 }
 
 void CPlayerManager::RightOnCollision(Collision::Result collision)
 {
-	rightJump = false;
-	rightVelocityY = 0.0f;
+    rightJump = false;
+    rightVelocityY = 0.0f;
 
-	R_Pos.y = collision.point.y + 0.5f;
-	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
+    R_Pos.y = collision.point.y + 0.5f;
+    m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
 
-	R_isGround = true;
+    R_isGround = true;
 }
 
 void CPlayerManager::LeftOnCollision(Collision::Result collision)
 {
-	leftJump = false;
-	leftVelocityY = 0.0f;
+    leftJump = false;
+    leftVelocityY = 0.0f;
 
-	L_Pos.y = collision.point.y + 0.5f;
-	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
+    L_Pos.y = collision.point.y + 0.5f;
+    m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
 
-	L_isGround = true;
+    L_isGround = true;
 }
-
 
 void CPlayerManager::RightOnSideCollision(Collision::Result collision, int side)
 {
-	R_IsSideGround = true;
+    R_IsSideGround = true;
 
-	const float PLAYER_DISTANCE = 2.0f;
+    const float PLAYER_DISTANCE = 2.0f;
 
-	switch (side)
-	{
-	case 0:
-		R_Pos.x = collision.point.x - 0.25f;
-		break;
+    switch (side)
+    {
+    case 0:
+        R_Pos.x = collision.point.x - 0.25f;
+        break;
 
-	case 1:
-		R_Pos.x = collision.point.x + 0.25f;
-		break;
-	}
+    case 1:
+        R_Pos.x = collision.point.x + 0.25f;
+        break;
+    }
 
-	// “ñl‚Ì‹——£‚ðˆê’è‚É‚·‚é
-	L_Pos.x = R_Pos.x - PLAYER_DISTANCE;
+    // äºŒäººã®è·é›¢ã‚’ä¸€å®šã«ã™ã‚‹
+    L_Pos.x = R_Pos.x - PLAYER_DISTANCE;
 
-	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
-	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
+    m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
+    m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
 }
 
 void CPlayerManager::LeftOnSideCollision(Collision::Result collision, int side)
 {
-	L_IsSideGround = true;
+    L_IsSideGround = true;
 
-	const float PLAYER_DISTANCE = 2.0f;
+    const float PLAYER_DISTANCE = 2.0f;
 
-	switch (side)
-	{
-	case 0:
-		L_Pos.x = collision.point.x - 0.25f;
-		break;
+    switch (side)
+    {
+    case 0:
+        L_Pos.x = collision.point.x - 0.25f;
+        break;
 
-	case 1:
-		L_Pos.x = collision.point.x + 0.25f;
-		break;
-	}
+    case 1:
+        L_Pos.x = collision.point.x + 0.25f;
+        break;
+    }
 
-	// “ñl‚Ì‹——£‚ðˆê’è‚É‚·‚é
-	R_Pos.x = L_Pos.x + PLAYER_DISTANCE;
+    // äºŒäººã®è·é›¢ã‚’ä¸€å®šã«ã™ã‚‹
+    R_Pos.x = L_Pos.x + PLAYER_DISTANCE;
 
-	// À•W‚ð”½‰f
-	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
-	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
+    m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
+    m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
 }
-
 
 void CPlayerManager::Reset()
 {
-	L_isGround = false;
-	R_isGround = false;
-	L_IsSideGround = false;
-	R_IsSideGround = false;
+    L_isGround = false;
+    R_isGround = false;
+    L_IsSideGround = false;
+    R_IsSideGround = false;
 }
 
 void CPlayerManager::CheckpointRespawn(float x, float y, float z)
 {
-	const float PLAYER_DISTANCE = 2.0f;
+    const float PLAYER_DISTANCE = 2.0f;
 
-	L_Pos = { x - PLAYER_DISTANCE * 0.5f, y, z };
-	R_Pos = { x + PLAYER_DISTANCE * 0.5f, y, z };
+    L_Pos = { x - PLAYER_DISTANCE * 0.5f, y, z };
+    R_Pos = { x + PLAYER_DISTANCE * 0.5f, y, z };
 
-	// —Ž‰ºEƒWƒƒƒ“ƒvó‘Ô‚ðƒŠƒZƒbƒg
-	leftVelocityY = 0.0f;
-	rightVelocityY = 0.0f;
-	leftJump = false;
-	rightJump = false;
+    // è½ä¸‹ãƒ»ã‚¸ãƒ£ãƒ³ãƒ—çŠ¶æ…‹ã‚’ãƒªã‚»ãƒƒãƒˆ
+    leftVelocityY = 0.0f;
+    rightVelocityY = 0.0f;
+    leftJump = false;
+    rightJump = false;
 
-	m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
-	m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
+    m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
+    m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
 }
-
-
-
-
-

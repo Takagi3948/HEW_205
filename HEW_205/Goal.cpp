@@ -13,7 +13,7 @@ Goal::Goal()
 	, m_pSEVoice(nullptr)
 {
 	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1], m_pos[2]);
-	m_box.size = DirectX::XMFLOAT3(0.5f, 0.5f, 0.5f);
+	m_box.size = DirectX::XMFLOAT3(0.5f, 8.0f, 0.5f);
 
 	m_pSE = LoadSound("Sound/SE/goal.mp3", false);
 }
@@ -34,16 +34,16 @@ void Goal::Update(CFruit* fruit)
 
 	m_time += 1.0f / FPS;
 
-	// ƒS[ƒ‹‚Ì“–‚½‚è”»’èî•ñ
-	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1], m_pos[2]);
+	// ã‚´ãƒ¼ãƒ«ã®å½“ãŸã‚Šåˆ¤å®šæƒ…å ±
+	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1] +2.0f, m_pos[2]);
 
-	// ƒtƒ‹[ƒc‚Ì“–‚½‚è”»’èî•ñ
+	// ãƒ•ãƒ«ãƒ¼ãƒ„ã®å½“ãŸã‚Šåˆ¤å®šæƒ…å ±
 	Collision::Sphere sphere;
 
 	sphere.center = fruit->GetPos();
 	sphere.radius = fruit->GetRadius();
 
-	// ‹…‚ÆlŠp‚Ì“–‚½‚è”»’è
+	// çƒã¨å››è§’ã®å½“ãŸã‚Šåˆ¤å®š
 	Collision::Result result = Collision::Hit(sphere, m_box);
 
 	if (result.isHit)
@@ -52,13 +52,13 @@ void Goal::Update(CFruit* fruit)
 		m_pSEVoice->SetVolume(1.0f);
 
 		m_pos[1] = 100.0f;
-		MessageBox(NULL, "ƒS[ƒ‹III", "ƒS[ƒ‹III", MB_OK);
+		MessageBox(NULL, "ã‚´ãƒ¼ãƒ«ï¼ï¼ï¼", "ã‚´ãƒ¼ãƒ«ï¼ï¼ï¼", MB_OK);
 	}
 }
 
 void Goal::Draw()
 {
-	//•ÏŠ·s—ñ‚ÌŒvZ
+	//å¤‰æ›è¡Œåˆ—ã®è¨ˆç®—
 	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
 	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(m_time);
 	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(m_time);
@@ -67,16 +67,19 @@ void Goal::Draw()
 	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(1.0f,1.0f,1.0f);
 	DirectX::XMMATRIX mat = S * R * T;
 
-	//•ÏŠ·s—ñ‚ğGPU‚É“n‚·‚½‚ß‚Ì‘Oˆ—
+	//å¤‰æ›è¡Œåˆ—ã‚’GPUã«æ¸¡ã™ãŸã‚ã®å‰å‡¦ç†
 	mat = DirectX::XMMatrixTranspose(mat);
 	DirectX::XMFLOAT4X4 fMat;
-	//mat‚ğfMat‚ÉŠi”[
+	//matã‚’fMatã«æ ¼ç´
 	DirectX::XMStoreFloat4x4(&fMat, mat);
 
 
-	//•`‰æˆ—
+	//æç”»å‡¦ç†
 	Geometory::SetWorld(fMat);
 	Geometory::DrawBox();
+
+	//ãƒ‡ãƒãƒƒã‚°ç”¨å½“ãŸã‚Šåˆ¤å®šã®è¡¨ç¤º
+	//Collision::Draw(m_box);
 
 }
 
