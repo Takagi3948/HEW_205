@@ -5,6 +5,8 @@
 
 #include "Collision.h"
 
+#include "Sound.h"
+
 class CFruit;
 
 class Goal {
@@ -13,6 +15,9 @@ private:
 	float m_time;	//アニメーション経過時間
 
 	Collision::Box m_box;
+
+	XAUDIO2_BUFFER* m_pSE;
+	IXAudio2SourceVoice* m_pSEVoice;
 public:
 	Goal();
 	~Goal();

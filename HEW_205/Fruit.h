@@ -9,6 +9,7 @@
 #include "Ground.h"
 #include "Stand.h"
 #include "Collision.h"
+#include "Sound.h"
 
 class CFruit {
 private:
@@ -22,6 +23,8 @@ private:
 	Collision::Info m_GroundCollision;	//対地面
 	Collision::Info m_EnemyCollision;	//対エネミー
 	bool b_CheckRespown;
+	XAUDIO2_BUFFER* m_pSE[3];
+	IXAudio2SourceVoice* m_pSEVoice;
 
 public:
 

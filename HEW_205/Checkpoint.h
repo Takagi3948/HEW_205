@@ -1,5 +1,6 @@
 #pragma once
 #include"Collision.h"
+#include "Sound.h"
 
 class Checkpoint
 {
@@ -11,6 +12,9 @@ private:
 
     bool m_isActive;              // —LŒø‚É‚È‚Á‚½‚©
     Collision::Box m_collision;   // ŽlŠp‚Ì“–‚½‚è”»’è
+
+    XAUDIO2_BUFFER* m_pSE;
+    IXAudio2SourceVoice* m_pSEVoice;
 
 public:
     Checkpoint();
