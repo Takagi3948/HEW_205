@@ -94,8 +94,8 @@ void CEnemy::Draw()
             // モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
             m_pModel->Draw(i);
 
-
-
+            Geometory::SetWorld(fMat);
+            Geometory::DrawBox();
 
         }
 

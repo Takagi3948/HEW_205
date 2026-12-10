@@ -146,18 +146,18 @@ void CPlayer::Update(int player, PLAYER_MOVE type)
 
 }
 
-void CPlayer::Draw(int player, PLAYER_MOVE type)
+void CPlayer::Draw(int player, PLAYER_MOVE type ,float angle)
 {
     switch (player)
     {
     case 0: //ê¬
         m_pModel = m_pBlueModel[type];
-        m_modelOffset = { 0.6f,-0.4f,-1.0f };
+        m_modelOffset = { 0.0f,-0.4f,-0.25f };
         break;
 
     case 1: //ê‘
         m_pModel = m_pRedModel[type];
-        m_modelOffset = { -0.6f,-0.4f,0.5f };
+        m_modelOffset = { 0.0f,-0.4f,-0.25f };
         break;
     }
 
@@ -173,7 +173,7 @@ void CPlayer::Draw(int player, PLAYER_MOVE type)
         DirectX::XMMatrixRotationX(0);
 
     DirectX::XMMATRIX Ry =
-        DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(145.0f));
+        DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(angle));
 
     DirectX::XMMATRIX Rz =
         DirectX::XMMatrixRotationZ(0);

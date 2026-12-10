@@ -21,7 +21,8 @@ private:
 	bool R_IsSideGround;
 	PLAYER_MOVE RedType;
 	PLAYER_MOVE BlueType;
-
+	bool Player_AngleFlag;
+	float Player_Angle[2];
 	
 public:
 	CPlayerManager();

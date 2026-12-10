@@ -46,7 +46,7 @@ public:
 	void Update(int player, PLAYER_MOVE type);
 
 	//•`‰æˆ—
-	void Draw(int player , PLAYER_MOVE type);
+	void Draw(int player , PLAYER_MOVE type, float angle);
 
 	//À•W‚Ìİ’è
 	void SetPos(float x, float y, float z);

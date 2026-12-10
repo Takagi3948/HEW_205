@@ -11,7 +11,7 @@ Ground::Ground(float posx, float posy, float posz, float sizex, float sizey, flo
     , m_collision()
     , m_sideCollision()
     , m_sideTriangle()
-    , m_modelOffset{ 0.0f,0.0f,0.0f }
+    , m_modelOffset{ -0.0f,-0.0f,-0.0f }
     , m_pModel(nullptr)
     , m_pCamera(nullptr)
 {
@@ -192,6 +192,8 @@ void Ground::Draw()
             // モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
             m_pModel->Draw(i);
         }
+        //Geometory::SetWorld(fMat);
+       // Geometory::DrawBox();
 
     }
     else

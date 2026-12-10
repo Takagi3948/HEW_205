@@ -76,6 +76,12 @@
     <Filter Include="ヘッダー ファイル\Scene\Game\Enemy">
       <UniqueIdentifier>{28e8d976-7c62-4636-b31a-9728427c7dc6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\Scene\BackGround">
+      <UniqueIdentifier>{91a3de17-e7ef-4b96-87fa-3d1d0d4b91d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Scene\BackGround">
+      <UniqueIdentifier>{6d5ebca2-7b29-4d1f-b42a-88882f188b66}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sprite.cpp">
@@ -201,6 +207,9 @@
     <ClCompile Include="Goal.cpp">
       <Filter>ソース ファイル\Scene\Game\Stage</Filter>
     </ClCompile>
+    <ClCompile Include="BackGround.cpp">
+      <Filter>ソース ファイル\Scene\BackGround</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -307,6 +316,9 @@
     </ClInclude>
     <ClInclude Include="Checkpoint.h">
       <Filter>ヘッダー ファイル\Scene\Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="BackGround.h">
+      <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

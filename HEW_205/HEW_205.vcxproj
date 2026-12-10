@@ -143,6 +143,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BackGround.cpp" />
     <ClCompile Include="Beetle.cpp" />
     <ClCompile Include="Breeze.cpp" />
     <ClCompile Include="Camera.cpp" />
@@ -186,6 +187,7 @@
     <ClCompile Include="_model.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BackGround.h" />
     <ClInclude Include="Beetle.h" />
     <ClInclude Include="Breeze.h" />
     <ClInclude Include="Camera.h" />

@@ -6,21 +6,23 @@
 #include "Input.h"
 
 CPlayerManager::CPlayerManager()
-	:m_pLeftPlayer(new CPlayer())
-	, m_pRightPlayer(new CPlayer())
-	, Position{ 0.0f,0.0f,0.0f,0.0f }
-	, R_Pos{ 1.0f,0.5f,0.0f }
-	, L_Pos{ -1.0f,0.5f,0.0f }
-	, rightVelocityY(0.0f)
-	, leftVelocityY(0.0f)
-	, rightJump(false)
-	, leftJump(false)
-	, L_isGround(false)
-	, R_isGround(false)
-	, R_IsSideGround(false)
-	, L_IsSideGround(false)
-	, RedType(PLAYER_IDLE)
-	, BlueType(PLAYER_IDLE)
+    :m_pLeftPlayer(new CPlayer())
+    , m_pRightPlayer(new CPlayer())
+    , Position{ 0.0f,0.0f,0.0f,0.0f }
+    , R_Pos{ 1.0f,0.5f,0.0f }
+    , L_Pos{ -1.0f,0.5f,0.0f }
+    , rightVelocityY(0.0f)
+    , leftVelocityY(0.0f)
+    , rightJump(false)
+    , leftJump(false)
+    , L_isGround(false)
+    , R_isGround(false)
+    , R_IsSideGround(false)
+    , L_IsSideGround(false)
+    , RedType(PLAYER_IDLE)
+    , BlueType(PLAYER_IDLE)
+    , Player_AngleFlag(false)       //AngleFlag…false 右向き　true 左向き
+    , Player_Angle{ 145.0f,-145.0f }//           0 = 145.0f    1 = -145.0f 
 {
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, L_Pos.z);
     m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, R_Pos.z);
@@ -73,12 +75,14 @@ void CPlayerManager::Update()
     {
         L_Pos.x -= leftMoveSpeed;
         R_Pos.x -= rightMoveSpeed;
+        Player_AngleFlag = true;//プレイヤーを左向きに
     }
 
     if (IsKeyPress(VK_LEFT) && !L_IsSideGround)
     {
         L_Pos.x -= leftMoveSpeed;
         R_Pos.x -= rightMoveSpeed;
+        Player_AngleFlag = true;//プレイヤーを左向きに
     }
 
     // 右移動
@@ -86,13 +90,16 @@ void CPlayerManager::Update()
     {
         L_Pos.x += leftMoveSpeed;
         R_Pos.x += rightMoveSpeed;
+        Player_AngleFlag = false; //プレイヤーを右向きに
     }
 
     if (IsKeyPress(VK_RIGHT) && !R_IsSideGround)
     {
         L_Pos.x += leftMoveSpeed;
         R_Pos.x += rightMoveSpeed;
+        Player_AngleFlag = false; //プレイヤーを右向きに
     }
+
 
     // 地面にいるときだけジャンプ
     // 左プレイヤージャンプ
@@ -153,8 +160,8 @@ void CPlayerManager::Update()
 
 void CPlayerManager::Draw()
 {
-	m_pLeftPlayer->Draw(0 , RedType);
-	m_pRightPlayer->Draw(1 ,BlueType);
+	m_pLeftPlayer->Draw(0 , RedType,Player_Angle[Player_AngleFlag]);
+	m_pRightPlayer->Draw(1 ,BlueType,Player_Angle[Player_AngleFlag]);
 }
 
 DirectX::XMFLOAT4 CPlayerManager::GetPos()

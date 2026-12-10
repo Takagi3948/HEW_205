@@ -9,14 +9,14 @@
 
 class CEnemy {
 private:
-	float m_pos[3];		//座標
-	float m_scale[3];	//拡大率
-	Collision::Info m_collision;		//当たり判定の情報
 	Camera* m_pCamera;
 
 protected:
+	float m_pos[3];		//座標
+	float m_scale[3];	//拡大率
 	Model* m_pModel;			//モデル
 	DirectX::XMFLOAT3 m_modelOffset;	// モデルの位置補正
+	Collision::Info m_collision;		//当たり判定の情報
 
 public:
 	CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez);
