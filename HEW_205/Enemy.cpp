@@ -43,7 +43,7 @@ void CEnemy::Draw()
 {
 	//ïœä∑çsóÒÇÃåvéZ
 	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
-    DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(90.0f));
+    DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(-90.0f));
 	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(m_scale[0], m_scale[1], m_scale[2]);
 	DirectX::XMMATRIX mat = S * Ry * T;
 

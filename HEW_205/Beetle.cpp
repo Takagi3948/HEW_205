@@ -4,7 +4,7 @@ CBeetle::CBeetle(float posx, float posy, float posz, float sizex, float sizey, f
 	:CEnemy(posx, posy, posz, sizex, sizey, sizez)
 {
 	m_pModel = new Model();
-	if (!m_pModel->Load("Assets/Model/Enemy/kabutomusi.fbx", 0.5f))
+	if (!m_pModel->Load("Assets/Model/Enemy/kabutomusi.fbx", 0.6f))
 	{
 		MessageBox(NULL, "カブトムシモデル読み込み失敗", "Load Error", MB_OK);
 	}

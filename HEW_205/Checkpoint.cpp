@@ -12,7 +12,16 @@ Checkpoint::Checkpoint()
 	, m_collision{ {0.0f,0.0f,0.0f},{1.0f,1.0f,1.0f} }
 	, m_pSE(nullptr)
 	, m_pSEVoice(nullptr)
+	, m_pModel(nullptr)
+	, m_pCamera(nullptr)
 {
+	m_pModel = new Model();
+
+	if (!m_pModel->Load("Assets/Model/CheckPoint/hata tuuka.fbx", 0.2f))
+	{
+		MessageBox(NULL, "チェックポイントモデル読み込み失敗", "Load Error", MB_OK);
+	}
+
 	m_pSE = LoadSound("Sound/SE/checkpoint.mp3", false);
 }
 
@@ -36,9 +45,9 @@ void Checkpoint::Draw()
 {
 	//変換行列の計算
 	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
-	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(m_time);
-	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(m_time);
-	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(m_time);
+	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(0);
+	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(90);
+	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(0);
 	DirectX::XMMATRIX R = Rx * Ry * Rz;
 	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(0.5f, 0.5f, 0.5f);
 	DirectX::XMMATRIX mat = S * R * T;
@@ -49,10 +58,36 @@ void Checkpoint::Draw()
 	//matをfMatに格納
 	DirectX::XMStoreFloat4x4(&fMat, mat);
 
+	//シェーダーに必要なデータを設定
+	ShaderList::SetWorld(fMat);
+
+	// モデルに使用する各種シェーダーを設定
+	m_pModel->SetVertexShader(ShaderList::GetVS(ShaderList::VS_WORLD));
+	m_pModel->SetPixelShader(ShaderList::GetPS(ShaderList::PS_LAMBERT));
+
+	// メッシュ別にモデルを表示
+	for (int i = 0; i < m_pModel->GetMeshNum(); ++i) {
+
+		// モデルのメッシュを取得
+		const Model::Mesh* mesh = m_pModel->GetMesh(i);
+
+		// メッシュに割り当てられているマテリアルを取得
+		Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
+
+		material.ambient.x = 2.0f;// xは赤(r)を示す
+		material.ambient.y = 2.0f;// yは緑(g)を示す
+		material.ambient.z = 2.0f;// zは青(b)を示す
+
+		// シェーダーへマテリアルを設定
+		ShaderList::SetMaterial(material);
+
+		// モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更)
+		m_pModel->Draw(i);
+	}
 
 	//描画処理
-	Geometory::SetWorld(fMat);
-	Geometory::DrawBox();
+	//Geometory::SetWorld(fMat);
+	//Geometory::DrawBox();
 
 }
 

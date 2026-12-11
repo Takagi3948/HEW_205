@@ -35,7 +35,7 @@ CFruit::CFruit()
 {
 	m_pModel = new Model();
 
-	if (!m_pModel->Load("Assets/Model/apple/apple.obj", 0.2f))
+	if (!m_pModel->Load("Assets/Model/kazitu/kazitu.fbx", 0.023f))
 	{
 		MessageBox(NULL, "モデル読み込み失敗", "Load Error", MB_OK);
 	}

@@ -2,16 +2,12 @@
 #include <DirectXMath.h>
 #include "Shader.h"
 #include "MeshBuffer.h"
-#include "Shader.h"
-#include "MeshBuffer.h"
 #include "ShaderList.h"
 #include "Model.h"
 #include "Collision.h"
 #include "Camera.h"
-
 #include "Sound.h"
-
-class CFruit;
+#include "Fruit.h"
 
 class Goal {
 private:

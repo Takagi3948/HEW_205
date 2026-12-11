@@ -9,7 +9,7 @@
 Goal::Goal()
 	:m_pos{ 0.0f,0.0f,0.0f }
 	, m_time(0)	
-	, TexOffset{3.0f,0.0f,0.0f}
+	, TexOffset{3.0f,-0.5f,0.0f}
 	, m_pModel(nullptr)
 	, m_pCamera(nullptr)
 	, m_pSE(nullptr)
@@ -20,9 +20,9 @@ Goal::Goal()
 
 	m_pModel = new Model();
 
-	if (!m_pModel->Load("Assets/Model/BackGround/ohana 1.fbx", 0.5f))
+	if (!m_pModel->Load("Assets/Model/Rocket.fbx", 0.4f))
 	{
-		MessageBox(NULL, "モデル読み込み失敗", "Load Error", MB_OK);
+		MessageBox(NULL, "ゴールモデル読み込み失敗", "Load Error", MB_OK);
 	}
 
 	m_pSE = LoadSound("Sound/SE/goal.mp3", false);
@@ -47,8 +47,6 @@ Goal::~Goal()
 
 void Goal::Update(CFruit* fruit)
 {
-	
-
 	m_time += 1.0f / FPS;
 
 	// ゴールの当たり判定情報
@@ -66,7 +64,7 @@ void Goal::Update(CFruit* fruit)
 	if (result.isHit)
 	{
 		m_pSEVoice = PlaySound(m_pSE);
-		m_pSEVoice->SetVolume(1.0f);
+		//m_pSEVoice->SetVolume(1.0f);
 
 		m_pos[1] = 100.0f;
 		MessageBox(NULL, "ゴール！！！", "ゴール！！！", MB_OK);
@@ -82,7 +80,7 @@ void Goal::Draw()
 		m_pos[2] + TexOffset.z);
 
 	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(0);
-	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(0);
+	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(-90);
 	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(0);
 	DirectX::XMMATRIX R = Rx * Ry * Rz;
 	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(1.0f,1.0f,1.0f);
@@ -110,9 +108,9 @@ void Goal::Draw()
 		// メッシュに割り当てられているマテリアルを取得
 		Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
 
-		material.ambient.x = 1.0f;//-0.5f; // xは赤(r)を示す
-		material.ambient.y = 1.0f;//-0.5f; // yは緑(g)を示す
-		material.ambient.z = 1.0f;//-0.5f; // zは青(b)を示す
+		material.ambient.x = 2.0f;// xは赤(r)を示す
+		material.ambient.y = 2.0f;// yは緑(g)を示す
+		material.ambient.z = 2.0f;// zは青(b)を示す
 
 		// シェーダーへマテリアルを設定
 		ShaderList::SetMaterial(material);

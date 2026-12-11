@@ -1,6 +1,11 @@
 #pragma once
 #include"Collision.h"
 #include "Sound.h"
+#include "Shader.h"
+#include "MeshBuffer.h"
+#include "ShaderList.h"
+#include "Model.h"
+#include "Camera.h"
 
 class Checkpoint
 {
@@ -8,8 +13,8 @@ public:
 private:
     float m_pos[3];   // 座標
     float m_time;     // 中間地点のアニメーション
-
-
+    Model* m_pModel;
+    Camera* m_pCamera;
     bool m_isActive;              // 有効になったか
     Collision::Box m_collision;   // 四角の当たり判定
 
@@ -32,6 +37,13 @@ public:
     void CheckPlayerCollision(DirectX::XMFLOAT4 playerPos);
     // 有効か
     bool IsActive();
+
+    //カメラのセット
+    void SetCamera(Camera* pCamera)
+    {
+        m_pCamera = pCamera;
+    }
+
 };
 
 

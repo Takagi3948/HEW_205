@@ -37,13 +37,14 @@ SceneGame::SceneGame()
 
 	m_pFruit = new CFruit();
 	m_pFruit->SetCamera(m_pCamera);
-	//m_pFruit->SetGround(m_pGround);
 	m_pFruit->SetStand(m_pStand);
 
 	m_pBreeze = new Breeze();
 	m_pBreeze->SetFruit(m_pFruit);
+
 	m_pCheckpoint = new Checkpoint();
 	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
+	m_pCheckpoint->SetCamera(m_pCamera);
 
 	m_pGoal = new Goal;
 	m_pGoal->SetPos(30.0f, 2.0f, 0.0f);
