@@ -3,6 +3,9 @@
 #include "Shader.h"
 #include "MeshBuffer.h"
 #include "Collision.h"
+#include "Model.h"
+#include "Sprite.h"
+#include "ShaderList.h"
 
 class CStand {
 private:
@@ -15,7 +18,9 @@ private:
 	bool m_isFirst;
 	DirectX::XMFLOAT3 m_prevPos;	//前フレームの台の位置
 	float m_prevAngle;				//前フレームの台の角度
-	//Collision::Info m_collision;
+	Model* m_pModel;
+	DirectX::XMFLOAT3 m_modelOffset;	// モデルの位置補正
+
 
 public:
 	CStand();

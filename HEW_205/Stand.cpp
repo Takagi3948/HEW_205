@@ -9,22 +9,29 @@ CStand::CStand()
 	, angle(0)
 	, LeftPos{ 0.0f,0.0f }
 	, RightPos{ 0.0f,0.0f }
-	,m_size(3.0f,0.5f,0.6f)
+	,m_size(3.5f,0.5f,0.6f)
 	,m_move(0.0f,0.0f,0.0f)
 	,m_isFirst(true)
 	,m_prevPos(0.0f,0.0f,0.0f)
 	,m_prevAngle(0.0f)
-	//, m_collision()
+	, m_pModel(nullptr)
+	, m_modelOffset(6.0f,2.5f,2.0f)
 {
-	/*m_collision.type = Collision::eBox;
-	m_collision.box = {
-	 m_pos, DirectX::XMFLOAT3(3.0f, 0.5f, 0.6f)
-	};*/
+	m_pModel = new Model();
+	if (!m_pModel->Load("Assets/Model/player/playerita.fbx", 0.1f))
+	{
+		MessageBox(NULL, "地面モデル読み込み失敗", "Load Error", MB_OK);
+	}
 
 }
 
 CStand::~CStand()
 {
+	if (m_pModel)
+	{
+		delete m_pModel;
+		m_pModel = nullptr;
+	}
 }
 
 void CStand::Update()
@@ -39,14 +46,63 @@ void CStand::Update()
 
 void CStand::Draw()
 {
-	//変換行列の計算
-	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, m_pos.z);
-	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(0);
-	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(0);
-	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(angle);
-	DirectX::XMMATRIX R = Rx * Ry * Rz;
-	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(m_size.x,m_size.y, m_size.z);//新たにm_sizeを作ったのでこちらで代用。
-	DirectX::XMMATRIX mat = S * R * T;
+	// モデルの原点を中心に合わせる
+	DirectX::XMMATRIX Offset =
+		DirectX::XMMatrixTranslation(
+			0.0f,
+			-0.438056f,
+			0.0f
+		);
+
+	// モデルの大きさ
+  // FBXの各軸の大きさを、台のサイズに合わせる
+	DirectX::XMMATRIX S =
+		DirectX::XMMatrixScaling(
+			m_size.z / 0.376170f,   // モデルのX軸 → ワールドZ軸
+			m_size.y / 0.119259f,   // モデルのY軸 → ワールドY軸
+			m_size.x / 1.309888f    // モデルのZ軸 → ワールドX軸
+		);
+
+	// モデルの向きを補正
+	DirectX::XMMATRIX ModelR =
+		DirectX::XMMatrixRotationY(
+			DirectX::XMConvertToRadians(-90.0f)
+		);
+
+	// 台の傾き
+	DirectX::XMMATRIX R =
+		DirectX::XMMatrixRotationZ(angle);
+
+	// 台の位置
+	DirectX::XMMATRIX T =
+		DirectX::XMMatrixTranslation(
+			m_pos.x,
+			m_pos.y,
+			m_pos.z
+		);
+
+	// 変換行列
+	DirectX::XMMATRIX mat = Offset * S * ModelR * R * T;
+
+	//前のやつ
+	/*
+	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(
+		m_pos.z,
+		m_pos.y - 1.2f,
+		m_pos.x
+	);
+	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(angle);
+	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(-90.0f));
+	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(0);
+	DirectX::XMMATRIX R = Rz * Rx * Ry;
+	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(
+		m_size.x + m_modelOffset.x,
+		m_size.y + m_modelOffset.y,
+		m_size.z + m_modelOffset.z
+	);//新たにm_sizeを作ったのでこちらで代用。
+	
+	DirectX::XMMATRIX mat = S * T * R;
+	*/
 
 	//変換行列をGPUに渡すための前処理
 	mat = DirectX::XMMatrixTranspose(mat);
@@ -54,11 +110,73 @@ void CStand::Draw()
 	//matをfMatに格納
 	DirectX::XMStoreFloat4x4(&fMat, mat);
 
+	//モデル
+		//シェーダーに必要なデータを設定
+	ShaderList::SetWorld(fMat);
 
-	//描画処理
-	Geometory::SetWorld(fMat);
-	Geometory::DrawBox();
+	// モデルに使用する各種シェーダーを設定 
+	m_pModel->SetVertexShader(ShaderList::GetVS(ShaderList::VS_WORLD));
+	m_pModel->SetPixelShader(ShaderList::GetPS(ShaderList::PS_LAMBERT));
 
+	// メッシュ別にモデルを表示 
+	for (int i = 0; i < m_pModel->GetMeshNum(); ++i) {
+
+		// モデルのメッシュを取得 
+		const Model::Mesh* mesh = m_pModel->GetMesh(i);
+
+		// メッシュに割り当てられているマテリアルを取得 
+		Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
+
+		material.ambient.x = 1.0f; // xは赤(r)を示す 
+		material.ambient.y = 1.0f; // yは緑(g)を示す 
+		material.ambient.z = 1.0f; // zは青(b)を示す
+
+		// シェーダーへマテリアルを設定 
+		ShaderList::SetMaterial(material);
+
+		m_pModel->SetVertexShader(ShaderList::GetVS(ShaderList::VS_ANIME));
+		DirectX::XMFLOAT4X4 bones[200];
+		for (int boneIdx = 0; boneIdx < mesh->bones.size(); ++boneIdx)
+		{
+			const Model::Bone& bone = mesh->bones[boneIdx];
+			DirectX::XMStoreFloat4x4(
+				&bones[boneIdx],
+				DirectX::XMMatrixTranspose(bone.invOffset * m_pModel->GetBoneMatrix(bone.nodeIndex))
+			);
+		}
+		ShaderList::SetBones(bones);
+
+		// モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
+		m_pModel->Draw(i);
+	}
+
+
+#ifdef _DEBUG
+	if (0)
+	{
+		//変換行列の計算　元の四角
+		T = DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, m_pos.z);
+		DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(0);
+		DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(0);
+		DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(angle);
+		R = Rx * Ry * Rz;
+		S = DirectX::XMMatrixScaling(m_size.x, m_size.y, m_size.z);//新たにm_sizeを作ったのでこちらで代用。
+		mat = S * R * T;
+
+		//変換行列をGPUに渡すための前処理
+		mat = DirectX::XMMatrixTranspose(mat);
+		//matをfMatに格納
+		DirectX::XMStoreFloat4x4(&fMat, mat);
+
+
+		//描画処理
+		Geometory::SetWorld(fMat);
+		Geometory::DrawBox();
+	}
+
+#endif // DEBUG
+
+	
 }
 
 //二人の場所から場所・角度の計算
@@ -76,7 +194,7 @@ void CStand::SetPos(DirectX::XMFLOAT4 Pos)
 	DirectX::XMFLOAT3 old = m_pos;//更新前の位置
 
 	m_pos.x = (Pos.z + Pos.x) / 2.0f;
-	m_pos.y = ((Pos.w + Pos.y) / 2.0f) + 0.5f;
+	m_pos.y = ((Pos.w + Pos.y) / 2.0f) + 0.75f;
 
 	//台の移動量
 	if (m_isFirst)

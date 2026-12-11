@@ -80,18 +80,18 @@ CStageManager::CStageManager(int World, int Stage)
 			case 0: //足場
 
 				// 対応するステージのコンテナにGroundを生成
-				v_Ground.emplace_back(
+				v_Ground.emplace_back(new Ground(
 					StageInfo.Pos[0], StageInfo.Pos[1], StageInfo.Pos[2],
 					StageInfo.Size[0], StageInfo.Size[1], StageInfo.Size[2],
-					StageInfo.Angle, StageInfo.type);
+					StageInfo.Angle, StageInfo.type));
 				break;
 
 			case 1://障害物
 				// 対応するステージのコンテナにEnemyを生成
-				v_Enemy.emplace_back(
+				v_Enemy.emplace_back(new CEnemy(
 					StageInfo.Pos[0], StageInfo.Pos[1], StageInfo.Pos[2],
 					StageInfo.Size[0], StageInfo.Size[1], StageInfo.Size[2],
-					StageInfo.type);
+					StageInfo.type));
 				break;
 
 			}
@@ -109,58 +109,86 @@ CStageManager::CStageManager(int World, int Stage)
 
 CStageManager::~CStageManager()
 {
-	//pushじゃなくてemplaceにするとdeleteの必要もない模様
+	//Ground*&にすると、vector内に格納されているポインタそのものを参照できる
+	for (Ground*& ground : v_Ground)
+	{
+		delete ground;
+		ground = nullptr;
+	}
+
+	for (CEnemy*& enemy : v_Enemy)
+	{
+		delete enemy;
+		enemy = nullptr;
+	}
 }
 
 void CStageManager::Update()
 {
 	//範囲for文。条件で処理を分けるとかしなければ、イテレーターより楽
-	for (Ground& ground : v_Ground)
+	for (Ground* ground : v_Ground)
 	{
-		ground.Update();
+		ground->Update();
 	}
 
-	for (CEnemy& enemy : v_Enemy)
+	for (CEnemy* enemy : v_Enemy)
 	{
-		enemy.Update();
+		enemy->Update();
 	}
 }
 
 void CStageManager::Draw()
 {
-	for (Ground& ground : v_Ground)
+	for (Ground* ground : v_Ground)
 	{
-		ground.Draw();
+		ground->Draw();
 	}
 
-	for (CEnemy& enemy : v_Enemy)
+	for (CEnemy* enemy : v_Enemy)
 	{
-		enemy.Draw();
+		enemy->Draw();
 	}
 }
 
+//カメラのセット
+void CStageManager::SetCamera(Camera* camera)
+{
+	for (Ground* ground : v_Ground)
+	{
+		ground->SetCamera(camera);
+	}
+
+	for (CEnemy* enemy : v_Enemy)
+	{
+		enemy->SetCamera(camera);
+	}
+}
+
+//地面の当たり判定
 Collision::Info CStageManager::GetGroundCollision()
 {
-	for (Ground& ground : v_Ground)
+	for (Ground* ground : v_Ground)
 	{
-		return ground.GetCollision();
+		return ground->GetCollision();
 	}
 }
 
+//敵の当たり判定
 Collision::Info CStageManager::GetEnemyCollision()
 {
-	for (CEnemy& enemy : v_Enemy)
+	for (CEnemy* enemy : v_Enemy)
 	{
-		return enemy.GetCollision();
+		return enemy->GetCollision();
 	}
 }
 
-
+//地面の数を取得
 int CStageManager::GetGroundCount()
 {
 	return (int)v_Ground.size();
 }
 
+//地面の当たり判定を取得
 Collision::Info CStageManager::GetGroundCollision(int num)
 {
 	if (num < 0 || num >= v_Ground.size())
@@ -168,9 +196,10 @@ Collision::Info CStageManager::GetGroundCollision(int num)
 		return Collision::Info();
 	}
 
-	return v_Ground[num].GetCollision();
+	return v_Ground[num]->GetCollision();
 }
 
+//地面の当たり判定の三角を取得
 Collision::Triangle* CStageManager::GetGroundTriangle(int num)
 {
 	if (num < 0 || num >= v_Ground.size())
@@ -178,10 +207,10 @@ Collision::Triangle* CStageManager::GetGroundTriangle(int num)
 		return nullptr;
 	}
 
-	return v_Ground[num].GetTriangle();
+	return v_Ground[num]->GetTriangle();
 }
 
-
+//地面の横の当たり判定の取得
 Collision::Info* CStageManager::GetGroundSideCollision(int num)
 {
 	if (num < 0 || num >= v_Ground.size())
@@ -189,9 +218,10 @@ Collision::Info* CStageManager::GetGroundSideCollision(int num)
 		return nullptr;
 	}
 
-	return v_Ground[num].GetSideCollision();
+	return v_Ground[num]->GetSideCollision();
 }
 
+//地面の横の三角の取得
 Collision::Triangle* CStageManager::GetGroundSideTriangle(int num)
 {
 	if (num < 0 || num >= v_Ground.size())
@@ -199,15 +229,16 @@ Collision::Triangle* CStageManager::GetGroundSideTriangle(int num)
 		return nullptr;
 	}
 
-	return v_Ground[num].GetSideTriangle();
+	return v_Ground[num]->GetSideTriangle();
 }
 
-
+//敵の数の取得
 int CStageManager::GetEnemyCount()
 {
 	return (int)v_Enemy.size();
 }
 
+//敵の当たり判定の取得
 Collision::Info CStageManager::GetEnemyCollision(int num)
 {
 	if (num < 0 || num >= v_Ground.size())
@@ -215,5 +246,5 @@ Collision::Info CStageManager::GetEnemyCollision(int num)
 		return Collision::Info();
 	}
 
-	return v_Enemy[num].GetCollision();
+	return v_Enemy[num]->GetCollision();
 }

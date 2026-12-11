@@ -15,7 +15,11 @@ SceneGame::SceneGame()
 	,m_pBreeze(nullptr)
 	,m_pCheckpoint(nullptr)
 	,m_pMinimap(nullptr)
+	,m_pBGM(nullptr)
+	,m_pBGMVoice(nullptr)
 {
+	InitSound();
+
 	m_pStageManager = new CStageManager(1, 1);
 
 	m_pGoal = new Goal;
@@ -31,7 +35,7 @@ SceneGame::SceneGame()
 
 	m_pStand = new CStand();
 
-	
+
 
 	m_pFruit = new CFruit();
 	m_pFruit->SetCamera(m_pCamera);
@@ -44,10 +48,24 @@ SceneGame::SceneGame()
 	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
 
 	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
+
+	m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
+	if (m_pBGM != nullptr)
+	{
+		m_pBGMVoice = PlaySound(m_pBGM);
+		m_pBGMVoice->SetVolume(0.05f);
+	}
+
 }
 
 SceneGame::~SceneGame()
 {
+	if (m_pBGMVoice)
+	{
+		m_pBGMVoice->Stop();
+		m_pBGMVoice->DestroyVoice();
+		m_pBGMVoice = nullptr;
+	}
 	if (m_pMinimap)
 	{
 		delete m_pMinimap;
@@ -98,10 +116,13 @@ SceneGame::~SceneGame()
 		delete m_pBreeze;
 		m_pBreeze = nullptr;
 	}
+
+	UninitSound();
 }
 
 void SceneGame::Update()
 {
+	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
 	m_pStageManager->Update();
 
 	m_pGoal->Update(m_pFruit);
@@ -126,7 +147,8 @@ void SceneGame::Update()
 	m_pStand->SetPos(m_pPlayerManager->GetPos());
 	m_pStand->Update();
 
-	m_pBreeze->Update();
+	//一旦風を消す
+	//m_pBreeze->Update();
 	m_pFruit->Update();
 
 

@@ -1,4 +1,5 @@
-﻿#include "Fruit.h"
+﻿#pragma once
+#include "Fruit.h"
 
 #include <DirectXMath.h>
 
@@ -16,5 +17,6 @@ public:
 
 	void SetFruit(CFruit* pFruit) { m_pFruit = pFruit; };
 	void MoveBreeze(DirectX::XMFLOAT3 movePower);//こちらで風の処理をする。(movePowerが強さ)
+	void ResetBeeze();//リセットしたいタイミングでこちらを呼び出す。
 	void Update();
 };

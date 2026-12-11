@@ -22,6 +22,8 @@ namespace
 CFruit::CFruit()
 	:m_pos(0.0f, 3.0f, 0.0f)
 	, m_vel(0.0f, 0.0f, 0.0f)
+	, m_rot(0.0f, 0.0f, 0.0f)
+	, m_isRotating(false)
 	, radius(0.3f)
 	, m_pModel(nullptr)
 	, m_pCamera(nullptr)
@@ -31,6 +33,9 @@ CFruit::CFruit()
 	, m_GroundCollision()
 	, m_isEnemyHit(false)
 	, m_hitCount(5)
+	, b_CheckRespown(false)
+	, m_pSE{nullptr, nullptr, nullptr}
+	, m_pSEVoice(nullptr)
 {
 	m_pModel = new Model();
 
@@ -42,10 +47,20 @@ CFruit::CFruit()
 	m_EnemyCollision.type = Collision::eSphere;
 	m_GroundCollision.type = Collision::eLine;
 
+	m_pSE[0] = LoadSound("Sound/SE/bound.mp3", false);
+	m_pSE[1] = LoadSound("Sound/SE/damage.mp3", false);
+	m_pSE[2] = LoadSound("Sound/SE/dead.mp3", false);
 }
 
 CFruit::~CFruit()
 {
+	if (m_pSEVoice != nullptr)
+	{
+		m_pSEVoice->Stop();
+		m_pSEVoice->DestroyVoice();
+		m_pSEVoice = nullptr;
+	}
+
 	m_pCamera = nullptr;
 	m_pGround = nullptr;
 
@@ -61,13 +76,13 @@ void CFruit::Update()
 	if (m_pos.y <= OUT_Y) return;//画面外に落ちた物は何もしない
 
 	//動かす前に判定球の中心
-	DirectX::XMFLOAT3 prev = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
+	DirectX::XMFLOAT3 prev = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z};
 
 	//重力→速度→位置
 	m_vel.y -= Fruit_GRAVITY;
 	m_pos.x += m_vel.x;
 	m_pos.y += m_vel.y;
-	
+
 	DirectX::XMFLOAT3 cur = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
 
 	//台との判定
@@ -91,6 +106,9 @@ void CFruit::Update()
 
 			if (m_pStand->SweptHit(prev, cur, HIT_RADIUS, hitPos, n))
 			{
+				// 初めて台に当たったら回転開始
+				m_isRotating = true;
+
 				// 衝突直前の速度
 				DirectX::XMFLOAT3 inVel = m_vel;
 
@@ -138,10 +156,13 @@ void CFruit::Update()
 				// 台へのめり込み防止
 				m_pos.x = hitPos.x + n.x * PUSH_OUT;
 				m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
+
+				m_pSEVoice = PlaySound(m_pSE[0]);
+				m_pSEVoice->SetVolume(1.0f);
 			}
 		}
 	}
-	
+
 	//当たり判定の計算
 	m_EnemyCollision.sphere.center = m_pos;
 	m_EnemyCollision.sphere.radius = radius;
@@ -158,6 +179,18 @@ void CFruit::Update()
 		m_pos.z
 	};
 
+	// 回転開始後はずっと回転
+	if (m_isRotating)
+	{
+		m_rot.x += 0.04;
+		m_rot.y += 0.04;
+		m_rot.z -= 0.07;
+
+		if (m_rot.y >= DirectX::XM_2PI)
+		{
+			m_rot.y -= DirectX::XM_2PI;
+		}
+	}
 
 }
 
@@ -166,12 +199,14 @@ void CFruit::Draw()
 
 	//変換行列の計算
 	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, m_pos.z);
-	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(0);
-	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(0);
-	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(0);
+	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(m_rot.x);
+	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(m_rot.y);
+	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(m_rot.z);
 	DirectX::XMMATRIX R = Rx * Ry * Rz;
 	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(3.0f, 3.0f, 3.0f);
-	DirectX::XMMATRIX mat = S * R * T;
+	// 中心位置の補正
+	DirectX::XMMATRIX C = DirectX::XMMatrixTranslation(0.0f, -0.14f, 0.0f);
+	DirectX::XMMATRIX mat = C * S * R * T;
 
 	//変換行列をGPUに渡すための前処理
 	mat = DirectX::XMMatrixTranspose(mat);
@@ -351,13 +386,19 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 		m_pos.x = -100.0f;
 		return;
 	}
+	m_pSEVoice = PlaySound(m_pSE[1]);
+	m_pSEVoice->SetVolume(1.0f);
 
 }
 
 void CFruit::OnGroundCollision(Collision::Result collision)
 {
+	m_pSEVoice = PlaySound(m_pSE[2]);
+	m_pSEVoice->SetVolume(1.0f);
+
 	m_pos.x = -100.0f;
 	MessageBox(NULL, "死！！！", "死！！！", MB_OK);
+	b_CheckRespown = true;
 }
 
 void CFruit::SetPos(float x, float y, float z)
@@ -375,6 +416,11 @@ DirectX::XMFLOAT3 CFruit::GetPos()
 float CFruit::GetRadius()
 {
 	return radius;
+}
+
+bool CFruit::CheckRespown()
+{
+	return b_CheckRespown;
 }
 
 // チェックポイントへ移動

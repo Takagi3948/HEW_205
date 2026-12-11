@@ -3,6 +3,7 @@
 #include "Shader.h"
 #include "MeshBuffer.h"
 #include "Player.h"
+#include "Sound.h"
 
 class CPlayerManager {
 private:
@@ -19,6 +20,12 @@ private:
 	bool R_isGround;
 	bool L_IsSideGround;
 	bool R_IsSideGround;
+	PLAYER_MOVE RedType;
+	PLAYER_MOVE BlueType;
+	XAUDIO2_BUFFER* m_pSE[2];
+	IXAudio2SourceVoice* m_pSEVoice[2];
+	bool m_isMoving;
+
 	
 public:
 	CPlayerManager();
