@@ -166,7 +166,7 @@ void CFruit::Draw()
 	//変換行列の計算
 	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, m_pos.z);
 	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(0);
-	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(0);
+	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(90.0f));
 	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(0);
 	DirectX::XMMATRIX R = Rx * Ry * Rz;
 	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(3.0f, 3.0f, 3.0f);
@@ -181,7 +181,7 @@ void CFruit::Draw()
 
 	//モデル
 
-		//シェーダーに必要なデータを設定
+	//シェーダーに必要なデータを設定
 	ShaderList::SetWorld(fMat);
 
 	// モデルに使用する各種シェーダーを設定
@@ -197,9 +197,9 @@ void CFruit::Draw()
 		// メッシュに割り当てられているマテリアルを取得
 		Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
 
-		material.ambient.x = -0.5f; // xは赤(r)を示す
-		material.ambient.y = -0.5f; // yは緑(g)を示す
-		material.ambient.z = -0.5f; // zは青(b)を示す
+		material.ambient.x = 1.0f;//-0.5f; // xは赤(r)を示す
+		material.ambient.y = 1.0f;//-0.5f; // yは緑(g)を示す
+		material.ambient.z = 1.0f;//-0.5f; // zは青(b)を示す
 
 		// シェーダーへマテリアルを設定
 		ShaderList::SetMaterial(material);

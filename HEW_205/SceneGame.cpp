@@ -19,9 +19,6 @@ SceneGame::SceneGame()
 {
 	m_pStageManager = new CStageManager(1, 1);
 
-	m_pGoal = new Goal;
-	m_pGoal->SetPos(30.0f, 2.0f, 0.0f);
-
 	//m_pCamera = new CameraDebug(); //継承されたDebugのクラスを入れる
 
 	m_pCamera = new MainCamera();
@@ -43,6 +40,10 @@ SceneGame::SceneGame()
 	m_pBreeze->SetFruit(m_pFruit);
 	m_pCheckpoint = new Checkpoint();
 	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
+
+	m_pGoal = new Goal;
+	m_pGoal->SetPos(30.0f, 2.0f, 0.0f);
+	m_pGoal->SetCamera(m_pCamera);
 
 	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
 }
