@@ -16,7 +16,11 @@ SceneGame::SceneGame()
 	,m_pCheckpoint(nullptr)
 	,m_pMinimap(nullptr)
 	,m_pBackGround(nullptr)
+	,m_pBGM(nullptr)
+	,m_pBGMVoice(nullptr)
 {
+	InitSound();
+
 	m_pStageManager = new CStageManager(1, 1);
 
 	//m_pCamera = new CameraDebug(); //継承されたDebugのクラスを入れる
@@ -46,10 +50,24 @@ SceneGame::SceneGame()
 	m_pGoal->SetCamera(m_pCamera);
 
 	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
+
+	m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
+	if (m_pBGM != nullptr)
+	{
+		m_pBGMVoice = PlaySound(m_pBGM);
+		m_pBGMVoice->SetVolume(0.05f);
+	}
+
 }
 
 SceneGame::~SceneGame()
 {
+	if (m_pBGMVoice)
+	{
+		m_pBGMVoice->Stop();
+		m_pBGMVoice->DestroyVoice();
+		m_pBGMVoice = nullptr;
+	}
 	if (m_pMinimap)
 	{
 		delete m_pMinimap;
@@ -105,6 +123,8 @@ SceneGame::~SceneGame()
 		delete m_pBackGround;
 		m_pBackGround = nullptr;
 	}
+
+	UninitSound();
 }
 
 void SceneGame::Update()

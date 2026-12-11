@@ -18,6 +18,7 @@
 #include "SceneManager.h"
 #include"Minimap.h"
 #include "BackGround.h"
+#include "Sound.h"
 
 class SceneGame : public Scene
 {
@@ -48,6 +49,8 @@ private:
 	Minimap* m_pMinimap;
 	BackGround* m_pBackGround;
 
+	XAUDIO2_BUFFER* m_pBGM;	
+	IXAudio2SourceVoice* m_pBGMVoice;
 
 };
 

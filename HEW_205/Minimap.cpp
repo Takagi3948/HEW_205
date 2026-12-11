@@ -18,15 +18,15 @@ Minimap::Minimap(CPlayerManager* playerManager, Goal* goal)
 	m_pGoalTex = new Texture();
 
 	//ミニマップ画像読み込み
-	if (FAILED(m_pBarTex->Create("Assets/Texture/StageProgressBar.png")))
+	if (FAILED(m_pBarTex->Create("Assets/Model/StageProgressBar.png")))
 	{
 		MessageBox(NULL, "ステージバーの読み込み失敗", "Error", MB_OK);
 	}
-	if (FAILED(m_pPlayerTex->Create("Assets/Texture/PlayerIcon.png")))
+	if (FAILED(m_pPlayerTex->Create("Assets/Model/PlayerIcon.png")))
 	{
 		MessageBox(NULL, "プレイヤーアイコンの読み込み失敗", "Error", MB_OK);
 	}
-	if (FAILED(m_pGoalTex->Create("Assets/Texture/Goal.png")))
+	if (FAILED(m_pGoalTex->Create("Assets/Model/Goal.png")))
 	{
 		MessageBox(NULL, "ゴールアイコンの読み込み失敗", "Error", MB_OK);
 	}
@@ -108,7 +108,7 @@ void Minimap::Draw()
     // 画像の表示サイズ
     DirectX::XMFLOAT2 size[3] =
     {
-        {450.0f, 50.0f}, // 進捗バー
+        {450.0f, 300.0f}, // 進捗バー
         {70.0f, 50.0f},  // プレイヤー
         {60.0f, 50.0f}   // ゴール
     };

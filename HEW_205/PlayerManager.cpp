@@ -23,13 +23,30 @@ CPlayerManager::CPlayerManager()
     , BlueType(PLAYER_IDLE)
     , Player_AngleFlag(false)       //AngleFlag…false 右向き　true 左向き
     , Player_Angle{ 145.0f,-145.0f }//           0 = 145.0f    1 = -145.0f 
+    , m_pSE{ nullptr, nullptr }
+    , m_pSEVoice{ nullptr, nullptr }
+    , m_isMoving(false)
 {
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, L_Pos.z);
     m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, R_Pos.z);
+
+    m_pSE[0] = LoadSound("Sound/SE/run.mp3", true);
+    m_pSE[1] = LoadSound("Sound/SE/jump.mp3", false);
 }
 
 CPlayerManager::~CPlayerManager()
 {
+    for (int i = 0; i < 2; i++)
+    {
+        if (m_pSEVoice[i] != nullptr)
+        {
+            m_pSEVoice[i]->Stop();
+            m_pSEVoice[i]->DestroyVoice();
+            m_pSEVoice[i] = nullptr;
+        }
+    }
+
+
     if (m_pLeftPlayer)
     {
         delete m_pLeftPlayer;
@@ -47,6 +64,8 @@ CPlayerManager::~CPlayerManager()
 
 void CPlayerManager::Update()
 {
+    m_isMoving = false;
+
     // 移動速度
     const float MOVE_SPEED = 0.03f;
     const float JUMP_MOVE_SPEED = MOVE_SPEED * 0.5f;
@@ -75,6 +94,8 @@ void CPlayerManager::Update()
     {
         L_Pos.x -= leftMoveSpeed;
         R_Pos.x -= rightMoveSpeed;
+
+        m_isMoving = true;
         Player_AngleFlag = true;//プレイヤーを左向きに
     }
 
@@ -83,6 +104,8 @@ void CPlayerManager::Update()
         L_Pos.x -= leftMoveSpeed;
         R_Pos.x -= rightMoveSpeed;
         Player_AngleFlag = true;//プレイヤーを左向きに
+
+        m_isMoving = true;
     }
 
     // 右移動
@@ -90,6 +113,8 @@ void CPlayerManager::Update()
     {
         L_Pos.x += leftMoveSpeed;
         R_Pos.x += rightMoveSpeed;
+
+        m_isMoving = true;
         Player_AngleFlag = false; //プレイヤーを右向きに
     }
 
@@ -98,8 +123,31 @@ void CPlayerManager::Update()
         L_Pos.x += leftMoveSpeed;
         R_Pos.x += rightMoveSpeed;
         Player_AngleFlag = false; //プレイヤーを右向きに
+
+        m_isMoving = true;
     }
 
+    if (m_isMoving)
+    {
+        if (m_pSEVoice[0] == nullptr)
+        {
+            m_pSEVoice[0] = PlaySound(m_pSE[0]);
+
+            if (m_pSEVoice[0] != nullptr)
+            {
+                m_pSEVoice[0]->SetVolume(1.0f);
+            }
+        }
+    }
+    else
+    {
+        if (m_pSEVoice[0] != nullptr)
+        {
+            m_pSEVoice[0]->Stop();
+            m_pSEVoice[0]->DestroyVoice();
+            m_pSEVoice[0] = nullptr;
+        }
+    }
 
     // 地面にいるときだけジャンプ
     // 左プレイヤージャンプ
@@ -108,6 +156,9 @@ void CPlayerManager::Update()
         leftVelocityY = JUMP_POWER;
         leftJump = true;
         L_isGround = false;
+
+        m_pSEVoice[1] = PlaySound(m_pSE[1]);
+        m_pSEVoice[1]->SetVolume(1.0f);
     }
 
     // 右プレイヤージャンプ
@@ -116,6 +167,9 @@ void CPlayerManager::Update()
         rightVelocityY = JUMP_POWER;
         rightJump = true;
         R_isGround = false;
+
+        m_pSEVoice[1] = PlaySound(m_pSE[1]);
+        m_pSEVoice[1]->SetVolume(1.0f);
     }
 
     // 地面にいないかつジャンプしていなければ重力処理

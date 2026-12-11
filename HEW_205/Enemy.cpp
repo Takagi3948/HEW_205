@@ -2,19 +2,26 @@
 #include "Geometory.h"
 #include <DirectXMath.h>
 
-CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez)
+CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez, int type)
 	:m_pos{ posx,posy,posz }
 	,m_scale{ sizex,sizey,sizez }
+	,type(type)
 	,m_collision()
 	,m_pModel(nullptr)
     ,m_pCamera(nullptr)
 {
 	m_collision.type = Collision::eBox;
+    m_pModel = new Model();
 }
 
 CEnemy::~CEnemy()
 {
     m_pCamera = nullptr;
+	if (m_pModel)
+	{
+		delete m_pModel;
+		m_pModel = nullptr;
+	}
 }
 
 //更新処理
@@ -90,6 +97,7 @@ void CEnemy::Draw()
                 );
             }
             ShaderList::SetBones(bones);
+            */
 
             // モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
             m_pModel->Draw(i);
