@@ -15,6 +15,7 @@ SceneGame::SceneGame()
 	,m_pBreeze(nullptr)
 	,m_pCheckpoint(nullptr)
 	,m_pMinimap(nullptr)
+	,m_pBackGround(nullptr)
 {
 	m_pStageManager = new CStageManager(1, 1);
 
@@ -31,7 +32,7 @@ SceneGame::SceneGame()
 
 	m_pStand = new CStand();
 
-
+	m_pBackGround = new BackGround();
 
 	m_pFruit = new CFruit();
 	m_pFruit->SetCamera(m_pCamera);
@@ -98,6 +99,11 @@ SceneGame::~SceneGame()
 		delete m_pBreeze;
 		m_pBreeze = nullptr;
 	}
+	if (m_pBackGround)
+	{
+		delete m_pBackGround;
+		m_pBackGround = nullptr;
+	}
 }
 
 void SceneGame::Update()
@@ -138,6 +144,10 @@ void SceneGame::Update()
 
 void SceneGame::Draw()
 {
+	//背景を表示するためだけの有効化
+	SetDepthTest(DEPTH_DISABLE);
+	m_pBackGround->Draw();
+
 	//深度テストの有効化
 	SetDepthTest(DEPTH_ENABLE);
 

@@ -17,6 +17,7 @@
 #include"Checkpoint.h"
 #include "SceneManager.h"
 #include"Minimap.h"
+#include "BackGround.h"
 
 class SceneGame : public Scene
 {
@@ -45,6 +46,7 @@ private:
 	Breeze* m_pBreeze;
 	Checkpoint* m_pCheckpoint;
 	Minimap* m_pMinimap;
+	BackGround* m_pBackGround;
 
 
 };
