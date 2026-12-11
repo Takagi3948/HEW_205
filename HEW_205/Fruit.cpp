@@ -31,6 +31,8 @@ CFruit::CFruit()
 	, m_pGround(nullptr)
 	, m_EnemyCollision()
 	, m_GroundCollision()
+	, m_isEnemyHit(false)
+	, m_hitCount(5)
 	, b_CheckRespown(false)
 	, m_pSE{nullptr, nullptr, nullptr}
 	, m_pSEVoice(nullptr)
@@ -231,10 +233,50 @@ void CFruit::Draw()
 		// メッシュに割り当てられているマテリアルを取得
 		Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
 
-		material.ambient.x = 1.0f;//-0.5f; // xは赤(r)を示す
-		material.ambient.y = 1.0f;//-0.5f; // yは緑(g)を示す
-		material.ambient.z = 1.0f;//-0.5f; // zは青(b)を示す
+		switch (m_hitCount)
+		{
+		case 5:
+			// 通常色
+			material.ambient.x = -0.5f;
+			material.ambient.y = -0.5f;
+			material.ambient.z = -0.5f;
+			break;
 
+		case 4:
+			// 黄色
+			material.ambient.x = 1.0f;
+			material.ambient.y = 1.0f;
+			material.ambient.z = 0.0f;
+			break;
+
+		case 3:
+			// 緑色
+			material.ambient.x = 0.0f;
+			material.ambient.y = 1.0f;
+			material.ambient.z = 0.0f;
+			break;
+
+		case 2:
+			// 青色
+			material.ambient.x = 0.0f;
+			material.ambient.y = 0.0f;
+			material.ambient.z = 1.0f;
+			break;
+
+		case 1:
+			// 赤色
+			material.ambient.x = 1.0f;
+			material.ambient.y = 0.0f;
+			material.ambient.z = 0.0f;
+			break;
+
+		case 0:
+			// ゲームオーバー
+			material.ambient.x = 0.0f;
+			material.ambient.y = 0.0f;
+			material.ambient.z = 0.0f;
+			break;
+		}
 		// シェーダーへマテリアルを設定
 		ShaderList::SetMaterial(material);
 
@@ -324,6 +366,26 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	m_pos.x = closestX + nx * (radius + PUSH_OUT);
 	m_pos.y = closestY + ny * (radius + PUSH_OUT);
 
+	// 障害物に衝突したことを記録
+	m_isEnemyHit = true;
+	// Enemyから離れる方向なら反射しない
+	if (dot >= 0.0f) return;
+	// 障害物に当たった回数を減らす
+	if (m_hitCount > 0)
+	{
+		m_hitCount--;
+	}
+
+	// 5回当たったらゲームオーバー
+	if (m_hitCount <= 0)
+	{
+		m_hitCount = 0;
+
+		MessageBox(NULL, "ゲームオーバー！", "GAME OVER", MB_OK);
+
+		m_pos.x = -100.0f;
+		return;
+	}
 	m_pSEVoice = PlaySound(m_pSE[1]);
 	m_pSEVoice->SetVolume(1.0f);
 
