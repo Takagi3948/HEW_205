@@ -37,7 +37,6 @@ Goal::~Goal()
 		delete m_pModel;
 		m_pModel = nullptr;
 	}
-}
 	if (m_pSEVoice != nullptr)
 	{
 		m_pSEVoice->Stop();

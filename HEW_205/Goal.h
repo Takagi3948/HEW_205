@@ -21,9 +21,6 @@ private:
 	Model* m_pModel;
 	Collision::Box m_box;
 	Camera* m_pCamera;
-
-	Collision::Box m_box;
-
 	XAUDIO2_BUFFER* m_pSE;
 	IXAudio2SourceVoice* m_pSEVoice;
 public:
