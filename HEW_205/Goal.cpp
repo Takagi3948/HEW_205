@@ -64,9 +64,9 @@ void Goal::Update(CFruit* fruit)
 	if (result.isHit)
 	{
 		m_pSEVoice = PlaySound(m_pSE);
-		//m_pSEVoice->SetVolume(1.0f);
+		m_pSEVoice->SetVolume(1.0f);
 
-		m_pos[1] = 100.0f;
+		//m_pos[1] = 100.0f;
 		MessageBox(NULL, "ゴール！！！", "ゴール！！！", MB_OK);
 	}
 }
