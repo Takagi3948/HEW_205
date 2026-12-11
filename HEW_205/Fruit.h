@@ -15,6 +15,8 @@ class CFruit {
 private:
 	DirectX::XMFLOAT3 m_pos;		//座標
 	DirectX::XMFLOAT3 m_vel;
+	DirectX::XMFLOAT3 m_rot;	// 回転速度
+	bool m_isRotating;			// 回転中フラグ
 	float radius;	//半径
 	Model* m_pModel;
 	Camera* m_pCamera;
