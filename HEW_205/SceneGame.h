@@ -18,6 +18,7 @@
 #include "SceneManager.h"
 #include"Minimap.h"
 #include "Sound.h"
+#include"MainCamera.h"
 
 class SceneGame : public Scene
 {
@@ -33,11 +34,11 @@ public:
 	void L_IsHitSideGround();
 	void FruitIsHitGround();
 	void FruitIsHitEnemy();
-
-
+	bool UpdateDeathZoom();// 死亡時のズーム処理
+	
 private:
 	Goal* m_pGoal; //ゴールオブジェクト
-	Camera* m_pCamera; //継承元のカメラクラスのみ
+	MainCamera* m_pCamera; //継承元のカメラクラスのみ
 	Model* m_pModel;
 	CPlayerManager* m_pPlayerManager;
 	CStand* m_pStand;
@@ -48,6 +49,7 @@ private:
 	Minimap* m_pMinimap;
 	XAUDIO2_BUFFER* m_pBGM;	
 	IXAudio2SourceVoice* m_pBGMVoice;
+	bool m_isGameOver; // ゲームオーバー状態
 
 };
 
