@@ -330,6 +330,7 @@ void CPlayerManager::Reset()
     R_IsSideGround = false;
 }
 
+//ƒŠƒXƒ|[ƒ“
 void CPlayerManager::CheckpointRespawn(float x, float y, float z)
 {
     const float PLAYER_DISTANCE = 2.0f;

@@ -56,7 +56,7 @@ void CEnemy::Draw()
 
 
     // •`‰æˆ—
-    Geometory::SetWorld(fMat);
+    //Geometory::SetWorld(fMat);
 
     if (m_pModel != nullptr)
     {
