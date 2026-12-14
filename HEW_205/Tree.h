@@ -2,7 +2,6 @@
 #include <DirectXMath.h>
 #include "Shader.h"
 #include "MeshBuffer.h"
-#include "Collision.h"
 #include "ShaderList.h"
 #include "Model.h"
 #include "Camera.h"

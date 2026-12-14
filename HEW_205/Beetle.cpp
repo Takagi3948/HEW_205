@@ -5,11 +5,11 @@ CBeetle::CBeetle(float posx, float posy, float posz, float sizex, float sizey, f
 	,m_time(0)
 {
 	m_pModel = new Model();
-	if (!m_pModel->Load("Assets/Model/Enemy/kabutomusi.fbx", 0.6f))
+	if (!m_pModel->Load("Assets/Model/Enemy/sai.fbx", 0.6f))
 	{
 		MessageBox(NULL, "カブトムシモデル読み込み失敗", "Load Error", MB_OK);
 	}
-	m_pModel->AddAnimation("Assets/Model/Enemy/kabutomusi.fbx"); // モーションのデータだけ追加
+	m_pModel->AddAnimation("Assets/Model/Enemy/sai.fbx"); // モーションのデータだけ追加
 	m_pModel->PlayAnime(0, true);
 }
 

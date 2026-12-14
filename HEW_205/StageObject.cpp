@@ -39,7 +39,7 @@ void CStageObject::Draw()
         m_pos[1] + m_modelOffset.y,
         m_pos[2] + m_modelOffset.z
     );
-    DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(90.0f + m_AngleY));
+    DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(m_AngleY));
     DirectX::XMMATRIX S = DirectX::XMMatrixScaling(m_scale[0], m_scale[1], m_scale[2]);
     DirectX::XMMATRIX mat = S * Ry * T;
 
