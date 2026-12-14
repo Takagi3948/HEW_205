@@ -10,6 +10,7 @@ MainCamera::MainCamera()
 	,m_zoomTime(0.0f),m_zoomDuration(0.1f)
 	, m_startPos(0.0f, 0.0f, 0.0f), m_startLook(0.0f, 0.0f, 0.0f)
 	, m_targetPos(0.0f, 0.0f, 0.0f), m_targetLook(0.0f, 0.0f, 0.0f)
+	, m_hitZoomTime(-1.0f), m_hitStartZ(0.0f)
 	
 {
 	//m_pLeftPlayer = new CLeftPlayer();
@@ -22,16 +23,53 @@ MainCamera::~MainCamera()
 
 void MainCamera::Update()
 {
-	//ƒY[ƒ€’†‚¾‚Á‚½‚ç
+	//ã‚ºãƒ¼ãƒ ä¸­ã ã£ãŸã‚‰
 	if (m_isZooming && !m_isZoomFnished)
 	{
 		ZoomFruit();
+		return;
 	}
+	//éšœå®³ç‰©ã‚ºãƒ¼ãƒ ä¸­ã§ãªã‘ã‚Œã°çµ‚äº†
+	if (m_hitZoomTime < 0.0f)return;
+
+	const float hitStopTime = 0.1f; //ãƒ•ãƒ«ãƒ¼ãƒ„ã®åœæ­¢æ™‚é–“
+	const float zoomOutTime = 0.15f;//ã‚«ãƒ¡ãƒ©ãŒå…ƒã«ã‚‚æˆ»ã‚‹æ™‚é–“
+	const float zoomDistance = 1.2f;//ã‚«ãƒ¡ãƒ©ãŒè¿‘ãè·é›¢
+
+	// çµŒéæ™‚é–“
+	m_hitZoomTime += 1.0f / FPS;
+
+	float t = 0.0f;
+
+	// ã‚ºãƒ¼ãƒ ã‚¤ãƒ³
+	if (m_hitZoomTime <= hitStopTime)
+		t = m_hitZoomTime / hitStopTime;
+	// ã‚ºãƒ¼ãƒ ã‚¢ã‚¦ãƒˆ
+	else
+		t = 1.0f - (m_hitZoomTime - hitStopTime) / zoomOutTime;
+
+	// 0.0ï½1.0ã«åˆ¶é™
+	if (t < 0.0f)t = 0.0f;
+	if (t > 1.0f)t = 1.0f;
+
+	// SmoothStep
+	float smoothT = t * t * (3.0f - 2.0f * t);
+
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ä¸­å¿ƒã‚’ç¶­æŒã—ãŸã¾ã¾è»½ãã‚ºãƒ¼ãƒ 
+	m_pos.z = m_hitStartZ + zoomDistance * smoothT;
+
+	// ã‚ºãƒ¼ãƒ çµ‚äº†
+	if (m_hitZoomTime >= hitStopTime + zoomOutTime)
+	{
+		m_pos.z = m_hitStartZ;
+		m_hitZoomTime = -1.0f;
+	}
+
 }
 
 void MainCamera::SetPos(DirectX::XMFLOAT4 Pos)
 {
-	//ƒY[ƒ€’†‚Í’Êí‚Ì’Ç]‚ğ’â~
+	//ã‚ºãƒ¼ãƒ ä¸­ã¯é€šå¸¸ã®è¿½å¾“ã‚’åœæ­¢
 	if (m_isZooming)return;
 	
 	m_pos.x = (Pos.x + Pos.z) / 2;
@@ -41,21 +79,27 @@ void MainCamera::SetPos(DirectX::XMFLOAT4 Pos)
 void MainCamera::StartZoom(DirectX::XMFLOAT3 fruitPos, float fruitRadius)
 {
 	if (m_isZooming)return;
-
+	
+	// éšœå®³ç‰©ã‚ºãƒ¼ãƒ ä¸­ãªã‚‰çµ‚äº†ã•ã›ã‚‹
+	if (m_hitZoomTime >= 0.0f)
+	{
+		m_pos.z = m_hitStartZ;
+		m_hitZoomTime = -1.0f;
+	}
 	m_isZooming = true;
 	m_isZoomFnished = false;
 	m_zoomTime = 0.0f;
 
-	//Œ»İ‚ÌƒJƒƒ‰‚ÌˆÊ’u‚ğ•Û‘¶
+	//ç¾åœ¨ã®ã‚«ãƒ¡ãƒ©ã®ä½ç½®ã‚’ä¿å­˜
 	m_startPos = m_pos;
 	m_startLook = m_look;
-	//ƒtƒ‹[ƒc‚Ì’†S‚ğ’‹“_‚É‚·‚é
+	//ãƒ•ãƒ«ãƒ¼ãƒ„ã®ä¸­å¿ƒã‚’æ³¨è¦–ç‚¹ã«ã™ã‚‹
     m_targetLook = fruitPos;
-	// ƒtƒ‹[ƒc‚Ì³–Ê‚ÉƒJƒƒ‰‚ğ”z’u
-	// Œ»İ‚ÌƒJƒƒ‰‚ÍZƒ}ƒCƒiƒX•ûŒü‚©‚çŒ©‚Ä‚¢‚é
+	// ãƒ•ãƒ«ãƒ¼ãƒ„ã®æ­£é¢ã«ã‚«ãƒ¡ãƒ©ã‚’é…ç½®
+	// ç¾åœ¨ã®ã‚«ãƒ¡ãƒ©ã¯Zãƒã‚¤ãƒŠã‚¹æ–¹å‘ã‹ã‚‰è¦‹ã¦ã„ã‚‹
 	float distance = fruitRadius * 6.0f;
 
-	// ‹ß‚Ã‚«‚·‚¬‚È‚¢‚æ‚¤‚É‚·‚é
+	// è¿‘ã¥ãã™ããªã„ã‚ˆã†ã«ã™ã‚‹
 	if (distance < 0.6f)
 	{
 		distance = 0.6f;
@@ -66,29 +110,29 @@ void MainCamera::StartZoom(DirectX::XMFLOAT3 fruitPos, float fruitRadius)
 
 void MainCamera::ZoomFruit()
 {
-	//Œo‰ßŠÔ‚¨‚—i‚ß‚é
+	//çµŒéæ™‚é–“ãŠï½—é€²ã‚ã‚‹
 	m_zoomTime += 1.0f / FPS;
 
-	//isŠ„‡
+	//é€²è¡Œå‰²åˆ
 	float t = m_zoomTime / m_zoomDuration;
 	if (t > 1.0f)t = 1.0f;
 
-	//ŠŠ‚ç‚©‚É•Ï‰»‚³‚¹‚é
+	//æ»‘ã‚‰ã‹ã«å¤‰åŒ–ã•ã›ã‚‹
 	float smoothT = t * t * (3.0f - 2.0f * t);
 
-	//ƒJƒƒ‰ˆÊ’u‚ğ•âŠÔ
+	//ã‚«ãƒ¡ãƒ©ä½ç½®ã‚’è£œé–“
 	m_pos.x = m_startPos.x + (m_targetPos.x - m_startPos.x) * smoothT;
 	m_pos.y = m_startPos.y + (m_targetPos.y - m_startPos.y) * smoothT;
 	m_pos.z = m_startPos.z + (m_targetPos.z - m_startPos.z) * smoothT;
-	//’‹“_‚Ì•âŠÔ
+	//æ³¨è¦–ç‚¹ã®è£œé–“
 	m_look.x = m_startLook.x + (m_targetLook.x - m_startLook.x) * smoothT;
 	m_look.y = m_startLook.y + (m_targetLook.y - m_startLook.y) * smoothT;
 	m_look.z = m_startLook.z + (m_targetLook.z - m_startLook.z) * smoothT;
 
-	// ƒY[ƒ€I—¹
+	// ã‚ºãƒ¼ãƒ çµ‚äº†
 	if (t >= 1.0f)
 	{
-		//ÅIˆÊ’u‚ğŠm’è
+		//æœ€çµ‚ä½ç½®ã‚’ç¢ºå®š
 		m_pos = m_targetPos;
 		m_look = m_targetLook;
 		m_isZoomFnished = true;
@@ -107,7 +151,7 @@ bool MainCamera::IsZoomFinished()
 
 void MainCamera::ResetZoom()
 {
-	// ƒY[ƒ€ŠJn‘O‚ÌƒJƒƒ‰ó‘Ô‚É–ß‚·
+	// ã‚ºãƒ¼ãƒ é–‹å§‹å‰ã®ã‚«ãƒ¡ãƒ©çŠ¶æ…‹ã«æˆ»ã™
 	m_pos = m_startPos;
 	m_look = m_startLook;
 
@@ -116,6 +160,27 @@ void MainCamera::ResetZoom()
 	m_zoomTime = 0.0f;
 
 	
+}
+
+void MainCamera::StarHitZoom()
+{
+	// æ­»äº¡ã‚ºãƒ¼ãƒ ä¸­ãªã‚‰é–‹å§‹ã—ãªã„
+	if (m_isZooming)return;
+
+	// ã™ã§ã«éšœå®³ç‰©ã‚ºãƒ¼ãƒ ä¸­ãªã‚‰é–‹å§‹ã—ãªã„
+	if (m_hitZoomTime >= 0.0f)return;
+
+	// ãƒ’ãƒƒãƒˆã‚ºãƒ¼ãƒ é–‹å§‹
+	m_hitZoomTime = 0.0f;
+
+	// é€šå¸¸ã‚«ãƒ¡ãƒ©ã®Zåº§æ¨™ã‚’ä¿å­˜
+	m_hitStartZ = m_pos.z;
+}
+
+bool MainCamera::IsHitStopping()
+{
+	const float hitStopTime = 0.1f;
+	return m_hitZoomTime >= 0.0f && m_hitZoomTime < hitStopTime;
 }
 
 

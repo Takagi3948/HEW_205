@@ -4,7 +4,7 @@
 #include "Input.h"
 
 
-// ƒNƒ‰ƒX
+// ã‚¯ãƒ©ã‚¹
 class MainCamera : public Camera
 {
 private:
@@ -12,33 +12,39 @@ private:
 	float m_radXZ;
 	float m_radY;
 	float m_radius;
-	bool m_isZooming;//ƒY[ƒ€’†‰Ø
-	bool m_isZoomFnished;//ƒY[ƒ€Š®—¹‚©
-	float m_zoomTime;//Œo‰ßŠÔ
-	float m_zoomDuration;//ƒY[ƒ€ŠÔ
+	bool m_isZooming;//ã‚ºãƒ¼ãƒ ä¸­è¯
+	bool m_isZoomFnished;//ã‚ºãƒ¼ãƒ å®Œäº†ã‹
+	float m_zoomTime;//çµŒéæ™‚é–“
+	float m_zoomDuration;//ã‚ºãƒ¼ãƒ æ™‚é–“
+	float m_hitZoomTime;//ãƒ’ãƒƒãƒˆã‚¹ãƒˆãƒƒãƒ—çµŒéæ™‚é–“
+	float m_hitStartZ;//é€šå¸¸æ™‚ã®ã‚«ãƒ¡ãƒ©Zåº§æ¨™
 	
 
-	DirectX::XMFLOAT3 m_startPos;// ƒY[ƒ€ŠJn‚ÌƒJƒƒ‰ˆÊ’u
-	DirectX::XMFLOAT3 m_startLook;// ƒY[ƒ€ŠJn‚Ì’‹“_
-	DirectX::XMFLOAT3 m_targetPos;// ƒY[ƒ€I—¹‚ÌƒJƒƒ‰ˆÊ’u
-	DirectX::XMFLOAT3 m_targetLook;// ƒtƒ‹[ƒc‚Ì’†S
+	DirectX::XMFLOAT3 m_startPos;// ã‚ºãƒ¼ãƒ é–‹å§‹æ™‚ã®ã‚«ãƒ¡ãƒ©ä½ç½®
+	DirectX::XMFLOAT3 m_startLook;// ã‚ºãƒ¼ãƒ é–‹å§‹æ™‚ã®æ³¨è¦–ç‚¹
+	DirectX::XMFLOAT3 m_targetPos;// ã‚ºãƒ¼ãƒ çµ‚äº†æ™‚ã®ã‚«ãƒ¡ãƒ©ä½ç½®
+	DirectX::XMFLOAT3 m_targetLook;// ãƒ•ãƒ«ãƒ¼ãƒ„ã®ä¸­å¿ƒ
 	
 public:
 	MainCamera();
 	~MainCamera();
 
-	// XV
+	// æ›´æ–°
 	void Update() final;
 	void SetPos(DirectX::XMFLOAT4 Pos);
 
-	// ƒY[ƒ€ŠJn
+	// ã‚ºãƒ¼ãƒ é–‹å§‹
 	void StartZoom(DirectX::XMFLOAT3 fruitPos, float fruitRadius);
 	void ZoomFruit();
-	// ƒY[ƒ€ó‘Ôæ“¾
+	// ã‚ºãƒ¼ãƒ çŠ¶æ…‹å–å¾—
 	bool IsZooming();
 	bool IsZoomFinished();
 
-	// ’ÊíƒJƒƒ‰‚É–ß‚·
+	// é€šå¸¸ã‚«ãƒ¡ãƒ©ã«æˆ»ã™
 	void ResetZoom();
-	
+
+	//éšœå®³ç‰©ã‚ºãƒ¼ãƒ é–‹å§‹
+	void StarHitZoom();
+	//ãƒ•ãƒ«ãƒ¼ãƒ„ã®ãƒ’ãƒƒãƒˆã‚¹ãƒˆãƒƒãƒ—ä¸­ã‹
+	bool IsHitStopping();
 };
