@@ -9,8 +9,6 @@ CFlower::CFlower(float posx, float posy, float posz, float sizex, float sizey, f
 	{
 		MessageBox(NULL, "お花モデル読み込み失敗", "Load Error", MB_OK);
 	}
-	m_pModel->AddAnimation("Assets/Model/BackGround/ohana.fbx"); // モーションのデータだけ追加
-	m_pModel->PlayAnime(0, true);
 	m_modelOffset.y = 0.0f;
 }
 

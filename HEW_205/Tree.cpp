@@ -9,8 +9,6 @@ CTree::CTree(float posx, float posy, float posz, float sizex, float sizey, float
 	{
 		MessageBox(NULL, "木モデル読み込み失敗", "Load Error", MB_OK);
 	}
-	m_pModel->AddAnimation("Assets/Model/BackGround/ki.fbx"); // モーションのデータだけ追加
-	m_pModel->PlayAnime(0, true);
 	m_modelOffset.y = sizey * 3;
 }
 

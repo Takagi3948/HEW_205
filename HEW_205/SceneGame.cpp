@@ -542,7 +542,11 @@ bool SceneGame::UpdateDeathZoom()
 		else
 		{
 			// チェックポイントが無効ならゲームオーバー
-			m_isGameOver = true;
+			//初期位置に戻る
+			m_pPlayerManager->CheckpointRespawn(0.0f, 0.5f, 0.0f);
+			m_pFruit->CheckpointRespawn(0.0f, 3.0f, 0.0f);
+
+			//m_isGameOver = true;
 		}
 
 		// カメラを通常位置に戻す

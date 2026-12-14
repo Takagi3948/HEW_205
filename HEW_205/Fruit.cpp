@@ -430,6 +430,8 @@ void CFruit::CheckpointRespawn(float x, float y, float z)
 	m_pos = { x, y, z };
 	// 速度リセット
 	m_vel = { 0.0f, 0.0f, 0.0f };
+	//ヒットカウントリセット
+	m_hitCount = 5;
 	// 敵との当たり判定
 	m_EnemyCollision.sphere.center = m_pos;
 	// 地面との当たり判定
