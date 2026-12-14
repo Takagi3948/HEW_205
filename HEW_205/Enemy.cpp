@@ -108,7 +108,6 @@ void CEnemy::Draw()
         }
 
     }
-    else
     {
         //ƒ‚ƒfƒ‹‚È‚µ
         Geometory::DrawBox();

@@ -172,7 +172,8 @@ void SceneGame::Update()
 
 	//一旦風を消す
 	//m_pBreeze->Update();
-	m_pFruit->Update();
+	if (!m_pCamera->IsHitStopping())
+		m_pFruit->Update();
 
 
 	m_pCheckpoint->Update();
@@ -485,6 +486,9 @@ void SceneGame::FruitIsHitGround()
 
 void SceneGame::FruitIsHitEnemy()
 {
+	//ヒットストップ中は障害物判定停止
+	if (m_pCamera->IsHitStopping())return;
+
 	int enemyCount = m_pStageManager->GetEnemyCount();
 
 	for (int g = 0; g < enemyCount; g++)
@@ -497,8 +501,57 @@ void SceneGame::FruitIsHitEnemy()
 		if (result.isHit)
 		{
 			m_pFruit->OnEnemyCollision(result,enemyCollision);
+
+			//実際に反射した場合だけ演出
+			if (m_pFruit->ConsumeEnemyHit())
+			{
+				m_pCamera->StarHitZoom();
+				//同じフレームで障害物を処理しない
+				break;
+			}
 		}
 	}
+}
+
+bool SceneGame::UpdateDeathZoom()
+{
+	// ズームしていなければ通常更新
+	if (!m_pCamera->IsZooming())return false;
+
+	// ズーム完了
+	if (m_pCamera->IsZoomFinished())
+	{
+		// カメラを元に戻す
+		m_pCamera->ResetZoom();
+		// 必ずフルーツの死亡処理を実行
+		Collision::Result result = {};
+		m_pFruit->OnGroundCollision(result);
+		// チェックポイントが有効なら復帰
+		if (m_pCheckpoint->IsActive())
+		{
+			float* pos = m_pCheckpoint->GetCheckpoint();
+
+			const float offsetX = 2.0f;
+
+			m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX,pos[1] + 1.0f,pos[2]);
+
+			m_pFruit->CheckpointRespawn(pos[0] + offsetX,pos[1] + 2.0f,pos[2]);
+		}
+		else
+		{
+			// チェックポイントが無効ならゲームオーバー
+			m_isGameOver = true;
+		}
+
+		// カメラを通常位置に戻す
+		m_pCamera->SetPos(m_pPlayerManager->GetPos());
+		return true;
+	
+	}
+	//カメラの更新
+	m_pCamera->Update();
+
+	return true;
 }
 
 bool SceneGame::UpdateDeathZoom()
