@@ -15,7 +15,7 @@ namespace
 	const float RESTITUTION = 1.0f; // 反発係数（1.0 = エネルギー損失なし）
 	const float BASE_BOUNCE_SPEED = 0.1f;  //基準となる強さ
 	const float CENTER_BOUNCE = 1.0f; // 中央の強さ
-	const float EDGE_BOUNCE = 0.35f; // 端の強さ
+	const float EDGE_BOUNCE = 0.5f; // 端の強さ
 
 }
 
@@ -237,44 +237,44 @@ void CFruit::Draw()
 		{
 		case 5:
 			// 通常色
+			material.ambient.x = 2.0f;
+			material.ambient.y = 2.0f;
+			material.ambient.z = 2.0f;
+			break;
+
+		case 4:
+			// ちょいくすんだ色
+			material.ambient.x = 1.0f;
+			material.ambient.y = 1.0f;
+			material.ambient.z = 1.0f;
+			break;
+
+		case 3:
+			// ちょい暗め
+			material.ambient.x = 0.5f;
+			material.ambient.y = 0.5f;
+			material.ambient.z = 0.5f;
+			break;
+
+		case 2:
+			// 暗め
 			material.ambient.x = -0.5f;
 			material.ambient.y = -0.5f;
 			material.ambient.z = -0.5f;
 			break;
 
-		case 4:
-			// 黄色
-			material.ambient.x = 1.0f;
-			material.ambient.y = 1.0f;
-			material.ambient.z = 0.0f;
-			break;
-
-		case 3:
-			// 緑色
-			material.ambient.x = 0.0f;
-			material.ambient.y = 1.0f;
-			material.ambient.z = 0.0f;
-			break;
-
-		case 2:
-			// 青色
-			material.ambient.x = 0.0f;
-			material.ambient.y = 0.0f;
-			material.ambient.z = 1.0f;
-			break;
-
 		case 1:
-			// 赤色
-			material.ambient.x = 1.0f;
-			material.ambient.y = 0.0f;
-			material.ambient.z = 0.0f;
+			// 結構暗め
+			material.ambient.x = -1.5f;
+			material.ambient.y = -1.5f;
+			material.ambient.z = -1.5f;
 			break;
 
 		case 0:
 			// ゲームオーバー
-			material.ambient.x = 0.0f;
-			material.ambient.y = 0.0f;
-			material.ambient.z = 0.0f;
+			material.ambient.x = -2.0f;
+			material.ambient.y = -2.0f;
+			material.ambient.z = -2.0f;
 			break;
 		}
 		// シェーダーへマテリアルを設定

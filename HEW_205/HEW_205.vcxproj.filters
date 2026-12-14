@@ -150,9 +150,6 @@
     <ClCompile Include="Ground.cpp">
       <Filter>ソース ファイル\Scene\Game\Stage</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
-    </ClCompile>
     <ClCompile Include="Goal.cpp">
       <Filter>ソース ファイル\Scene\Game</Filter>
     </ClCompile>
@@ -224,6 +221,12 @@
     </ClCompile>
     <ClCompile Include="BackGround.cpp">
       <Filter>ソース ファイル\Scene\BackGround</Filter>
+    </ClCompile>
+    <ClCompile Include="Sound.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>ソース ファイル\Scene\Game\Enemy</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -346,6 +349,9 @@
     </ClInclude>
     <ClInclude Include="BackGround.h">
       <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
+    </ClInclude>
+    <ClInclude Include="Sound.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

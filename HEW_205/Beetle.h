@@ -10,6 +10,8 @@
 
 class CBeetle : public CEnemy
 {
+private:
+	float m_time;
 
 public:
 	CBeetle(float posx, float posy, float posz, float sizex, float sizey, float sizez);

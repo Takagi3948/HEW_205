@@ -2,6 +2,7 @@
 
 CBeetle::CBeetle(float posx, float posy, float posz, float sizex, float sizey, float sizez)
 	:CEnemy(posx, posy, posz, sizex, sizey, sizez)
+	,m_time(0)
 {
 	m_pModel = new Model();
 	if (!m_pModel->Load("Assets/Model/Enemy/kabutomusi.fbx", 0.6f))
@@ -24,6 +25,12 @@ CBeetle::~CBeetle()
 void CBeetle::Update()
 {
 	m_pModel->Step(1.0f / 60.0f);
+	m_time+=0.1f;
+	if (m_time >= 60.0f)
+		m_time = 0.0f;
+
+	float offsetY = sin(m_time * 360 / 3.0f * DirectX::XM_PI / 180) * 0.01f;
+	m_pos[1] += offsetY;
 
 	//À•W‚Ìİ’è
 	m_collision.box.center.x = m_pos[0];
