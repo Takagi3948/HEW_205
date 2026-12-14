@@ -506,11 +506,11 @@ bool SceneGame::UpdateDeathZoom()
 		{
 			float* pos = m_pCheckpoint->GetCheckpoint();
 
-			const float offsetX = 2.0f;
+			const float offsetX = -3.0f;
 
-			m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX,pos[1] + 1.0f,pos[2]);
+			m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX,pos[1] + 0.5f,pos[2]);
 
-			m_pFruit->CheckpointRespawn(pos[0] + offsetX,pos[1] + 2.0f,pos[2]);
+			m_pFruit->CheckpointRespawn(pos[0] + offsetX,pos[1] + 3.5f,pos[2]);
 		}
 		else
 		{
