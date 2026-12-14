@@ -87,4 +87,12 @@ public:
 	}
 	//上2つの関数をわざわざ作らずにOnGroundCollisionでBreezeのReset関数呼び出せばいいって？？
 	//Fruit.hとBreeze.hの無限ループ呼び出しでできなかったんだよ！！ちくしょう！！
+
+	//障害物で反射したか取得
+	bool ConsumeEnemyHit()
+	{
+		bool hit = m_isEnemyHit;
+		m_isEnemyHit = false;
+		return hit;
+	}
 };

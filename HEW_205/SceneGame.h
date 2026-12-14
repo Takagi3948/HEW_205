@@ -20,6 +20,7 @@
 #include "Sound.h"
 #include"MainCamera.h"
 
+
 class SceneGame : public Scene
 {
 public:
@@ -50,6 +51,7 @@ private:
 	XAUDIO2_BUFFER* m_pBGM;	
 	IXAudio2SourceVoice* m_pBGMVoice;
 	bool m_isGameOver; // ゲームオーバー状態
+	
 
 };
 

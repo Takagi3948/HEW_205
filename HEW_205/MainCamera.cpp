@@ -10,6 +10,7 @@ MainCamera::MainCamera()
 	,m_zoomTime(0.0f),m_zoomDuration(0.1f)
 	, m_startPos(0.0f, 0.0f, 0.0f), m_startLook(0.0f, 0.0f, 0.0f)
 	, m_targetPos(0.0f, 0.0f, 0.0f), m_targetLook(0.0f, 0.0f, 0.0f)
+	, m_hitZoomTime(-1.0f), m_hitStartZ(0.0f)
 	
 {
 	//m_pLeftPlayer = new CLeftPlayer();
@@ -26,7 +27,44 @@ void MainCamera::Update()
 	if (m_isZooming && !m_isZoomFnished)
 	{
 		ZoomFruit();
+		return;
 	}
+	//障害物ズーム中でなければ終了
+	if (m_hitZoomTime < 0.0f)return;
+
+	const float hitStopTime = 0.1f; //フルーツの停止時間
+	const float zoomOutTime = 0.15f;//カメラが元にも戻る時間
+	const float zoomDistance = 1.2f;//カメラが近く距離
+
+	// 経過時間
+	m_hitZoomTime += 1.0f / FPS;
+
+	float t = 0.0f;
+
+	// ズームイン
+	if (m_hitZoomTime <= hitStopTime)
+		t = m_hitZoomTime / hitStopTime;
+	// ズームアウト
+	else
+		t = 1.0f - (m_hitZoomTime - hitStopTime) / zoomOutTime;
+
+	// 0.0～1.0に制限
+	if (t < 0.0f)t = 0.0f;
+	if (t > 1.0f)t = 1.0f;
+
+	// SmoothStep
+	float smoothT = t * t * (3.0f - 2.0f * t);
+
+	// プレイヤー中心を維持したまま軽くズーム
+	m_pos.z = m_hitStartZ + zoomDistance * smoothT;
+
+	// ズーム終了
+	if (m_hitZoomTime >= hitStopTime + zoomOutTime)
+	{
+		m_pos.z = m_hitStartZ;
+		m_hitZoomTime = -1.0f;
+	}
+
 }
 
 void MainCamera::SetPos(DirectX::XMFLOAT4 Pos)
@@ -41,7 +79,13 @@ void MainCamera::SetPos(DirectX::XMFLOAT4 Pos)
 void MainCamera::StartZoom(DirectX::XMFLOAT3 fruitPos, float fruitRadius)
 {
 	if (m_isZooming)return;
-
+	
+	// 障害物ズーム中なら終了させる
+	if (m_hitZoomTime >= 0.0f)
+	{
+		m_pos.z = m_hitStartZ;
+		m_hitZoomTime = -1.0f;
+	}
 	m_isZooming = true;
 	m_isZoomFnished = false;
 	m_zoomTime = 0.0f;
@@ -116,6 +160,27 @@ void MainCamera::ResetZoom()
 	m_zoomTime = 0.0f;
 
 	
+}
+
+void MainCamera::StarHitZoom()
+{
+	// 死亡ズーム中なら開始しない
+	if (m_isZooming)return;
+
+	// すでに障害物ズーム中なら開始しない
+	if (m_hitZoomTime >= 0.0f)return;
+
+	// ヒットズーム開始
+	m_hitZoomTime = 0.0f;
+
+	// 通常カメラのZ座標を保存
+	m_hitStartZ = m_pos.z;
+}
+
+bool MainCamera::IsHitStopping()
+{
+	const float hitStopTime = 0.1f;
+	return m_hitZoomTime >= 0.0f && m_hitZoomTime < hitStopTime;
 }
 
 

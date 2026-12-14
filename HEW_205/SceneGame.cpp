@@ -153,7 +153,8 @@ void SceneGame::Update()
 
 	//一旦風を消す
 	//m_pBreeze->Update();
-	m_pFruit->Update();
+	if (!m_pCamera->IsHitStopping())
+		m_pFruit->Update();
 
 
 	m_pCheckpoint->Update();
@@ -460,6 +461,9 @@ void SceneGame::FruitIsHitGround()
 
 void SceneGame::FruitIsHitEnemy()
 {
+	//ヒットストップ中は障害物判定停止
+	if (m_pCamera->IsHitStopping())return;
+
 	int enemyCount = m_pStageManager->GetEnemyCount();
 
 	for (int g = 0; g < enemyCount; g++)
@@ -472,6 +476,14 @@ void SceneGame::FruitIsHitEnemy()
 		if (result.isHit)
 		{
 			m_pFruit->OnEnemyCollision(result,enemyCollision);
+
+			//実際に反射した場合だけ演出
+			if (m_pFruit->ConsumeEnemyHit())
+			{
+				m_pCamera->StarHitZoom();
+				//同じフレームで障害物を処理しない
+				break;
+			}
 		}
 	}
 }
@@ -480,9 +492,6 @@ bool SceneGame::UpdateDeathZoom()
 {
 	// ズームしていなければ通常更新
 	if (!m_pCamera->IsZooming())return false;
-
-	// カメラ更新
-	m_pCamera->Update();
 
 	// ズーム完了
 	if (m_pCamera->IsZoomFinished())
@@ -514,6 +523,7 @@ bool SceneGame::UpdateDeathZoom()
 		return true;
 	
 	}
+	//カメラの更新
 	m_pCamera->Update();
 
 	return true;

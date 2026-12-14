@@ -16,6 +16,8 @@ private:
 	bool m_isZoomFnished;//ズーム完了か
 	float m_zoomTime;//経過時間
 	float m_zoomDuration;//ズーム時間
+	float m_hitZoomTime;//ヒットストップ経過時間
+	float m_hitStartZ;//通常時のカメラZ座標
 	
 
 	DirectX::XMFLOAT3 m_startPos;// ズーム開始時のカメラ位置
@@ -40,5 +42,9 @@ public:
 
 	// 通常カメラに戻す
 	void ResetZoom();
-	
+
+	//障害物ズーム開始
+	void StarHitZoom();
+	//フルーツのヒットストップ中か
+	bool IsHitStopping();
 };
