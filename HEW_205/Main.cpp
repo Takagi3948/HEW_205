@@ -22,6 +22,10 @@ HRESULT Init(HWND hWnd, UINT width, UINT height)
 	InitInput();
 	ShaderList::Init();
 
+	//乱数の初期化
+	unsigned int now = (unsigned int)time(NULL);
+	srand(now); //乱数シード(種)
+
 	//シーン
 	InitSceneManager();
 

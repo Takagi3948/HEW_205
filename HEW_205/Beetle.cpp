@@ -29,6 +29,7 @@ void CBeetle::Update()
 	if (m_time >= 60.0f)
 		m_time = 0.0f;
 
+	//sinを利用した上下に動くやつ　細かいことはDX21のpdf_09をチェック
 	float offsetY = sin(m_time * 360 / 3.0f * DirectX::XM_PI / 180) * 0.01f;
 	m_pos[1] += offsetY;
 

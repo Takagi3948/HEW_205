@@ -16,12 +16,14 @@ SceneGame::SceneGame()
 	,m_pCheckpoint(nullptr)
 	,m_pMinimap(nullptr)
 	,m_pBackGround(nullptr)
+	,m_pStageObjectManager(nullptr)
 	,m_pBGM(nullptr)
 	,m_pBGMVoice(nullptr)
 	, m_isGameOver(false)
 {
 	InitSound();
 
+	//ステージマネージャー（ここに面、ステージを入れる）
 	m_pStageManager = new CStageManager(1, 1);
 
 	//m_pCamera = new CameraDebug(); //継承されたDebugのクラスを入れる
@@ -50,6 +52,10 @@ SceneGame::SceneGame()
 	m_pGoal = new Goal;
 	m_pGoal->SetPos(30.0f, 2.0f, 0.0f);
 	m_pGoal->SetCamera(m_pCamera);
+
+	//ステージオブジェクトマネージャー（ここに面、ステージを入れる）
+	m_pStageObjectManager = new CStageObjectManager();
+	m_pStageObjectManager->SetCamera(m_pCamera);
 
 	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
 
@@ -125,6 +131,11 @@ SceneGame::~SceneGame()
 		delete m_pBackGround;
 		m_pBackGround = nullptr;
 	}
+	if (m_pStageObjectManager)
+	{
+		delete m_pStageObjectManager;
+		m_pStageObjectManager = nullptr;
+	}
 
 	UninitSound();
 }
@@ -166,6 +177,7 @@ void SceneGame::Update()
 
 	m_pCheckpoint->Update();
 	m_pMinimap->Update();
+	m_pStageObjectManager->Update();
 }
 
 void SceneGame::Draw()
@@ -183,6 +195,7 @@ void SceneGame::Draw()
 	ShaderList::SetView(m_pCamera->GetViewMatrix());
 	ShaderList::SetProjection(m_pCamera->GetProjectionMatrix());
 
+	m_pStageObjectManager->Draw();
 	m_pStageManager->Draw();
 	//Geometory::DrawBox();
 	m_pGoal->Draw();

@@ -1,4 +1,6 @@
 #include "BackGround.h"
+//背景
+//タイトル画面とかセレクト画面にもswitchで活用できる（ようにしたい）
 
 BackGround::BackGround()
 	:m_pBack(nullptr)

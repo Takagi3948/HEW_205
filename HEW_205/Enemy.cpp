@@ -5,6 +5,7 @@
 CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez)
 	:m_pos{ posx,posy,posz }
 	,m_scale{ sizex,sizey,sizez }
+    ,m_modelOffset{0.0f,0.0f,0.0f}
 	,m_collision()
 	,m_pModel(nullptr)
     ,m_pCamera(nullptr)
@@ -76,9 +77,9 @@ void CEnemy::Draw()
             // メッシュに割り当てられているマテリアルを取得 
             Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
 
-            material.ambient.x = 3.0f; // xは赤(r)を示す 
-            material.ambient.y = 3.0f; // yは緑(g)を示す 
-            material.ambient.z = 3.0f; // zは青(b)を示す
+            material.ambient.x = 3.5f; // xは赤(r)を示す 
+            material.ambient.y = 3.5f; // yは緑(g)を示す 
+            material.ambient.z = 3.5f; // zは青(b)を示す
 
             // シェーダーへマテリアルを設定 
             ShaderList::SetMaterial(material);

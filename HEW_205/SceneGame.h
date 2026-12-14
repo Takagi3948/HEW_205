@@ -20,6 +20,7 @@
 #include "BackGround.h"
 #include "Sound.h"
 #include"MainCamera.h"
+#include "StageObjectManager.h"
 
 class SceneGame : public Scene
 {
@@ -49,6 +50,7 @@ private:
 	Checkpoint* m_pCheckpoint;
 	Minimap* m_pMinimap;
 	BackGround* m_pBackGround;
+	CStageObjectManager* m_pStageObjectManager;
 
 	XAUDIO2_BUFFER* m_pBGM;	
 	IXAudio2SourceVoice* m_pBGMVoice;
