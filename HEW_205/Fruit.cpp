@@ -426,8 +426,14 @@ bool CFruit::CheckRespown()
 // チェックポイントへ移動
 void CFruit::CheckpointRespawn(float x, float y, float z)
 {
-	m_pos.x = x;
-	m_pos.y = y;
-	m_pos.z = z;
-	m_vel = { 0.0f, 0.0f, 0.0f };   // 速度リセット
+	// フルーツの位置
+	m_pos = { x, y, z };
+	// 速度リセット
+	m_vel = { 0.0f, 0.0f, 0.0f };
+	// 敵との当たり判定
+	m_EnemyCollision.sphere.center = m_pos;
+	// 地面との当たり判定
+	m_GroundCollision.line.start = m_pos;
+
+	m_GroundCollision.line.end = {m_pos.x,m_pos.y - 0.25f,m_pos.z};
 }

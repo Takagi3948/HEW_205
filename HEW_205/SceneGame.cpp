@@ -18,6 +18,7 @@ SceneGame::SceneGame()
 	,m_pBackGround(nullptr)
 	,m_pBGM(nullptr)
 	,m_pBGMVoice(nullptr)
+	, m_isGameOver(false)
 {
 	InitSound();
 
@@ -130,6 +131,8 @@ SceneGame::~SceneGame()
 
 void SceneGame::Update()
 {
+	
+	if (UpdateDeathZoom())return;// 死亡ズーム中は通常更新を停止
 	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
 	m_pStageManager->Update();
 
@@ -137,7 +140,7 @@ void SceneGame::Update()
 
 	m_pPlayerManager->Update();
 	m_pPlayerManager->Reset();
-
+	
 	//プレイヤーと地面の当たり判定
 	//長すぎるので別の関数へ左遷
 	R_IsHitGround();
@@ -148,7 +151,8 @@ void SceneGame::Update()
 	// プレイヤーとチェックポイントの接触判定
 	m_pCheckpoint->CheckPlayerCollision(m_pPlayerManager->GetPos());
 	FruitIsHitGround();
-
+	// 死亡ズームが始まったら残りの更新を停止
+	if (m_pCamera->IsZooming())return;
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 	m_pCamera->Update();
 
@@ -184,7 +188,7 @@ void SceneGame::Draw()
 	m_pGoal->Draw();
 	m_pPlayerManager->Draw();
 	m_pStand->Draw();
-
+	
 	m_pFruit->Draw();
 	m_pCheckpoint->Draw();
 
@@ -426,6 +430,8 @@ void SceneGame::L_IsHitSideGround()
 
 void SceneGame::FruitIsHitGround()
 {
+	// ゲームオーバー後は地面判定を行わない
+	if (m_isGameOver)return;
 	int groundCount = m_pStageManager->GetGroundCount();
 
 	for (int g = 0; g < groundCount; g++)
@@ -449,19 +455,14 @@ void SceneGame::FruitIsHitGround()
 			for (int i = 0; i < 2; ++i) {
 				result = Collision::Hit(point, triangle[i]);
 				if (result.isHit) {
-					m_pFruit->OnGroundCollision(result);
-					// チェックポイントが有効なら復帰
-					if (m_pCheckpoint->IsActive())
-					{
-						// チェックポイントの座標取得
-						float* pos = m_pCheckpoint->GetCheckpoint();
-						float offsetX = 2.0f;// 復活位置ずらす
-						// プレイヤー2人を移動
-						m_pPlayerManager->CheckpointRespawn(pos[0]- offsetX,pos[1] + 1.0f,pos[2]);
-						// フルーツを移動
-						m_pFruit->CheckpointRespawn(pos[0]- offsetX,pos[1] + 2.0f,pos[2]);
-					}
-					break;
+					// フルーツの現在位置
+					DirectX::XMFLOAT3 fruitPos = m_pFruit->GetPos();
+					// フルーツの半径
+					float fruitRadius = m_pFruit->GetRadius();
+					// 死亡ズーム開始
+					m_pCamera->StartZoom(fruitPos, fruitRadius);
+					// 地面判定を終了
+					return;
 				}
 
 			}
@@ -485,6 +486,49 @@ void SceneGame::FruitIsHitEnemy()
 			m_pFruit->OnEnemyCollision(result,enemyCollision);
 		}
 	}
+}
+
+bool SceneGame::UpdateDeathZoom()
+{
+	// ズームしていなければ通常更新
+	if (!m_pCamera->IsZooming())return false;
+
+	// カメラ更新
+	m_pCamera->Update();
+
+	// ズーム完了
+	if (m_pCamera->IsZoomFinished())
+	{
+		// カメラを元に戻す
+		m_pCamera->ResetZoom();
+		// 必ずフルーツの死亡処理を実行
+		Collision::Result result = {};
+		m_pFruit->OnGroundCollision(result);
+		// チェックポイントが有効なら復帰
+		if (m_pCheckpoint->IsActive())
+		{
+			float* pos = m_pCheckpoint->GetCheckpoint();
+
+			const float offsetX = 2.0f;
+
+			m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX,pos[1] + 1.0f,pos[2]);
+
+			m_pFruit->CheckpointRespawn(pos[0] + offsetX,pos[1] + 2.0f,pos[2]);
+		}
+		else
+		{
+			// チェックポイントが無効ならゲームオーバー
+			m_isGameOver = true;
+		}
+
+		// カメラを通常位置に戻す
+		m_pCamera->SetPos(m_pPlayerManager->GetPos());
+		return true;
+	
+	}
+	m_pCamera->Update();
+
+	return true;
 }
 
 
