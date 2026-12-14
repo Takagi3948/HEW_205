@@ -3,7 +3,7 @@
 #include <DirectXMath.h>
 
 CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez, int type)
-	:m_pos{ posx,posy,posz }
+	:m_pos{posx,posy,posz }
 	,m_scale{ sizex,sizey,sizez }
 	,type(type)
 	,m_collision()
