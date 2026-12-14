@@ -1,11 +1,16 @@
 #include "MainCamera.h"
-
+#include"Fruit.h"
 
 MainCamera::MainCamera()
 	//:m_pLeftPlayer(nullptr)
 	: m_radXZ(0.0f)
 	, m_radY(0.0f)
 	, m_radius(5.0f)
+	,m_isZooming(false),m_isZoomFnished(false)
+	,m_zoomTime(0.0f),m_zoomDuration(0.1f)
+	, m_startPos(0.0f, 0.0f, 0.0f), m_startLook(0.0f, 0.0f, 0.0f)
+	, m_targetPos(0.0f, 0.0f, 0.0f), m_targetLook(0.0f, 0.0f, 0.0f)
+	
 {
 	//m_pLeftPlayer = new CLeftPlayer();
 }
@@ -17,12 +22,102 @@ MainCamera::~MainCamera()
 
 void MainCamera::Update()
 {
-
+	//ズーム中だったら
+	if (m_isZooming && !m_isZoomFnished)
+	{
+		ZoomFruit();
+	}
 }
 
 void MainCamera::SetPos(DirectX::XMFLOAT4 Pos)
 {
+	//ズーム中は通常の追従を停止
+	if (m_isZooming)return;
+	
 	m_pos.x = (Pos.x + Pos.z) / 2;
 	m_look.x = (Pos.x + Pos.z) / 2;
 }
+
+void MainCamera::StartZoom(DirectX::XMFLOAT3 fruitPos, float fruitRadius)
+{
+	if (m_isZooming)return;
+
+	m_isZooming = true;
+	m_isZoomFnished = false;
+	m_zoomTime = 0.0f;
+
+	//現在のカメラの位置を保存
+	m_startPos = m_pos;
+	m_startLook = m_look;
+	//フルーツの中心を注視点にする
+    m_targetLook = fruitPos;
+	// フルーツの正面にカメラを配置
+	// 現在のカメラはZマイナス方向から見ている
+	float distance = fruitRadius * 6.0f;
+
+	// 近づきすぎないようにする
+	if (distance < 0.6f)
+	{
+		distance = 0.6f;
+	}
+
+	m_targetPos = {fruitPos.x,fruitPos.y,fruitPos.z - distance};
+}
+
+void MainCamera::ZoomFruit()
+{
+	//経過時間おｗ進める
+	m_zoomTime += 1.0f / FPS;
+
+	//進行割合
+	float t = m_zoomTime / m_zoomDuration;
+	if (t > 1.0f)t = 1.0f;
+
+	//滑らかに変化させる
+	float smoothT = t * t * (3.0f - 2.0f * t);
+
+	//カメラ位置を補間
+	m_pos.x = m_startPos.x + (m_targetPos.x - m_startPos.x) * smoothT;
+	m_pos.y = m_startPos.y + (m_targetPos.y - m_startPos.y) * smoothT;
+	m_pos.z = m_startPos.z + (m_targetPos.z - m_startPos.z) * smoothT;
+	//注視点の補間
+	m_look.x = m_startLook.x + (m_targetLook.x - m_startLook.x) * smoothT;
+	m_look.y = m_startLook.y + (m_targetLook.y - m_startLook.y) * smoothT;
+	m_look.z = m_startLook.z + (m_targetLook.z - m_startLook.z) * smoothT;
+
+	// ズーム終了
+	if (t >= 1.0f)
+	{
+		//最終位置を確定
+		m_pos = m_targetPos;
+		m_look = m_targetLook;
+		m_isZoomFnished = true;
+	}
+}
+
+bool MainCamera::IsZooming()
+{
+	return m_isZooming ;
+}
+
+bool MainCamera::IsZoomFinished()
+{
+	return m_isZoomFnished;
+}
+
+void MainCamera::ResetZoom()
+{
+	// ズーム開始前のカメラ状態に戻す
+	m_pos = m_startPos;
+	m_look = m_startLook;
+
+	m_isZooming = false;
+	m_isZoomFnished = false;
+	m_zoomTime = 0.0f;
+
+	
+}
+
+
+
 
