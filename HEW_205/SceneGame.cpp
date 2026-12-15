@@ -527,4 +527,8 @@ bool SceneGame::UpdateDeathZoom()
 	m_pCamera->Update();
 
 	return true;
+<<<<<<< Updated upstream
 }
+=======
+}
+>>>>>>> Stashed changes
