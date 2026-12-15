@@ -1,14 +1,14 @@
-#include "SceneManager.h"
+ï»¿#include "SceneManager.h"
 
-SCENE_LIST g_sceneState; //Œ»İ‚ÌƒV[ƒ“
+SCENE_LIST g_sceneState; //ç¾åœ¨ã®ã‚·ãƒ¼ãƒ³
 
 Scene* pScene;
 
 void InitSceneManager()
 {
 	g_sceneState = SCENE_NONE;
-	//‰‚ß‚ÉÀs‚³‚ê‚éƒV[ƒ“
-    ChangeScene(SCENE_GAME);
+	//åˆã‚ã«å®Ÿè¡Œã•ã‚Œã‚‹ã‚·ãƒ¼ãƒ³
+    ChangeScene(SCENE_TITLE);
 }
 
 void UninitSceneManager()
@@ -38,17 +38,17 @@ void DrawSceneManager()
 
 void ChangeScene(SCENE_LIST nextscene)
 {
-    // Œ»İ‚ÌƒV[ƒ“‚ğ”jŠü
+    // ç¾åœ¨ã®ã‚·ãƒ¼ãƒ³ã‚’ç ´æ£„
     if (pScene)
     {
         delete pScene;
         pScene = nullptr;
     }
 
-    // Ø‚è‘Ö‚¦æ‚ÌƒV[ƒ“‚ğİ’è
+    // åˆ‡ã‚Šæ›¿ãˆå…ˆã®ã‚·ãƒ¼ãƒ³ã‚’è¨­å®š
     g_sceneState = nextscene;
 
-    // V‚µ‚¢ƒV[ƒ“‚ğ¶¬
+    // æ–°ã—ã„ã‚·ãƒ¼ãƒ³ã‚’ç”Ÿæˆ
     switch (g_sceneState)
     {
     case SCENE_TITLE:

@@ -2,7 +2,8 @@
 #include "Geometory.h"
 #include "MainCamera.h"
 #include "ShaderList.h"
-
+#include "SceneManager.h"//あとでリザルトを追加するための準備
+#include "Input.h"//デバッグ用。キー入力
 
 SceneGame::SceneGame()
 	:m_pGoal(nullptr)
@@ -123,7 +124,14 @@ SceneGame::~SceneGame()
 
 void SceneGame::Update()
 {
-	
+#ifdef _DEBUG
+	if (IsKeyPress('R'))
+	{
+		ChangeScene(SCENE_TITLE);
+		return;//今後のUpdateないの処理を中断
+	}
+#endif _DEBUG
+
 	if (UpdateDeathZoom())return;// 死亡ズーム中は通常更新を停止
 	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
 	m_pStageManager->Update();
@@ -132,7 +140,7 @@ void SceneGame::Update()
 
 	m_pPlayerManager->Update();
 	m_pPlayerManager->Reset();
-	
+
 	//プレイヤーと地面の当たり判定
 	//長すぎるので別の関数へ左遷
 	R_IsHitGround();
@@ -176,13 +184,14 @@ void SceneGame::Draw()
 	m_pGoal->Draw();
 	m_pPlayerManager->Draw();
 	m_pStand->Draw();
-	
+
 	m_pFruit->Draw();
 	m_pCheckpoint->Draw();
 
 	// 深度テストを無効化
 	SetDepthTest(DEPTH_DISABLE);
 	m_pMinimap->Draw();
+
 	SetDepthTest(DEPTH_ENABLE);
 }
 
@@ -512,7 +521,7 @@ bool SceneGame::UpdateDeathZoom()
 		// カメラを通常位置に戻す
 		m_pCamera->SetPos(m_pPlayerManager->GetPos());
 		return true;
-	
+
 	}
 	m_pCamera->Update();
 

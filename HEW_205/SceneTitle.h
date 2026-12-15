@@ -1,7 +1,7 @@
-#pragma once
-//[[[[[[[[[[
-// @ƒ^ƒCƒgƒ‹‰æ–Ê
-//[[[[[[[[[[
+ï»¿#pragma once
+//ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼
+// ã€€ã‚¿ã‚¤ãƒˆãƒ«ç”»é¢
+//ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼
 
 #ifndef __SCENE_TITLE_H__
 #define __SCENE_TITLE_H__
@@ -10,7 +10,7 @@
 #include "Camera.h"
 #include "Model.h"
 #include "SceneManager.h"
-
+#include "Texture.h"//ç”»åƒã‚’èª­ã¿è¾¼ã‚€ç”¨
 
 class SceneTitle : public Scene
 {
@@ -21,8 +21,10 @@ public:
 	void Draw() final;
 
 private:
-	Camera* m_pCamera; //Œp³Œ³‚ÌƒJƒƒ‰ƒNƒ‰ƒX‚Ì‚İ
+	Camera* m_pCamera; //ç¶™æ‰¿å…ƒã®ã‚«ãƒ¡ãƒ©ã‚¯ãƒ©ã‚¹ã®ã¿
 	Model* m_pModel;
+
+	Texture* m_TitleTexture;//ä»®ç”»åƒã‚’è¡¨ç¤ºã™ã‚‹ç”¨
 };
 
 #endif // __SCENE_TITLE_H__
