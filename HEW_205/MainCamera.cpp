@@ -32,22 +32,31 @@ void MainCamera::Update()
 	//障害物ズーム中でなければ終了
 	if (m_hitZoomTime < 0.0f)return;
 
-	const float hitStopTime = 0.1f; //フルーツの停止時間
-	const float zoomOutTime = 0.15f;//カメラが元にも戻る時間
-	const float zoomDistance = 1.2f;//カメラが近く距離
+	const float hitStopTime = 0.2f;   // フルーツ停止時間（下にあるやついじって）
+	const float zoomInTime = 0.03f;   // ズームイン時間
+	const float zoomOutTime = 0.8f;   // ズームアウト時間
+	const float zoomDistance = 1.2f; // ズーム距離
 
 	// 経過時間
 	m_hitZoomTime += 1.0f / FPS;
 
 	float t = 0.0f;
 
-	// ズームイン
-	if (m_hitZoomTime <= hitStopTime)
-		t = m_hitZoomTime / hitStopTime;
-	// ズームアウト
+	// 一瞬でズームイン
+	if (m_hitZoomTime < zoomInTime)
+	{
+		t = m_hitZoomTime / zoomInTime;
+	}
+	// 最大ズームを維持
+	else if (m_hitZoomTime < hitStopTime)
+	{
+		t = 1.0f;
+	}
+	//ズームアウト
 	else
+	{
 		t = 1.0f - (m_hitZoomTime - hitStopTime) / zoomOutTime;
-
+	}
 	// 0.0～1.0に制限
 	if (t < 0.0f)t = 0.0f;
 	if (t > 1.0f)t = 1.0f;
@@ -179,7 +188,7 @@ void MainCamera::StarHitZoom()
 
 bool MainCamera::IsHitStopping()
 {
-	const float hitStopTime = 0.1f;
+	const float hitStopTime = 0.2f;//フルーツの停止時間
 	return m_hitZoomTime >= 0.0f && m_hitZoomTime < hitStopTime;
 }
 

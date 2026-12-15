@@ -529,49 +529,6 @@ bool SceneGame::UpdateDeathZoom()
 	return true;
 }
 
-bool SceneGame::UpdateDeathZoom()
-{
-	// ズームしていなければ通常更新
-	if (!m_pCamera->IsZooming())return false;
-
-	// カメラ更新
-	m_pCamera->Update();
-
-	// ズーム完了
-	if (m_pCamera->IsZoomFinished())
-	{
-		// カメラを元に戻す
-		m_pCamera->ResetZoom();
-		// 必ずフルーツの死亡処理を実行
-		Collision::Result result = {};
-		m_pFruit->OnGroundCollision(result);
-		// チェックポイントが有効なら復帰
-		if (m_pCheckpoint->IsActive())
-		{
-			float* pos = m_pCheckpoint->GetCheckpoint();
-
-			const float offsetX = 2.0f;
-
-			m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX,pos[1] + 1.0f,pos[2]);
-
-			m_pFruit->CheckpointRespawn(pos[0] + offsetX,pos[1] + 2.0f,pos[2]);
-		}
-		else
-		{
-			// チェックポイントが無効ならゲームオーバー
-			m_isGameOver = true;
-		}
-
-		// カメラを通常位置に戻す
-		m_pCamera->SetPos(m_pPlayerManager->GetPos());
-		return true;
-	
-	}
-	m_pCamera->Update();
-
-	return true;
-}
-
 
 
 
