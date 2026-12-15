@@ -10,6 +10,7 @@
 #include "Stand.h"
 #include "Collision.h"
 #include "Sound.h"
+#include "Speed.h"
 
 class CFruit {
 private:
@@ -29,6 +30,7 @@ private:
 	bool b_CheckRespown;
 	XAUDIO2_BUFFER* m_pSE[3];
 	IXAudio2SourceVoice* m_pSEVoice;
+	Speed* m_pSpeed;		//画面の速さ
 
 public:
 
@@ -73,6 +75,11 @@ public:
 	void SetGround(Ground* pGround)
 	{
 		m_pGround = pGround;
+	}
+
+	void SetSpeed(Speed* pSpeed)
+	{
+		m_pSpeed = pSpeed;
 	}
 
 	// チェックポイントへ移動

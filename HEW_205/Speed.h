@@ -15,12 +15,15 @@ private:
 	int m_StopTime;		//停止時間
 
 public:
+	Speed();
+	~Speed();
+
 	void Update();
 	//Drawはいらない
 
-	float SetSpeed(); //速度の変更（使うのかこれ）
+	void SetSpeed(float speed); //速度の変更（使うのかこれ）
 	float GetSpeed(); //速度を取得
-	void StartHitStop(); //ヒットストップの開始
+	void StartHitStop(float speed); //ヒットストップの開始
 	bool IsHitStop(); //ヒットストップしてるかどうか
 
 };

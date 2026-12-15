@@ -21,6 +21,7 @@
 #include "Sound.h"
 #include"MainCamera.h"
 #include "StageObjectManager.h"
+#include "Speed.h"
 
 
 class SceneGame : public Scene
@@ -52,6 +53,7 @@ private:
 	Minimap* m_pMinimap;
 	BackGround* m_pBackGround;
 	CStageObjectManager* m_pStageObjectManager;
+	Speed* m_pSpeed;
 
 	XAUDIO2_BUFFER* m_pBGM;	
 	IXAudio2SourceVoice* m_pBGMVoice;

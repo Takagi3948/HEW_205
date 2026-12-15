@@ -17,6 +17,7 @@ SceneGame::SceneGame()
 	,m_pMinimap(nullptr)
 	,m_pBackGround(nullptr)
 	,m_pStageObjectManager(nullptr)
+	,m_pSpeed(nullptr)
 	,m_pBGM(nullptr)
 	,m_pBGMVoice(nullptr)
 	, m_isGameOver(false)
@@ -30,6 +31,8 @@ SceneGame::SceneGame()
 
 	m_pCamera = new MainCamera();
 
+	m_pSpeed = new Speed();
+
 	m_pModel = new Model();
 
 	m_pPlayerManager = new CPlayerManager();
@@ -41,6 +44,7 @@ SceneGame::SceneGame()
 	m_pFruit = new CFruit();
 	m_pFruit->SetCamera(m_pCamera);
 	m_pFruit->SetStand(m_pStand);
+	m_pFruit->SetSpeed(m_pSpeed);
 
 	m_pBreeze = new Breeze();
 	m_pBreeze->SetFruit(m_pFruit);
@@ -126,6 +130,12 @@ SceneGame::~SceneGame()
 		delete m_pBreeze;
 		m_pBreeze = nullptr;
 	}
+	if (m_pSpeed)
+	{
+		delete m_pSpeed;
+		m_pSpeed = nullptr;
+	}
+
 	if (m_pBackGround)
 	{
 		delete m_pBackGround;
@@ -147,6 +157,7 @@ void SceneGame::Update()
 	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
 	m_pStageManager->Update();
 
+	m_pSpeed->Update();
 	m_pGoal->Update(m_pFruit);
 
 	m_pPlayerManager->Update();

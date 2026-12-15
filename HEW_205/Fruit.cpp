@@ -36,6 +36,7 @@ CFruit::CFruit()
 	, b_CheckRespown(false)
 	, m_pSE{nullptr, nullptr, nullptr}
 	, m_pSEVoice(nullptr)
+	, m_pSpeed(nullptr)
 {
 	m_pModel = new Model();
 
@@ -63,6 +64,7 @@ CFruit::~CFruit()
 
 	m_pCamera = nullptr;
 	m_pGround = nullptr;
+	m_pSpeed = nullptr;
 
 	if (m_pModel)
 	{
@@ -74,6 +76,8 @@ CFruit::~CFruit()
 void CFruit::Update()
 {
 	if (m_pos.y <= OUT_Y) return;//画面外に落ちた物は何もしない
+
+	if (m_pSpeed->IsHitStop()) return; //ヒットストップ中なら動かない
 
 	//動かす前に判定球の中心
 	DirectX::XMFLOAT3 prev = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z};
@@ -89,16 +93,6 @@ void CFruit::Update()
 	if (m_pStand)
 	{
 		DirectX::XMFLOAT3 hitPos, n;
-		/*
-		if (m_pStand->SweptHit(prev, cur, HIT_RADIUS, hitPos, n))
-		{
-			//平面の上に置きなおして、入射角に関係なく台のY軸方向へ固定速度で飛ばす
-			m_pos.x = hitPos.x + n.x * PUSH_OUT;
-			m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
-			m_vel.x = n.x * BOUNCE_SPEED;
-			m_vel.y = n.y * BOUNCE_SPEED;
-		}
-		*/
 		// 台との判定
 		if (m_pStand)
 		{
@@ -388,6 +382,9 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	}
 	m_pSEVoice = PlaySound(m_pSE[1]);
 	m_pSEVoice->SetVolume(1.0f);
+
+	//ヒットストップの発生
+	m_pSpeed->StartHitStop(0.2f);
 
 }
 
