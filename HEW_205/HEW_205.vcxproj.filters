@@ -228,6 +228,18 @@
     <ClCompile Include="Enemy.cpp">
       <Filter>ソース ファイル\Scene\Game\Enemy</Filter>
     </ClCompile>
+    <ClCompile Include="Flower.cpp">
+      <Filter>ソース ファイル\Scene\BackGround</Filter>
+    </ClCompile>
+    <ClCompile Include="Tree.cpp">
+      <Filter>ソース ファイル\Scene\BackGround</Filter>
+    </ClCompile>
+    <ClCompile Include="StageObject.cpp">
+      <Filter>ソース ファイル\Scene\BackGround</Filter>
+    </ClCompile>
+    <ClCompile Include="StageObjectManager.cpp">
+      <Filter>ソース ファイル\Scene\BackGround</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -302,9 +314,6 @@
     <ClInclude Include="SceneManager.h">
       <Filter>ヘッダー ファイル\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Breeze.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
     <ClInclude Include="Model.h">
       <Filter>ヘッダー ファイル\System\Model</Filter>
     </ClInclude>
@@ -350,8 +359,23 @@
     <ClInclude Include="BackGround.h">
       <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
     </ClInclude>
+    <ClInclude Include="StageObjectManager.h">
+      <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
+    </ClInclude>
+    <ClInclude Include="Tree.h">
+      <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
+    </ClInclude>
+    <ClInclude Include="StageObject.h">
+      <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
+    </ClInclude>
+    <ClInclude Include="Flower.h">
+      <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
+    </ClInclude>
     <ClInclude Include="Sound.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Breeze.h">
+      <Filter>ヘッダー ファイル\Scene\Game\Gimmick</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
