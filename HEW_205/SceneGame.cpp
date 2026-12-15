@@ -528,10 +528,3 @@ bool SceneGame::UpdateDeathZoom()
 
 	return true;
 }
-<<<<<<< Updated upstream
-
-
-
-
-=======
->>>>>>> Stashed changes
