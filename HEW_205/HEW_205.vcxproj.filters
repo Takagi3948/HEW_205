@@ -240,6 +240,9 @@
     <ClCompile Include="StageObjectManager.cpp">
       <Filter>ソース ファイル\Scene\BackGround</Filter>
     </ClCompile>
+    <ClCompile Include="Speed.cpp">
+      <Filter>ソース ファイル\System</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -376,6 +379,9 @@
     </ClInclude>
     <ClInclude Include="Breeze.h">
       <Filter>ヘッダー ファイル\Scene\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Speed.h">
+      <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
