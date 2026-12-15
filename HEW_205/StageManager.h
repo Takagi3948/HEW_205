@@ -16,6 +16,7 @@
 #include "Beetle.h"
 #include "Scorpion.h"
 #include "Camera.h"
+#include "Speed.h"
 #include <vector>	// 1.準備
 using namespace std;
 
@@ -35,6 +36,7 @@ private:
 	StageInfo StageInfo;	//オブジェクト情報
 	vector<Ground*> v_Ground;	//ステージごとの足場格納コンテナ(形きもすぎ)
 	vector<CEnemy*> v_Enemy;//ステージごとの障害物格納コンテナ(形きもすぎ)
+	Speed* m_pSpeed;
 
 public:
 	CStageManager(int World = 1, int Stage = 1);
@@ -45,6 +47,7 @@ public:
 	void Draw();
 
 	void SetCamera(Camera* camera);
+	void SetSpeed(Speed* pSpeed);
 
 	Collision::Info GetGroundCollision();
 	Collision::Info GetEnemyCollision();

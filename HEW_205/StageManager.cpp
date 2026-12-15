@@ -164,6 +164,14 @@ void CStageManager::SetCamera(Camera* camera)
 	}
 }
 
+void CStageManager::SetSpeed(Speed* pSpeed)
+{
+	for (CEnemy* enemy : v_Enemy)
+	{
+		enemy->SetSpeed(pSpeed);
+	}
+}
+
 //’n–Ê‚Ì“–‚½‚è”»’è
 Collision::Info CStageManager::GetGroundCollision()
 {

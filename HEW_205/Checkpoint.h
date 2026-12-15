@@ -6,6 +6,7 @@
 #include "ShaderList.h"
 #include "Model.h"
 #include "Camera.h"
+#include "Speed.h"
 
 class Checkpoint
 {
@@ -17,6 +18,7 @@ private:
     Camera* m_pCamera;
     bool m_isActive;              // —LŒø‚É‚È‚Á‚½‚©
     Collision::Box m_collision;   // ŽlŠp‚Ì“–‚½‚è”»’è
+    Speed* m_pSpeed;
 
     XAUDIO2_BUFFER* m_pSE;
     IXAudio2SourceVoice* m_pSEVoice;
@@ -44,6 +46,10 @@ public:
         m_pCamera = pCamera;
     }
 
+    void SetSpeed(Speed* pSpeed)
+    {
+        m_pSpeed = pSpeed;
+    }
 };
 
 

@@ -31,6 +31,8 @@ private:
 	XAUDIO2_BUFFER* m_pSE[3];
 	IXAudio2SourceVoice* m_pSEVoice;
 	Speed* m_pSpeed;		//画面の速さ
+	float m_HitTime;
+	DirectX::XMFLOAT3 m_HitPos;	//ヒット時の振動の処理
 
 public:
 

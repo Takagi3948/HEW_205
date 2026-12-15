@@ -1,13 +1,13 @@
 #include "Speed.h"
 
-const int HITSTOP_TIME (20); //ヒットストップの時間
+const float HITSTOP_TIME (30.0f); //ヒットストップの時間
 
 Speed::Speed()
 	:m_Speed(1.0f)
 	,m_IsHitStop(false)
-	,m_StopTime(0)
+	,m_StopTime(0.0f)
 {
-
+	m_StopTime = HITSTOP_TIME;
 }
 
 Speed::~Speed()
@@ -20,11 +20,11 @@ void Speed::Update()
 	//ヒットストップを開始したなら数秒間全ての動きを止める
 	if (m_IsHitStop)
 	{
-		m_StopTime++;
-		if (m_StopTime >= HITSTOP_TIME)
+		m_StopTime--;
+		if (m_StopTime < 0)
 		{
 			m_IsHitStop = false; //ヒットストップの解除
-			m_StopTime = 0; //時間のリセット
+			m_StopTime = HITSTOP_TIME; //時間のリセット
 			m_Speed = 1.0f; //速度のリセット
 		}
 			

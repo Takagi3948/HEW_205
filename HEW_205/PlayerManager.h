@@ -4,6 +4,7 @@
 #include "MeshBuffer.h"
 #include "Player.h"
 #include "Sound.h"
+#include "Speed.h"
 
 class CPlayerManager {
 private:
@@ -28,6 +29,7 @@ private:
 
 	bool Player_AngleFlag;
 	float Player_Angle[2];
+	Speed* m_pSpeed;
 	
 public:
 	CPlayerManager();
@@ -56,4 +58,8 @@ public:
 
 	// チェックポイントへ移動
 	void CheckpointRespawn(float x, float y, float z);
+
+	//速度の設定
+	void SetSpeed(Speed* pSpeed);
+
 };

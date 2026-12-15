@@ -16,6 +16,7 @@ namespace
 	const float BASE_BOUNCE_SPEED = 0.1f;  //基準となる強さ
 	const float CENTER_BOUNCE = 1.0f; // 中央の強さ
 	const float EDGE_BOUNCE = 0.5f; // 端の強さ
+	const float HIT_TIME = 10.0f;	//ヒットストップ中の時間停止
 
 }
 
@@ -37,6 +38,8 @@ CFruit::CFruit()
 	, m_pSE{nullptr, nullptr, nullptr}
 	, m_pSEVoice(nullptr)
 	, m_pSpeed(nullptr)
+	, m_HitTime(HIT_TIME)
+	, m_HitPos(0.0f,0.0f,0.0f)
 {
 	m_pModel = new Model();
 
@@ -77,122 +80,149 @@ void CFruit::Update()
 {
 	if (m_pos.y <= OUT_Y) return;//画面外に落ちた物は何もしない
 
-	if (m_pSpeed->IsHitStop()) return; //ヒットストップ中なら動かない
-
-	//動かす前に判定球の中心
-	DirectX::XMFLOAT3 prev = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z};
-
-	//重力→速度→位置
-	m_vel.y -= Fruit_GRAVITY;
-	m_pos.x += m_vel.x;
-	m_pos.y += m_vel.y;
-
-	DirectX::XMFLOAT3 cur = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
-
-	//台との判定
-	if (m_pStand)
+	//ヒットストップ中なら振動する処理
+	if (m_pSpeed->IsHitStop())
 	{
-		DirectX::XMFLOAT3 hitPos, n;
-		// 台との判定
+		if (m_HitTime > 0.0f)
+			m_HitTime--;
+
+		// 経過フレーム数
+		float elapsed = HIT_TIME - m_HitTime - 5.0f;
+
+		// 振幅：最初は最大の0.3、徐々に小さくする
+		float length = 0.3f * (1.0f - elapsed / 10.0f);
+
+		// 振動速度
+		float angle = elapsed * 2.5f + 10.0f;
+
+		m_HitPos = {
+			sinf(angle) * length,
+			cosf(angle) * length,
+			0.0f
+		};
+	}
+	else	//そうでないなら普通の処理
+	{
+
+		//動かす前に判定球の中心
+		DirectX::XMFLOAT3 prev = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
+
+		//重力→速度→位置
+		m_vel.y -= Fruit_GRAVITY;
+		m_pos.x += m_vel.x;
+		m_pos.y += m_vel.y;
+
+		DirectX::XMFLOAT3 cur = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
+
+		//台との判定
 		if (m_pStand)
 		{
 			DirectX::XMFLOAT3 hitPos, n;
-
-			if (m_pStand->SweptHit(prev, cur, HIT_RADIUS, hitPos, n))
+			// 台との判定
+			if (m_pStand)
 			{
-				// 初めて台に当たったら回転開始
-				m_isRotating = true;
+				DirectX::XMFLOAT3 hitPos, n;
 
-				// 衝突直前の速度
-				DirectX::XMFLOAT3 inVel = m_vel;
-
-				// 入射角を考慮した反射
-				float dot = inVel.x * n.x + inVel.y * n.y;
-
-				m_vel.x = inVel.x - 2.0f * dot * n.x;
-				m_vel.y = inVel.y - 2.0f * dot * n.y;
-
-				float reflectX = inVel.x - 2.0f * dot * n.x;
-				float reflectY = inVel.y - 2.0f * dot * n.y;
-
-				// 反射方向の長さ
-				float length = sqrtf(reflectX * reflectX + reflectY * reflectY);
-
-
-				// ---------------------------------
-				// 当たった位置による反発力の調整
-				// ---------------------------------
-
-				// Standの中心位置と半分の幅を取得
-				float centerX = m_pStand->GetPos().x;
-				float halfWidth = m_pStand->GetSize().x * 0.5f;
-
-				// 中央からの距離を0～1に正規化
-				float t = fabsf(hitPos.x - centerX) / halfWidth;
-
-				// 範囲外にならないように制限
-				if (t > 1.0f)
+				if (m_pStand->SweptHit(prev, cur, HIT_RADIUS, hitPos, n))
 				{
-					t = 1.0f;
+					// 初めて台に当たったら回転開始
+					m_isRotating = true;
+
+					// 衝突直前の速度
+					DirectX::XMFLOAT3 inVel = m_vel;
+
+					// 入射角を考慮した反射
+					float dot = inVel.x * n.x + inVel.y * n.y;
+
+					m_vel.x = inVel.x - 2.0f * dot * n.x;
+					m_vel.y = inVel.y - 2.0f * dot * n.y;
+
+					float reflectX = inVel.x - 2.0f * dot * n.x;
+					float reflectY = inVel.y - 2.0f * dot * n.y;
+
+					// 反射方向の長さ
+					float length = sqrtf(reflectX * reflectX + reflectY * reflectY);
+
+
+					// ---------------------------------
+					// 当たった位置による反発力の調整
+					// ---------------------------------
+
+					// Standの中心位置と半分の幅を取得
+					float centerX = m_pStand->GetPos().x;
+					float halfWidth = m_pStand->GetSize().x * 0.5f;
+
+					// 中央からの距離を0～1に正規化
+					float t = fabsf(hitPos.x - centerX) / halfWidth;
+
+					// 範囲外にならないように制限
+					if (t > 1.0f)
+					{
+						t = 1.0f;
+					}
+
+					// 中央1.5倍、端0.3倍
+					float bouncePower = CENTER_BOUNCE
+						+ (EDGE_BOUNCE - CENTER_BOUNCE) * t;
+
+					// ずっと加算されないように
+					if (length > 0.0001f)
+					{
+						m_vel.x = (reflectX / length) * BASE_BOUNCE_SPEED * bouncePower;
+						m_vel.y = (reflectY / length) * BASE_BOUNCE_SPEED * bouncePower;
+					}
+
+					// 台へのめり込み防止
+					m_pos.x = hitPos.x + n.x * PUSH_OUT;
+					m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
+
+					m_pSEVoice = PlaySound(m_pSE[0]);
+					m_pSEVoice->SetVolume(1.0f);
 				}
+			}
+		}
 
-				// 中央1.5倍、端0.3倍
-				float bouncePower = CENTER_BOUNCE
-					+ (EDGE_BOUNCE - CENTER_BOUNCE) * t;
+		//当たり判定の計算
+		m_EnemyCollision.sphere.center = m_pos;
+		m_EnemyCollision.sphere.radius = radius;
 
-				// ずっと加算されないように
-				if (length > 0.0001f)
-				{
-					m_vel.x = (reflectX / length) * BASE_BOUNCE_SPEED * bouncePower;
-					m_vel.y = (reflectY / length) * BASE_BOUNCE_SPEED * bouncePower;
-				}
+		m_GroundCollision.line.start = {
+			m_pos.x,
+			m_pos.y,
+			m_pos.z
+		};
 
-				// 台へのめり込み防止
-				m_pos.x = hitPos.x + n.x * PUSH_OUT;
-				m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
+		m_GroundCollision.line.end = {
+			m_pos.x,
+			m_pos.y - 0.25f,
+			m_pos.z
+		};
 
-				m_pSEVoice = PlaySound(m_pSE[0]);
-				m_pSEVoice->SetVolume(1.0f);
+		// 回転開始後はずっと回転
+		if (m_isRotating)
+		{
+			m_rot.x += 0.04;
+			m_rot.y += 0.04;
+			m_rot.z -= 0.07;
+
+			if (m_rot.y >= DirectX::XM_2PI)
+			{
+				m_rot.y -= DirectX::XM_2PI;
 			}
 		}
 	}
-
-	//当たり判定の計算
-	m_EnemyCollision.sphere.center = m_pos;
-	m_EnemyCollision.sphere.radius = radius;
-
-	m_GroundCollision.line.start = {
-		m_pos.x,
-		m_pos.y,
-		m_pos.z
-	};
-
-	m_GroundCollision.line.end = {
-		m_pos.x,
-		m_pos.y - 0.25f,
-		m_pos.z
-	};
-
-	// 回転開始後はずっと回転
-	if (m_isRotating)
-	{
-		m_rot.x += 0.04;
-		m_rot.y += 0.04;
-		m_rot.z -= 0.07;
-
-		if (m_rot.y >= DirectX::XM_2PI)
-		{
-			m_rot.y -= DirectX::XM_2PI;
-		}
-	}
-
 }
 
 void CFruit::Draw()
 {
 
 	//変換行列の計算
-	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, m_pos.z);
+	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(
+		m_pos.x + m_HitPos.x, 
+		m_pos.y + m_HitPos.y,
+		m_pos.z + m_HitPos.z
+	);
+
 	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(m_rot.x);
 	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(m_rot.y);
 	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(m_rot.z);
@@ -383,8 +413,12 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	m_pSEVoice = PlaySound(m_pSE[1]);
 	m_pSEVoice->SetVolume(1.0f);
 
+
+	m_HitTime = HIT_TIME;
+	m_HitPos = { 0.0f, 0.0f, 0.0f };
+
 	//ヒットストップの発生
-	m_pSpeed->StartHitStop(0.2f);
+	m_pSpeed->StartHitStop(0.1f);
 
 }
 

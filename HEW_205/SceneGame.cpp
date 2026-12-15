@@ -24,18 +24,20 @@ SceneGame::SceneGame()
 {
 	InitSound();
 
+	m_pSpeed = new Speed();
+
 	//ステージマネージャー（ここに面、ステージを入れる）
 	m_pStageManager = new CStageManager(1, 1);
+	m_pStageManager->SetSpeed(m_pSpeed);
 
 	//m_pCamera = new CameraDebug(); //継承されたDebugのクラスを入れる
 
 	m_pCamera = new MainCamera();
 
-	m_pSpeed = new Speed();
-
 	m_pModel = new Model();
 
 	m_pPlayerManager = new CPlayerManager();
+	m_pPlayerManager->SetSpeed(m_pSpeed);
 
 	m_pStand = new CStand();
 
@@ -51,6 +53,7 @@ SceneGame::SceneGame()
 
 	m_pCheckpoint = new Checkpoint();
 	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
+	m_pCheckpoint->SetSpeed(m_pSpeed);
 	m_pCheckpoint->SetCamera(m_pCamera);
 
 	m_pGoal = new Goal;
@@ -163,6 +166,9 @@ void SceneGame::Update()
 	m_pPlayerManager->Update();
 	m_pPlayerManager->Reset();
 	
+	//if (!m_pCamera->IsHitStopping())
+		m_pFruit->Update();
+
 	//プレイヤーと地面の当たり判定
 	//長すぎるので別の関数へ左遷
 	R_IsHitGround();
@@ -183,8 +189,6 @@ void SceneGame::Update()
 
 	//一旦風を消す
 	//m_pBreeze->Update();
-	if (!m_pCamera->IsHitStopping())
-		m_pFruit->Update();
 
 
 	m_pCheckpoint->Update();

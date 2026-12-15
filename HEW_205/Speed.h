@@ -12,7 +12,7 @@ class Speed {
 private:
 	float m_Speed;		//再生速度
 	bool m_IsHitStop;	//ヒットストップ開始
-	int m_StopTime;		//停止時間
+	float m_StopTime;		//停止時間
 
 public:
 	Speed();

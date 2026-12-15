@@ -9,6 +9,7 @@ CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, flo
 	,m_collision()
 	,m_pModel(nullptr)
     ,m_pCamera(nullptr)
+    ,m_pSpeed(nullptr)
 {
 	m_collision.type = Collision::eBox;
     m_pModel = new Model();
@@ -17,6 +18,7 @@ CEnemy::CEnemy(float posx, float posy, float posz, float sizex, float sizey, flo
 CEnemy::~CEnemy()
 {
     m_pCamera = nullptr;
+    m_pSpeed = nullptr;
 	if (m_pModel)
 	{
 		delete m_pModel;
@@ -43,7 +45,11 @@ void CEnemy::Update()
 void CEnemy::Draw()
 {
 	//変換行列の計算
-	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
+	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(
+        m_pos[0] + m_modelOffset.x, 
+        m_pos[1] + m_modelOffset.y,
+        m_pos[2] + m_modelOffset.z
+    );
     DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(-90.0f));
 	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(m_scale[0], m_scale[1], m_scale[2]);
 	DirectX::XMMATRIX mat = S * Ry * T;
@@ -102,10 +108,31 @@ void CEnemy::Draw()
             // モデルの描画(内部的に一括で行っていた描画処理を、メッシュごとの描画処理に変更) 
             m_pModel->Draw(i);
 
-           // Geometory::SetWorld(fMat);
-           // Geometory::DrawBox();
-
         }
+
+#ifdef DEBUG
+        if (0)
+        {
+            //元の四角の表示
+            DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos[0], m_pos[1], m_pos[2]);
+
+            DirectX::XMMATRIX Ry =
+                DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(90.0f));
+            DirectX::XMMATRIX S = DirectX::XMMatrixScaling(m_scale[0], m_scale[1], m_scale[2]);//新たにm_sizeを作ったのでこちらで代用。
+            DirectX::XMMATRIX mat = S * Ry * T;
+
+            //変換行列をGPUに渡すための前処理
+            mat = DirectX::XMMatrixTranspose(mat);
+            DirectX::XMFLOAT4X4 fMat;
+            //matをfMatに格納
+            DirectX::XMStoreFloat4x4(&fMat, mat);
+
+
+            //描画処理
+            Geometory::SetWorld(fMat);
+            Geometory::DrawBox();
+        }
+#endif // _DEBUG
 
     }
     {

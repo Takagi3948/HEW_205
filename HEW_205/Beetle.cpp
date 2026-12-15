@@ -11,6 +11,8 @@ CBeetle::CBeetle(float posx, float posy, float posz, float sizex, float sizey, f
 	}
 	m_pModel->AddAnimation("Assets/Model/Enemy/kabutomusi.fbx"); // モーションのデータだけ追加
 	m_pModel->PlayAnime(0, true);
+
+	m_modelOffset = {-0.5f,-0.5f,0.0f};
 }
 
 CBeetle::~CBeetle()
@@ -24,14 +26,14 @@ CBeetle::~CBeetle()
 
 void CBeetle::Update()
 {
-	m_pModel->Step(1.0f / 60.0f);
+	m_pModel->Step((1.0f / 60.0f) * m_pSpeed->GetSpeed());
 	m_time+=0.1f;
 	if (m_time >= 60.0f)
 		m_time = 0.0f;
 
 	//sinを利用した上下に動くやつ　細かいことはDX21のpdf_09をチェック
 	float offsetY = sin(m_time * 360 / 3.0f * DirectX::XM_PI / 180) * 0.01f;
-	m_pos[1] += offsetY;
+	m_pos[1] += offsetY * m_pSpeed->GetSpeed();
 
 	//座標の設定
 	m_collision.box.center.x = m_pos[0];

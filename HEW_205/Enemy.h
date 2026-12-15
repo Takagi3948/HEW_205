@@ -6,6 +6,7 @@
 #include "ShaderList.h"
 #include "Model.h"
 #include "Camera.h"
+#include "Speed.h"
 
 class CEnemy {
 private:
@@ -17,6 +18,7 @@ protected:
 	Model* m_pModel;			//ƒ‚ƒfƒ‹
 	DirectX::XMFLOAT3 m_modelOffset;	// ƒ‚ƒfƒ‹‚ÌˆÊ’u•â³
 	Collision::Info m_collision;		//“–‚½‚è”»’è‚Ìî•ñ
+	Speed* m_pSpeed;
 
 public:
 	CEnemy(float posx, float posy, float posz, float sizex, float sizey, float sizez);
@@ -39,6 +41,11 @@ public:
 	void SetCamera(Camera* pCamera)
 	{
 		m_pCamera = pCamera;
+	}
+
+	void SetSpeed(Speed* pSpeed)
+	{
+		m_pSpeed = pSpeed;
 	}
 
 	Collision::Info GetCollision() {
