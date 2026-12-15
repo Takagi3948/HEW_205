@@ -341,3 +341,13 @@ void CPlayerManager::CheckpointRespawn(float x, float y, float z)
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
     m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
 }
+
+bool CPlayerManager::GetRightJump()
+{
+    return rightJump;
+}
+
+bool CPlayerManager::GetLeftJump()
+{
+    return leftJump;
+}

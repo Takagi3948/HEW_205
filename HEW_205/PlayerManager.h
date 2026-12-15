@@ -54,4 +54,8 @@ public:
 
 	// チェックポイントへ移動
 	void CheckpointRespawn(float x, float y, float z);
+
+	// ジャンプ状態を取得
+	bool GetRightJump();
+	bool GetLeftJump();
 };
