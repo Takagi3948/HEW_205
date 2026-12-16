@@ -72,9 +72,14 @@ void CStageObject::Draw()
             // メッシュに割り当てられているマテリアルを取得 
             Model::Material material = *m_pModel->GetMaterial(mesh->materialID);
 
+            //青みがかった背景にすれば奥行きが出ていい感じになるよ
+            //dokowoizireto
             material.ambient.x = 4.0f; // xは赤(r)を示す 
             material.ambient.y = 4.0f; // yは緑(g)を示す 
             material.ambient.z = 4.0f; // zは青(b)を示す
+            material.specular.x = 10.0f;
+            material.specular.y = 10.0f;
+            material.specular.z = 10.0f;
 
             // シェーダーへマテリアルを設定 
             ShaderList::SetMaterial(material);

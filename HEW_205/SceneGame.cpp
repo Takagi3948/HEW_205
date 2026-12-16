@@ -81,8 +81,8 @@ SceneGame::SceneGame()
 	m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
 	if (m_pBGM != nullptr)
 	{
-		m_pBGMVoice = PlaySound(m_pBGM);
-		m_pBGMVoice->SetVolume(0.05f);
+		//m_pBGMVoice = PlaySound(m_pBGM);
+		//m_pBGMVoice->SetVolume(0.05f);
 	}
 
 }
@@ -176,6 +176,10 @@ void SceneGame::Update()
 
 	// フェード更新
 	m_pFade->Update();
+
+	//フェードイン中速度を0に固定
+	if (m_pFade->IsFadeIn() && !m_pFade->IsFinish())
+		m_pSpeed->StartHitStop(0.0f);
 
 	//死亡ズーム中以外は果物のupdate
 	if(!UpdateDeathZoom())
@@ -649,7 +653,7 @@ void SceneGame::ReturnPoint()
 
 		const float offsetX = -3.0f;
 
-		m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX, pos[1] + 0.5f, pos[2]);
+		m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX, pos[1] - 0.5f, pos[2]);
 
 		m_pFruit->CheckpointRespawn(pos[0] + offsetX, pos[1] + 3.5f, pos[2]);
 	}
@@ -658,7 +662,7 @@ void SceneGame::ReturnPoint()
 		// チェックポイントが無効ならゲームオーバー
 		//初期位置に戻る
 		m_pPlayerManager->CheckpointRespawn(0.0f, 0.65f, 0.0f);
-		m_pFruit->CheckpointRespawn(0.0f, 3.0f, 0.0f);
+		m_pFruit->CheckpointRespawn(0.0f, 6.0f, 0.0f);
 
 		//m_isGameOver = true;
 	}

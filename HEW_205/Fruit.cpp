@@ -21,7 +21,7 @@ namespace
 }
 
 CFruit::CFruit()
-	:m_pos(0.0f, 3.0f, 0.0f)
+	:m_pos(0.0f, 6.0f, 0.0f)
 	, m_vel(0.0f, 0.0f, 0.0f)
 	, m_rot(0.0f, 0.0f, 0.0f)
 	, m_isRotating(false)
@@ -33,7 +33,7 @@ CFruit::CFruit()
 	, m_EnemyCollision()
 	, m_GroundCollision()
 	, m_isEnemyHit(false)
-	, m_hitCount(1)
+	, m_hitCount(5)
 	, b_CheckRespown(false)
 	, m_pSE{ nullptr, nullptr, nullptr }
 	, m_pSEVoice(nullptr)
@@ -109,8 +109,8 @@ void CFruit::Update()
 
 		//重力→速度→位置
 		m_vel.y -= Fruit_GRAVITY;
-		m_pos.x += m_vel.x;
-		m_pos.y += m_vel.y;
+		m_pos.x += m_vel.x * m_pSpeed->GetSpeed();
+		m_pos.y += m_vel.y * m_pSpeed->GetSpeed();
 
 		DirectX::XMFLOAT3 cur = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
 

@@ -22,6 +22,13 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 	, v_Flower()
 {
 	//OBJECT_NUMの数分のオブジェクトの生成
+	
+	//スタート用の木
+	v_Tree.emplace_back(new CTree(
+		-5.0f, 0.0f, 3.0f,
+		3.0f, 3.0f, 3.0f,90.0f
+	));
+
 	//木
 	for (int i = 0; i < DISPLAY_NUM[World-1][Stage-1]; i++)
 	{
@@ -39,18 +46,18 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 
 	//花
 	DisplayPos = OBJECT_START - 3;
-	for (int i = 0; i < DISPLAY_NUM[World - 1][Stage - 1] + 2; i++)
+	for (int i = 0; i < DISPLAY_NUM[World - 1][Stage - 1] + 6; i++)
 	{
 		float PosZ = (rand() % 6 + 10) / 10.0f; //1.0~1.5f
-		float Size = (rand() % 4 + 5) / 10.0f;//0.5~0.8f
+		float Size = (rand() % 3 + 2) / 10.0f;//0.2~0.4f
 		float AngleY = 180.0f + (rand() % 401 - 200) / 10.0f; //-20度～20度
 
 		v_Flower.emplace_back(new CFlower(
 			DisplayPos, 0.0f, PosZ,
 			Size, Size, Size, AngleY
 		));
-		//次に表示する場所を変更(多少ランダム(1.5～3.0ずれる))
-		DisplayPos += OBJECT_INTERVAL + (rand() % 31 - 15) / 10.0f;
+		//次に表示する場所を変更(多少ランダム(0.5～1.0ずれる))
+		DisplayPos += OBJECT_INTERVAL + (rand() % 6 - 5) / 10.0f;
 	}
 
 	//草

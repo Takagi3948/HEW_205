@@ -136,7 +136,7 @@ void CPlayerManager::Update()
 
             if (m_pSEVoice[0] != nullptr)
             {
-                m_pSEVoice[0]->SetVolume(1.0f);
+                m_pSEVoice[0]->SetVolume(0.125f);
             }
         }
     }
@@ -159,7 +159,7 @@ void CPlayerManager::Update()
         L_isGround = false;
 
         m_pSEVoice[1] = PlaySound(m_pSE[1]);
-        m_pSEVoice[1]->SetVolume(1.0f);
+        m_pSEVoice[1]->SetVolume(0.5f);
     }
 
     // 右プレイヤージャンプ
@@ -170,7 +170,7 @@ void CPlayerManager::Update()
         R_isGround = false;
 
         m_pSEVoice[1] = PlaySound(m_pSE[1]);
-        m_pSEVoice[1]->SetVolume(1.0f);
+        m_pSEVoice[1]->SetVolume(0.5f);
     }
 
     // 地面にいないかつジャンプしていなければ重力処理
