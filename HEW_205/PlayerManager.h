@@ -62,4 +62,8 @@ public:
 	//‘¬“x‚Ìİ’è
 	void SetSpeed(Speed* pSpeed);
 
+
+	// ƒWƒƒƒ“ƒvó‘Ô‚ğæ“¾
+	bool GetRightJump();
+	bool GetLeftJump();
 };

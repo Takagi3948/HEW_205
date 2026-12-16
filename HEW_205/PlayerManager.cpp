@@ -355,3 +355,13 @@ void CPlayerManager::SetSpeed(Speed* pSpeed)
     m_pLeftPlayer->SetSpeed(pSpeed);
     m_pRightPlayer->SetSpeed(pSpeed);
 }
+
+bool CPlayerManager::GetRightJump()
+{
+    return rightJump;
+}
+
+bool CPlayerManager::GetLeftJump()
+{
+    return leftJump;
+}
