@@ -123,14 +123,14 @@ void Checkpoint::Draw()
 
 
 
-void Checkpoint::SetPos(float x, float y, float z)
+void Checkpoint::SetPos(DirectX::XMFLOAT3 pos)
 {
-	m_pos[0] = x;
-	m_pos[1] = y;
-	m_pos[2] = z;
-	m_collision.center.x = x;
-	m_collision.center.y = y;
-	m_collision.center.z = z;
+	m_pos[0] = pos.x;
+	m_pos[1] = pos.y;
+	m_pos[2] = pos.z;
+	m_collision.center.x = pos.x;
+	m_collision.center.y = pos.y;
+	m_collision.center.z = pos.z;
 }
 
 float* Checkpoint::GetCheckpoint()

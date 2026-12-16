@@ -128,13 +128,13 @@ void Goal::Draw()
 
 }
 
-void Goal::SetPos(float x, float y, float z)
+void Goal::SetPos(DirectX::XMFLOAT3 pos)
 {
-	m_pos[0] = x;
-	m_pos[1] = y;
-	m_pos[2] = z;
+	m_pos[0] = pos.x;
+	m_pos[1] = pos.y;
+	m_pos[2] = pos.z;
 
-	m_box.center = DirectX::XMFLOAT3(x, y, z);
+	m_box.center = DirectX::XMFLOAT3(pos.x, pos.y, pos.z);
 }
 float* Goal::GetPos()
 {

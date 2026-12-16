@@ -32,7 +32,7 @@ public:
     // •`‰æˆ—
     void Draw();
     // À•W‚Ìİ’è
-    void SetPos(float x, float y, float z);
+    void SetPos(DirectX::XMFLOAT3 pos);
     // À•W‚Ìæ“¾
     float* GetCheckpoint();
 

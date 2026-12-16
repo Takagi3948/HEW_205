@@ -27,7 +27,7 @@ SceneGame::SceneGame()
 	m_pSpeed = new Speed();
 
 	//ステージマネージャー（ここに面、ステージを入れる）
-	m_pStageManager = new CStageManager(1, 1);
+	m_pStageManager = new CStageManager(2, 1);
 	m_pStageManager->SetSpeed(m_pSpeed);
 
 	//m_pCamera = new CameraDebug(); //継承されたDebugのクラスを入れる
@@ -52,16 +52,16 @@ SceneGame::SceneGame()
 	m_pBreeze->SetFruit(m_pFruit);
 
 	m_pCheckpoint = new Checkpoint();
-	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
+	m_pCheckpoint->SetPos(m_pStageManager->GetCheckPointPos());
 	m_pCheckpoint->SetSpeed(m_pSpeed);
 	m_pCheckpoint->SetCamera(m_pCamera);
 
 	m_pGoal = new Goal;
-	m_pGoal->SetPos(30.0f, 2.0f, 0.0f);
+	m_pGoal->SetPos(m_pStageManager->GetGoalPos());
 	m_pGoal->SetCamera(m_pCamera);
 
 	//ステージオブジェクトマネージャー（ここに面、ステージを入れる）
-	m_pStageObjectManager = new CStageObjectManager();
+	m_pStageObjectManager = new CStageObjectManager(2,1);
 	m_pStageObjectManager->SetCamera(m_pCamera);
 
 	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);

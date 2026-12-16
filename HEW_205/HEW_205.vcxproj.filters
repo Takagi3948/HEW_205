@@ -150,9 +150,6 @@
     <ClCompile Include="Ground.cpp">
       <Filter>ソース ファイル\Scene\Game\Stage</Filter>
     </ClCompile>
-    <ClCompile Include="Goal.cpp">
-      <Filter>ソース ファイル\Scene\Game</Filter>
-    </ClCompile>
     <ClCompile Include="Scene.cpp">
       <Filter>ソース ファイル\Scene</Filter>
     </ClCompile>
@@ -179,9 +176,6 @@
     </ClCompile>
     <ClCompile Include="Model_morph.cpp">
       <Filter>ソース ファイル\System\Model</Filter>
-    </ClCompile>
-    <ClCompile Include="Checkpoint.cpp">
-      <Filter>ソース ファイル\Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="SceneGameover.cpp">
       <Filter>ソース ファイル\Scene</Filter>
@@ -242,6 +236,18 @@
     </ClCompile>
     <ClCompile Include="Speed.cpp">
       <Filter>ソース ファイル\System</Filter>
+    </ClCompile>
+    <ClCompile Include="Goal.cpp">
+      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Checkpoint.cpp">
+      <Filter>ソース ファイル\Scene\Game\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Cloud.cpp">
+      <Filter>ソース ファイル\Scene\BackGround</Filter>
+    </ClCompile>
+    <ClCompile Include="Grass.cpp">
+      <Filter>ソース ファイル\Scene\BackGround</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -382,6 +388,12 @@
     </ClInclude>
     <ClInclude Include="Speed.h">
       <Filter>ヘッダー ファイル\System</Filter>
+    </ClInclude>
+    <ClInclude Include="Cloud.h">
+      <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
+    </ClInclude>
+    <ClInclude Include="Grass.h">
+      <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

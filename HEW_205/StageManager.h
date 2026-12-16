@@ -36,6 +36,8 @@ private:
 	StageInfo StageInfo;	//オブジェクト情報
 	vector<Ground*> v_Ground;	//ステージごとの足場格納コンテナ(形きもすぎ)
 	vector<CEnemy*> v_Enemy;//ステージごとの障害物格納コンテナ(形きもすぎ)
+	DirectX::XMFLOAT3 CheckPos;
+	DirectX::XMFLOAT3 GoalPos;
 	Speed* m_pSpeed;
 
 public:
@@ -71,6 +73,7 @@ public:
 	//Enemyの当たり判定の取得
 	Collision::Info GetEnemyCollision(int num);
 
-
+	DirectX::XMFLOAT3 GetCheckPointPos();
+	DirectX::XMFLOAT3 GetGoalPos();
 };
 
