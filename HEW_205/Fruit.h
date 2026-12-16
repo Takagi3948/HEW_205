@@ -29,6 +29,8 @@ private:
 	bool b_CheckRespown;
 	XAUDIO2_BUFFER* m_pSE[3];
 	IXAudio2SourceVoice* m_pSEVoice;
+	bool m_isStandBounce;// 台に反射した瞬間の情報
+	DirectX::XMFLOAT3 m_standBounceVelocity;
 
 public:
 
@@ -95,4 +97,6 @@ public:
 		m_isEnemyHit = false;
 		return hit;
 	}
+	// 台への反射情報を取得
+	bool ConsumeStandBounce(DirectX::XMFLOAT3& velocity);
 };

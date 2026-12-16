@@ -17,7 +17,8 @@ SceneGame::SceneGame()
 	,m_pMinimap(nullptr)
 	,m_pBGM(nullptr)
 	,m_pBGMVoice(nullptr)
-	, m_isGameOver(false)
+	,m_isGameOver(false)
+	,m_pGameStartUI(nullptr)
 {
 	InitSound();
 
@@ -56,11 +57,17 @@ SceneGame::SceneGame()
 		m_pBGMVoice = PlaySound(m_pBGM);
 		m_pBGMVoice->SetVolume(0.05f);
 	}
-
+	m_pGameStartUI =new GameStartUI(m_pFruit,m_pPlayerManager,m_pCamera);
+	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 }
 
 SceneGame::~SceneGame()
 {
+	if (m_pGameStartUI)
+	{
+		delete m_pGameStartUI;
+		m_pGameStartUI = nullptr;
+	}
 	if (m_pBGMVoice)
 	{
 		m_pBGMVoice->Stop();
@@ -123,7 +130,16 @@ SceneGame::~SceneGame()
 
 void SceneGame::Update()
 {
-	
+	// ゲーム開始待機
+	if (m_pGameStartUI->IsWaiting())
+	{
+		m_pGameStartUI->Update();
+		// Enterが押されるまでは通常更新を停止
+		// フルーツ中心のカメラ
+		m_pCamera->SetPos(m_pPlayerManager->GetPos());
+		m_pCamera->UpdateStartCamera(m_pFruit->GetPos());
+		return;
+	}
 	if (UpdateDeathZoom())return;// 死亡ズーム中は通常更新を停止
 	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
 	m_pStageManager->Update();
@@ -147,6 +163,7 @@ void SceneGame::Update()
 	if (m_pCamera->IsZooming())return;
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 	m_pCamera->Update();
+	m_pCamera->UpdateStartCamera(m_pFruit->GetPos());// スタート演出中のカメラ切り替え
 
 	m_pStand->SetPos(m_pPlayerManager->GetPos());
 	m_pStand->Update();
@@ -155,17 +172,19 @@ void SceneGame::Update()
 	//m_pBreeze->Update();
 	if (!m_pCamera->IsHitStopping())
 		m_pFruit->Update();
-
+	m_pGameStartUI->Update();// START画像の位置更新
 
 	m_pCheckpoint->Update();
 	m_pMinimap->Update();
+
+	// START演出の更新
+	m_pGameStartUI->Update();
 }
 
 void SceneGame::Draw()
 {
 	//深度テストの有効化
 	SetDepthTest(DEPTH_ENABLE);
-
 
 	Geometory::SetView(m_pCamera->GetViewMatrix());
 	Geometory::SetProjection(m_pCamera->GetProjectionMatrix());
@@ -183,8 +202,10 @@ void SceneGame::Draw()
 
 	// 深度テストを無効化
 	SetDepthTest(DEPTH_DISABLE);
-	m_pMinimap->Draw();
+	m_pMinimap->Draw();// ミニマップ
+	m_pGameStartUI->Draw();// START演出
 	SetDepthTest(DEPTH_ENABLE);
+
 }
 
 
@@ -527,8 +548,7 @@ bool SceneGame::UpdateDeathZoom()
 	m_pCamera->Update();
 
 	return true;
-<<<<<<< Updated upstream
+
+
 }
-=======
-}
->>>>>>> Stashed changes
+
