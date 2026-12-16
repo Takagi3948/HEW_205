@@ -29,7 +29,7 @@ Minimap::Minimap(CPlayerManager* playerManager, Goal* goal)
 	{
 		MessageBox(NULL, "ステージバーの読み込み失敗", "Error", MB_OK);
 	}
-	if (FAILED(m_pPlayerTex->Create("Assets/Texture/PlayerIcon.png")))
+	if (FAILED(m_pPlayerTex[0]->Create("Assets/Texture/RightPlayerIcon.png")))
 	{
 		MessageBox(NULL, "プレイヤーアイコンの読み込み失敗", "Error", MB_OK);
 	}
