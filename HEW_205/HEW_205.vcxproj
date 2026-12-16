@@ -151,8 +151,10 @@
     <ClCompile Include="Checkpoint.cpp" />
     <ClCompile Include="Cloud.cpp" />
     <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="DeathFade.cpp" />
     <ClCompile Include="DirectX.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Fade.cpp" />
     <ClCompile Include="Flower.cpp" />
     <ClCompile Include="Fruit.cpp" />
     <ClCompile Include="Geometory.cpp" />
@@ -203,9 +205,11 @@
     <ClInclude Include="Checkpoint.h" />
     <ClInclude Include="Cloud.h" />
     <ClInclude Include="Collision.h" />
+    <ClInclude Include="DeathFade.h" />
     <ClInclude Include="Defines.h" />
     <ClInclude Include="DirectX.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Fade.h" />
     <ClInclude Include="Flower.h" />
     <ClInclude Include="Fruit.h" />
     <ClInclude Include="Geometory.h" />

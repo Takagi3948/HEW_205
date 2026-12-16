@@ -9,8 +9,8 @@ CPlayerManager::CPlayerManager()
     :m_pLeftPlayer(new CPlayer())
     , m_pRightPlayer(new CPlayer())
     , Position{ 0.0f,0.0f,0.0f,0.0f }
-    , R_Pos{ 1.0f,0.5f,0.0f }
-    , L_Pos{ -1.0f,0.5f,0.0f }
+    , R_Pos{ 1.0f,0.6f,0.0f }
+    , L_Pos{ -1.0f,0.6f,0.0f }
     , rightVelocityY(0.0f)
     , leftVelocityY(0.0f)
     , rightJump(false)
@@ -69,7 +69,7 @@ void CPlayerManager::Update()
 
     // à⁄ìÆë¨ìx
     const float MOVE_SPEED = 0.03f;
-    const float JUMP_MOVE_SPEED = MOVE_SPEED * 0.5f;
+    const float JUMP_MOVE_SPEED = MOVE_SPEED * 0.7f;
 
     // èdóÕ
     const float PLAYERGRAVITY = 0.012f;

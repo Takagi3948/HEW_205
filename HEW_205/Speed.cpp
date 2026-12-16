@@ -1,11 +1,12 @@
 #include "Speed.h"
 
-const float HITSTOP_TIME (30.0f); //ヒットストップの時間
+const float HITSTOP_TIME(30.0f); //ヒットストップの時間
 
 Speed::Speed()
 	:m_Speed(1.0f)
-	,m_IsHitStop(false)
-	,m_StopTime(0.0f)
+	, m_IsHitStop(false)
+	, m_StopTime(0.0f)
+	, m_IsDeathStop(false)
 {
 	m_StopTime = HITSTOP_TIME;
 }
@@ -17,17 +18,18 @@ Speed::~Speed()
 
 void Speed::Update()
 {
-	//ヒットストップを開始したなら数秒間全ての動きを止める
-	if (m_IsHitStop)
+	//ヒットストップかデスストップを開始したなら数秒間全ての動きを止める
+	if (m_IsHitStop || m_IsDeathStop)
 	{
 		m_StopTime--;
 		if (m_StopTime < 0)
 		{
 			m_IsHitStop = false; //ヒットストップの解除
+			m_IsDeathStop = false; //デスストップの解除
 			m_StopTime = HITSTOP_TIME; //時間のリセット
 			m_Speed = 1.0f; //速度のリセット
 		}
-			
+
 	}
 }
 
@@ -47,9 +49,34 @@ void Speed::StartHitStop(float speed)
 
 	//スピードを変更
 	m_Speed = speed;
+
+	//時間の変更
+	m_StopTime = HITSTOP_TIME;
 }
 
 bool Speed::IsHitStop()
 {
 	return m_IsHitStop;
+}
+
+void Speed::StartDeathStop(float speed, float time)
+{
+	m_IsDeathStop = true;
+
+	//スピードを変更
+	m_Speed = speed;
+
+	//時間も変更
+	m_StopTime = time;
+
+}
+
+bool Speed::IsDeathStop()
+{
+	return m_IsDeathStop;
+}
+
+float Speed::GetStopTime()
+{
+	return m_StopTime;
 }

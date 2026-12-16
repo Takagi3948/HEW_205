@@ -249,6 +249,12 @@
     <ClCompile Include="Grass.cpp">
       <Filter>ソース ファイル\Scene\BackGround</Filter>
     </ClCompile>
+    <ClCompile Include="Fade.cpp">
+      <Filter>ソース ファイル\System</Filter>
+    </ClCompile>
+    <ClCompile Include="DeathFade.cpp">
+      <Filter>ソース ファイル\Scene\Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -394,6 +400,12 @@
     </ClInclude>
     <ClInclude Include="Grass.h">
       <Filter>ヘッダー ファイル\Scene\BackGround</Filter>
+    </ClInclude>
+    <ClInclude Include="Fade.h">
+      <Filter>ヘッダー ファイル\System</Filter>
+    </ClInclude>
+    <ClInclude Include="DeathFade.h">
+      <Filter>ヘッダー ファイル\Scene\Game</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

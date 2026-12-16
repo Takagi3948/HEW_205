@@ -33,13 +33,13 @@ CFruit::CFruit()
 	, m_EnemyCollision()
 	, m_GroundCollision()
 	, m_isEnemyHit(false)
-	, m_hitCount(5)
+	, m_hitCount(1)
 	, b_CheckRespown(false)
-	, m_pSE{nullptr, nullptr, nullptr}
+	, m_pSE{ nullptr, nullptr, nullptr }
 	, m_pSEVoice(nullptr)
 	, m_pSpeed(nullptr)
 	, m_HitTime(HIT_TIME)
-	, m_HitPos(0.0f,0.0f,0.0f)
+	, m_HitPos(0.0f, 0.0f, 0.0f)
 {
 	m_pModel = new Model();
 
@@ -311,7 +311,7 @@ void CFruit::Draw()
 
 }
 
-void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyBox)
+bool CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyBox)
 {
 	//入射角も含めた反射
 	// EnemyのBOXの範囲を取得
@@ -381,7 +381,7 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	float dot = inVel.x * nx + inVel.y * ny;
 
 	// Enemyから離れる方向なら反射しない
-	if (dot >= 0.0f) return;
+	if (dot >= 0.0f) return false;
 
 	m_vel.x = inVel.x - 2.0f * dot * nx;
 	m_vel.y = inVel.y - 2.0f * dot * ny;
@@ -393,7 +393,7 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	// 障害物に衝突したことを記録
 	m_isEnemyHit = true;
 	// Enemyから離れる方向なら反射しない
-	if (dot >= 0.0f) return;
+	if (dot >= 0.0f) return false;
 	// 障害物に当たった回数を減らす
 	if (m_hitCount > 0)
 	{
@@ -405,10 +405,13 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	{
 		m_hitCount = 0;
 
-		MessageBox(NULL, "ゲームオーバー！", "GAME OVER", MB_OK);
+		m_HitTime = HIT_TIME;
+		m_HitPos = { 0.0f, 0.0f, 0.0f };
+		//デスストップの開始
+		m_pSpeed->StartDeathStop(0.2f, 60.0f);
 
-		m_pos.x = -100.0f;
-		return;
+		//死んだらtrue
+		return true;
 	}
 	m_pSEVoice = PlaySound(m_pSE[1]);
 	m_pSEVoice->SetVolume(1.0f);
@@ -420,15 +423,18 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	//ヒットストップの発生
 	m_pSpeed->StartHitStop(0.1f);
 
+	//死んでないならfalse
+	return false;
+
 }
 
 void CFruit::OnGroundCollision(Collision::Result collision)
 {
 	m_pSEVoice = PlaySound(m_pSE[2]);
 	m_pSEVoice->SetVolume(1.0f);
+	//デスストップの開始
+	m_pSpeed->StartDeathStop(0.2f, 60.0f);
 
-	m_pos.x = -100.0f;
-	MessageBox(NULL, "死！！！", "死！！！", MB_OK);
 	b_CheckRespown = true;
 }
 
@@ -452,6 +458,15 @@ float CFruit::GetRadius()
 bool CFruit::CheckRespown()
 {
 	return b_CheckRespown;
+}
+
+//死亡を返す
+bool CFruit::IsGameOver()
+{
+	if (m_hitCount == 0)
+		return true;
+	else
+		return false;
 }
 
 // チェックポイントへ移動

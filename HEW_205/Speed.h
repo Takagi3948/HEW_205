@@ -12,6 +12,7 @@ class Speed {
 private:
 	float m_Speed;		//再生速度
 	bool m_IsHitStop;	//ヒットストップ開始
+	bool m_IsDeathStop;  //死亡ストップ
 	float m_StopTime;		//停止時間
 
 public:
@@ -25,5 +26,12 @@ public:
 	float GetSpeed(); //速度を取得
 	void StartHitStop(float speed); //ヒットストップの開始
 	bool IsHitStop(); //ヒットストップしてるかどうか
+
+	//デスストップの開始
+	void StartDeathStop(float speed, float time);
+	bool IsDeathStop(); //デスストップしてるかどうか
+
+	float GetStopTime();
+
 
 };

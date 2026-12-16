@@ -1,6 +1,8 @@
 #include "StageObjectManager.h"
 #include "Tree.h"
 #include "Flower.h"
+#include "Grass.h"
+#include "Cloud.h"
 
 const float OBJECT_START = 3.0f; // 背景物の最初の表示ランダムで多少上下する)
 const float OBJECT_INTERVAL = 9.0f; // 背景物の表示間隔(ランダムで多少上下する)
@@ -14,6 +16,10 @@ const int DISPLAY_NUM[3][3] = // オブジェクトの最大数(ランダムで数も変わる)
 
 CStageObjectManager::CStageObjectManager(int World, int Stage)
 	:DisplayPos(OBJECT_START)
+	, v_Cloud()
+	, v_Grass()
+	, v_Tree()
+	, v_Flower()
 {
 	//OBJECT_NUMの数分のオブジェクトの生成
 	//木
@@ -32,8 +38,8 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 	}
 
 	//花
-	DisplayPos = OBJECT_START + rand() % 3;
-	for (int i = 0; i < DISPLAY_NUM[World - 1][Stage - 1] + 1; i++)
+	DisplayPos = OBJECT_START - 3;
+	for (int i = 0; i < DISPLAY_NUM[World - 1][Stage - 1] + 2; i++)
 	{
 		float PosZ = (rand() % 6 + 10) / 10.0f; //1.0~1.5f
 		float Size = (rand() % 4 + 5) / 10.0f;//0.5~0.8f
@@ -43,8 +49,41 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 			DisplayPos, 0.0f, PosZ,
 			Size, Size, Size, AngleY
 		));
-		//次に表示する場所を変更(多少ランダム(-1.0～1.0ずれる))
-		DisplayPos += OBJECT_INTERVAL + (rand() % 21 - 10) / 10.0f;
+		//次に表示する場所を変更(多少ランダム(1.5～3.0ずれる))
+		DisplayPos += OBJECT_INTERVAL + (rand() % 31 - 15) / 10.0f;
+	}
+
+	//草
+	DisplayPos = OBJECT_START - 5;
+	for (int i = 0; i < DISPLAY_NUM[World - 1][Stage - 1] + 4; i++)
+	{
+		float PosZ = (rand() % 3 + 13) / 10.0f; //1.3~1.5f
+		float Size = (rand() % 6 + 15) / 10.0f;//1.5~2.0f
+		float AngleY =180.0f + (rand() % 401 - 200) / 10.0f; //-20度～20度
+
+		v_Grass.emplace_back(new CGrass(
+			DisplayPos, 0.0f, PosZ,
+			Size, Size, Size, AngleY
+		));
+		//次に表示する場所を変更(多少ランダム(-0.5～2.0ずれる))
+		DisplayPos += OBJECT_INTERVAL + (rand() % 41 - 5) / 10.0f;
+	}
+
+	//雲
+	DisplayPos = OBJECT_START - 7;
+	for (int i = 0; i < DISPLAY_NUM[World - 1][Stage - 1] + 10; i++)
+	{
+		float PosZ = (rand() % 51 + 100) / 10.0f; //10.0~15.0f
+		float PosY = (rand() % 101 + 80) / 10.0f; //8.0~18.0f
+		float Size = (rand() % 4 + 5) / 10.0f;//0.5~0.8f
+		float AngleY = 90.0f + (rand() % 801 - 400) / 10.0f; //-40度～40度
+
+		v_Cloud.emplace_back(new CCloud(
+			DisplayPos, PosY, PosZ,
+			Size, Size, Size, AngleY
+		));
+		//次に表示する場所を変更(多少ランダム(-0.5～1.0ずれる))
+		DisplayPos += OBJECT_INTERVAL + (rand() % 6 - 5) / 10.0f;
 	}
 
 }
@@ -61,18 +100,16 @@ CStageObjectManager::~CStageObjectManager()
 		delete flower;
 		flower = nullptr;
 	}
-	/*
-	for (CStageObject*& ground : v_Grass)
+	for (CStageObject*& grass : v_Grass)
 	{
-		delete ground;
-		ground = nullptr;
+		delete grass;
+		grass = nullptr;
 	}
-	for (CStageObject*& ground : v_Clouds)
+	for (CStageObject*& cloud : v_Cloud)
 	{
-		delete ground;
-		ground = nullptr;
+		delete cloud;
+		cloud = nullptr;
 	}
-	*/
 }
 
 void CStageObjectManager::Update()
@@ -84,6 +121,14 @@ void CStageObjectManager::Update()
 	for (CStageObject*& flower : v_Flower)
 	{
 		flower->Update();
+	}
+	for (CStageObject*& grass : v_Grass)
+	{
+		grass->Update();
+	}
+	for (CStageObject*& cloud : v_Cloud)
+	{
+		cloud->Update();
 	}
 }
 
@@ -97,6 +142,14 @@ void CStageObjectManager::Draw()
 	{
 		flower->Draw();
 	}
+	for (CStageObject*& grass : v_Grass)
+	{
+		grass->Draw();
+	}
+	for (CStageObject*& cloud : v_Cloud)
+	{
+		cloud->Draw();
+	}
 }
 
 void CStageObjectManager::SetCamera(Camera* camera)
@@ -108,5 +161,13 @@ void CStageObjectManager::SetCamera(Camera* camera)
 	for (CStageObject*& flower : v_Flower)
 	{
 		flower->SetCamera(camera);
+	}
+	for (CStageObject*& grass : v_Grass)
+	{
+		grass->SetCamera(camera);
+	}
+	for (CStageObject*& cloud : v_Cloud)
+	{
+		cloud->SetCamera(camera);
 	}
 }

@@ -45,8 +45,8 @@ public:
 	//描画処理
 	void Draw();
 
-	//Enemy
-	void OnEnemyCollision(Collision::Result collision, Collision::Info enemybox);
+	//Enemy 死んだらtrue
+	bool OnEnemyCollision(Collision::Result collision, Collision::Info enemybox);
 
 	//Ground
 	void OnGroundCollision(Collision::Result collision);
@@ -104,4 +104,7 @@ public:
 		m_isEnemyHit = false;
 		return hit;
 	}
+
+	bool IsGameOver();
+
 };

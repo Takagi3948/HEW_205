@@ -11,7 +11,7 @@ private:
 	vector<CStageObject*> v_Tree;	//ステージごとの木
 	vector<CStageObject*> v_Flower;//ステージごとの花
 	vector<CStageObject*> v_Grass;//ステージごとの草
-	vector<CStageObject*> v_Clouds;//ステージごとの雲
+	vector<CStageObject*> v_Cloud;//ステージごとの雲
 	float DisplayPos; //背景オブジェクトを表示する場所決め
 
 public:
