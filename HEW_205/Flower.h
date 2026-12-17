@@ -13,7 +13,7 @@ private:
 	float m_time;
 
 public:
-	CFlower(float posx, float posy, float posz, float sizex, float sizey, float sizez, float angleY);
+	CFlower(float posx, float posy, float posz, float sizex, float sizey, float sizez, float angleY, bool IsFOG = false);
 	~CFlower();
 
 	void Update() override;

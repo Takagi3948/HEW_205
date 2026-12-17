@@ -9,7 +9,7 @@
 class CStageObject {
 private:
 	Camera* m_pCamera;
-
+	bool m_IsFOG;
 
 protected:
 	float m_pos[3];		//座標
@@ -19,7 +19,7 @@ protected:
 	DirectX::XMFLOAT3 m_modelOffset;	// モデルの位置補正
 
 public:
-	CStageObject(float posx, float posy, float posz, float sizex, float sizey, float sizez, float angleY);
+	CStageObject(float posx, float posy, float posz, float sizex, float sizey, float sizez, float angleY ,bool IsFOG = false);
 	virtual ~CStageObject();
 
 	//更新処理 

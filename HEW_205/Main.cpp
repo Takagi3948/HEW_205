@@ -11,6 +11,9 @@
 
 HRESULT Init(HWND hWnd, UINT width, UINT height)
 {
+	//ƒTƒEƒ“ƒh‚Ì‰Šú‰»
+	InitSound();
+
 	HRESULT hr;
 	// DirectX‰Šú‰»
 	hr = InitDirectX(hWnd, width, height, false);
@@ -42,6 +45,8 @@ void Uninit()
 	Sprite::Uninit();
 	Geometory::Uninit();
 	UninitDirectX();
+
+	UninitSound();
 }
 
 void Update()

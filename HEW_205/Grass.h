@@ -13,7 +13,7 @@ private:
 	float m_time;
 
 public:
-	CGrass(float posx, float posy, float posz, float sizex, float sizey, float sizez, float angleY);
+	CGrass(float posx, float posy, float posz, float sizex, float sizey, float sizez, float angleY, bool IsFOG = false);
 	~CGrass();
 
 	void Update() override;

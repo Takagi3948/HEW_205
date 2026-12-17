@@ -13,7 +13,7 @@ private:
 	float m_time;
 
 public:
-	CTree(float posx, float posy, float posz, float sizex, float sizey, float sizez ,float angleY);
+	CTree(float posx, float posy, float posz, float sizex, float sizey, float sizez ,float angleY, bool IsFOG = false);
 	~CTree();
 
 	void Update() override;

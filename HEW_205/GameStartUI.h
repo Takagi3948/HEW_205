@@ -16,10 +16,11 @@ private:
         FLY,        // ”½Ë•ûŒü‚Ö’¼i
         FINISH      // ‰‰oI—¹
     };
-
+    
     State m_state;
 
-    Texture* m_pTexture;
+    Texture* m_pStartTex;
+    Texture* m_pPressTex;
 
     CFruit* m_pFruit;
     CPlayerManager* m_pPlayerManager;

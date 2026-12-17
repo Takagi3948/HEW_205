@@ -38,7 +38,7 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 
 		v_Tree.emplace_back(new CTree(
 			DisplayPos,0.0f,PosZ,
-			Size,Size,Size,AngleY
+			Size,Size,Size,AngleY,true     //FOGの影響を受ける
 		));
 		//次に表示する場所を変更(多少ランダム(-2.5～2.5ずれる))
 		DisplayPos += OBJECT_INTERVAL + (rand() % 51 - 25) / 10.0f;
@@ -87,7 +87,7 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 
 		v_Cloud.emplace_back(new CCloud(
 			DisplayPos, PosY, PosZ,
-			Size, Size, Size, AngleY
+			Size, Size, Size, AngleY,true
 		));
 		//次に表示する場所を変更(多少ランダム(-0.5～1.0ずれる))
 		DisplayPos += OBJECT_INTERVAL + (rand() % 6 - 5) / 10.0f;
