@@ -87,7 +87,7 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 
 		v_Cloud.emplace_back(new CCloud(
 			DisplayPos, PosY, PosZ,
-			Size, Size, Size, AngleY
+			Size, Size, Size, AngleY,true
 		));
 		//Ÿ‚É•\¦‚·‚éêŠ‚ğ•ÏX(‘½­ƒ‰ƒ“ƒ_ƒ€(-0.5`1.0‚¸‚ê‚é))
 		DisplayPos += OBJECT_INTERVAL + (rand() % 6 - 5) / 10.0f;
