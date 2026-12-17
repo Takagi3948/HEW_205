@@ -193,11 +193,11 @@ void SceneGame::Update()
 
 	if (m_pResultUI->IsResultFadeStart())
 	{
-		if (!m_isRespawnFadeIn)
+		if (!m_isResultFade)
 		{
 			m_pFade->SetFade(DEATH_FADE_OUT_TIME, false);
 			m_pFade->Start(false);
-			m_isRespawnFadeIn = true;
+			m_isResultFade = true;
 		}
 		if (m_pFade->IsFinish())
 		{
@@ -711,7 +711,7 @@ void SceneGame::ReturnPoint()
 	{
 		float* pos = m_pCheckpoint->GetCheckpoint();
 
-		const float offsetX = -3.0f;
+		const float offsetX = 0.0f;
 
 		m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX, pos[1] - 0.5f, pos[2]);
 
