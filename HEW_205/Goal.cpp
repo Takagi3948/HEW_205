@@ -134,6 +134,7 @@ void Goal::Update(CFruit* fruit)
 			m_pos[1] + TexOffset.y + 3.7f,
 			m_pos[2] + TexOffset.z
 		};
+
 	}
 }
 

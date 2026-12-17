@@ -27,7 +27,8 @@ private:
 	IXAudio2SourceVoice* m_pSEVoice[2];
 	bool m_isMoving;
 
-	bool Player_AngleFlag;
+	bool LeftPlayer_AngleFlag;
+	bool RightPlayer_AngleFlag;
 	float Player_Angle[2];
 	Speed* m_pSpeed;
 	

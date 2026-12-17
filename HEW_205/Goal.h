@@ -8,6 +8,7 @@
 #include "Camera.h"
 #include "Sound.h"
 #include "Fruit.h"
+#include "Speed.h"
 
 class Goal {
 private:
