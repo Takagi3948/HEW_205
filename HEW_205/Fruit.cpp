@@ -21,7 +21,7 @@ namespace
 }
 
 CFruit::CFruit()
-	:m_pos(0.0f, 12.0f, 0.0f)
+	:m_pos(0.0f, 10.0f, 0.0f)
 	, m_vel(0.0f, 0.0f, 0.0f)
 	, m_rot(0.0f, 0.0f, 0.0f)
 	, m_isRotating(false)
@@ -91,8 +91,8 @@ void CFruit::Update()
 		// 経過フレーム数
 		float elapsed = HIT_TIME - m_HitTime - 5.0f;
 
-		// 振幅：最初は最大の0.3、徐々に小さくする
-		float length = 0.3f * (1.0f - elapsed / 10.0f);
+		// 振幅：最初は最大の0.1、徐々に小さくする
+		float length = 0.1f * (1.0f - elapsed / 10.0f);
 
 		// 振動速度
 		float angle = elapsed * 2.5f + 10.0f;

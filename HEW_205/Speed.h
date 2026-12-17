@@ -11,6 +11,7 @@ class Speed {
 
 private:
 	float m_Speed;		//再生速度
+	float m_ChangeSpeed;  //変更する速度
 	bool m_IsHitStop;	//ヒットストップ開始
 	bool m_IsDeathStop;  //死亡ストップ
 	float m_StopTime;		//停止時間
@@ -32,6 +33,7 @@ public:
 	bool IsDeathStop(); //デスストップしてるかどうか
 
 	float GetStopTime();
+	void AllStop(); //「世界」
 
 
 };

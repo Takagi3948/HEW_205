@@ -180,7 +180,7 @@ void GameStartUI::Draw()
 
     // ÉèÅ[ÉãÉhçsóÒ
     DirectX::XMMATRIX T =
-        DirectX::XMMatrixTranslation(m_pos.x,m_pos.y,0.0f);
+        DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, 0.0f);
 
     DirectX::XMMATRIX S =
         DirectX::XMMatrixScaling(1.0f,-1.0f,1.0f);
@@ -199,7 +199,7 @@ void GameStartUI::Draw()
     Sprite::SetView(fV);
     Sprite::SetProjection(fP);
     Sprite::SetWorld(fMat);
-    Sprite::SetSize({ 100.0f, 50.0f });
+    Sprite::SetSize({ 300.0f, 150.0f });
     Sprite::SetOffset({ 0.0f, 0.0f });
     Sprite::SetUVPos({ 0.0f, 0.0f });
     Sprite::SetUVScale({ 1.0f, 1.0f });

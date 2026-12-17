@@ -74,12 +74,23 @@ void CStageObject::Draw()
 
             //青みがかった背景にすれば奥行きが出ていい感じになるよ
             //dokowoizireto
-            material.ambient.x = 4.0f; // xは赤(r)を示す 
-            material.ambient.y = 4.0f; // yは緑(g)を示す 
-            material.ambient.z = 4.0f; // zは青(b)を示す
-            material.specular.x = 10.0f;
-            material.specular.y = 10.0f;
-            material.specular.z = 10.0f;
+            /*
+            // 環境光
+            material.ambient.x = 1.0f; // R
+            material.ambient.y = 1.0f; // G
+            material.ambient.z = 1.0f; // B
+
+            // 拡散反射光
+            material.diffuse.x = 0.6f; // R
+            material.diffuse.y = 0.6f; // G
+            material.diffuse.z = 0.6f; // B
+
+            // 鏡面反射光
+            
+            material.specular.x = 0.1f;
+            material.specular.y = 0.1f;
+            material.specular.z = 0.15f;
+            */
 
             // シェーダーへマテリアルを設定 
             ShaderList::SetMaterial(material);

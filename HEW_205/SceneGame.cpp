@@ -179,6 +179,9 @@ SceneGame::~SceneGame()
 
 void SceneGame::Update()
 {
+	// フェード更新
+	m_pFade->Update();
+
 	// ゲーム開始待機
 	if (m_pGameStartUI->IsWaiting())
 	{
@@ -189,15 +192,12 @@ void SceneGame::Update()
 		m_pCamera->UpdateStartCamera(m_pFruit->GetPos());
 		return;
 	}
-	if (UpdateDeathZoom())return;// 死亡ズーム中は通常更新を停止
-	m_pSpeed->Update();
 
-	// フェード更新
-	m_pFade->Update();
+	m_pSpeed->Update();
 
 	//フェードイン中速度を0に固定
 	if (m_pFade->IsFadeIn() && !m_pFade->IsFinish())
-		m_pSpeed->StartHitStop(0.0f);
+		m_pSpeed->AllStop();
 
 	//死亡ズーム中以外は果物のupdate
 	if(!UpdateDeathZoom())

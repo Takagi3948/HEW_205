@@ -3,7 +3,8 @@
 const float HITSTOP_TIME(30.0f); //ヒットストップの時間
 
 Speed::Speed()
-	:m_Speed(1.0f)
+	:m_Speed(0.0f)
+	, m_ChangeSpeed(1.0f)
 	, m_IsHitStop(false)
 	, m_StopTime(0.0f)
 	, m_IsDeathStop(false)
@@ -18,6 +19,9 @@ Speed::~Speed()
 
 void Speed::Update()
 {
+	//速度の更新
+	m_Speed = m_ChangeSpeed;
+	
 	//ヒットストップかデスストップを開始したなら数秒間全ての動きを止める
 	if (m_IsHitStop || m_IsDeathStop)
 	{
@@ -27,7 +31,7 @@ void Speed::Update()
 			m_IsHitStop = false; //ヒットストップの解除
 			m_IsDeathStop = false; //デスストップの解除
 			m_StopTime = HITSTOP_TIME; //時間のリセット
-			m_Speed = 1.0f; //速度のリセット
+			m_ChangeSpeed = 1.0f; //速度のリセット
 		}
 
 	}
@@ -64,7 +68,7 @@ void Speed::StartDeathStop(float speed, float time)
 	m_IsDeathStop = true;
 
 	//スピードを変更
-	m_Speed = speed;
+	m_ChangeSpeed = speed;
 
 	//時間も変更
 	m_StopTime = time;
@@ -79,4 +83,10 @@ bool Speed::IsDeathStop()
 float Speed::GetStopTime()
 {
 	return m_StopTime;
+}
+
+void Speed::AllStop()
+{
+	//速度を強制的に0に
+	m_Speed = 0.0f;
 }

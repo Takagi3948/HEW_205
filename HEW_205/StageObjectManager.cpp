@@ -25,8 +25,8 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 	
 	//スタート用の木
 	v_Tree.emplace_back(new CTree(
-		-5.0f, 0.0f, 3.0f,
-		3.0f, 3.0f, 3.0f,90.0f
+		-5.5f, 0.0f, 3.0f,
+		3.5f, 3.5f, 3.5f,90.0f
 	));
 
 	//木
