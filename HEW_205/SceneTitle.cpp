@@ -79,4 +79,5 @@ void SceneTitle::Draw()
 	Sprite::SetTexture(m_TitleTexture);
 	Sprite::SetOffset({ 0.0f,0.0f });
 	Sprite::Draw();
+
 }
