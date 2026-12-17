@@ -166,6 +166,8 @@ void GameStartUI::Update()
 		m_pos.x += m_velocity.x;
 		m_pos.y += m_velocity.y;
 
+		m_velocity.y += 0.1;
+
 		// ˆÚ“®‹——£‚ð‰ÁŽZ
 		m_flyDistance += std::sqrt(
 			m_velocity.x * m_velocity.x +
