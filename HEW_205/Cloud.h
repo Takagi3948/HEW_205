@@ -13,7 +13,7 @@ private:
 	float m_time;
 
 public:
-	CCloud(float posx, float posy, float posz, float sizex, float sizey, float sizez, float angleY);
+	CCloud(float posx, float posy, float posz, float sizex, float sizey, float sizez, float angleY, bool IsFOG = false);
 	~CCloud();
 
 	void Update() override;

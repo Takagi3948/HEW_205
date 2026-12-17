@@ -30,11 +30,11 @@ SceneGame::SceneGame()
 	, m_isRespawnFadeIn(false)
 	, m_pFade(nullptr)
 	, m_pGameStartUI(nullptr)
+	, m_pResultUI(nullptr)
+	, m_isResultFade(false)
 {
-	InitSound();
-
 	m_pFade = new DeathFade(); //死んだ時用フェード
-	
+
 	m_pFade->SetFade(1.0f, true);
 
 	m_pSpeed = new Speed();
@@ -72,6 +72,7 @@ SceneGame::SceneGame()
 	m_pGoal = new Goal;
 	m_pGoal->SetPos(m_pStageManager->GetGoalPos());
 	m_pGoal->SetCamera(m_pCamera);
+	m_pGoal->SetSpeed(m_pSpeed);
 
 	//ステージオブジェクトマネージャー（ここに面、ステージを入れる）
 	m_pStageObjectManager = new CStageObjectManager(2, 1);
@@ -82,10 +83,11 @@ SceneGame::SceneGame()
 	m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
 	if (m_pBGM != nullptr)
 	{
-		//m_pBGMVoice = PlaySound(m_pBGM);
-		//m_pBGMVoice->SetVolume(0.05f);
+		m_pBGMVoice = PlaySound(m_pBGM);
+		m_pBGMVoice->SetVolume(0.05f);
 	}
-	m_pGameStartUI =new GameStartUI(m_pFruit,m_pPlayerManager,m_pCamera);
+	m_pResultUI = new ResultUI(m_pFruit, m_pPlayerManager, m_pCamera, m_pSpeed);
+	m_pGameStartUI = new GameStartUI(m_pFruit, m_pPlayerManager, m_pCamera);
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 }
 
@@ -173,14 +175,36 @@ SceneGame::~SceneGame()
 		delete m_pFade;
 		m_pFade = nullptr;
 	}
-
-	UninitSound();
+	if (m_pResultUI)
+	{
+		delete m_pResultUI;
+		m_pResultUI = nullptr;
+	}
 }
 
 void SceneGame::Update()
 {
 	// フェード更新
 	m_pFade->Update();
+
+	//吸収が終わってから表示
+	if (m_pGoal->IsFinished())
+		m_pResultUI->Update();
+
+	if (m_pResultUI->IsResultFadeStart())
+	{
+		if (!m_isResultFade)
+		{
+			m_pFade->SetFade(DEATH_FADE_OUT_TIME, false);
+			m_pFade->Start(false);
+			m_isResultFade = true;
+		}
+		if (m_pFade->IsFinish())
+		{
+			ChangeScene(SCENE_GAME);
+		}
+		return;
+	}
 
 	// ゲーム開始待機
 	if (m_pGameStartUI->IsWaiting())
@@ -201,7 +225,9 @@ void SceneGame::Update()
 
 	// 死亡ズームとゴール吸収中はフルーツの通常更新を停止
 	if (!UpdateDeathZoom() && !m_pGoal->IsAbsorbing() && !m_pGoal->IsFinished())
+	{
 		m_pFruit->Update();
+	}
 
 
 	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
@@ -219,6 +245,7 @@ void SceneGame::Update()
 	L_IsHitGround();
 	R_IsHitSideGround();
 	L_IsHitSideGround();
+
 	// ゴール吸収中・吸収完了後は障害物判定を停止
 	if (!m_pGoal->IsAbsorbing() && !m_pGoal->IsFinished())
 		FruitIsHitEnemy();
@@ -258,6 +285,9 @@ void SceneGame::Draw()
 	Geometory::SetProjection(m_pCamera->GetProjectionMatrix());
 	ShaderList::SetView(m_pCamera->GetViewMatrix());
 	ShaderList::SetProjection(m_pCamera->GetProjectionMatrix());
+	ShaderList::SetCameraPos(m_pCamera->GetPos());
+	//フォグの設定
+	ShaderList::SetFog(DirectX::XMFLOAT4(0.25f, 0.50f, 0.80f, 1.0f), 2.0f, 40.0f);
 
 	m_pStageObjectManager->Draw();
 	m_pStageManager->Draw();
@@ -273,6 +303,11 @@ void SceneGame::Draw()
 	SetDepthTest(DEPTH_DISABLE);
 	m_pMinimap->Draw();// ミニマップ
 	m_pGameStartUI->Draw();// START演出
+
+	//吸収が終わってから表示
+	if (m_pGoal->IsFinished())
+		m_pResultUI->Draw();
+
 	SetDepthTest(DEPTH_ENABLE);
 
 	// フェードは最後に描画する
@@ -671,12 +706,12 @@ bool SceneGame::UpdateDeathZoom()
 void SceneGame::ReturnPoint()
 {
 
-		// チェックポイントが有効なら復帰
+	// チェックポイントが有効なら復帰
 	if (m_pCheckpoint->IsActive())
 	{
 		float* pos = m_pCheckpoint->GetCheckpoint();
 
-		const float offsetX = -3.0f;
+		const float offsetX = 0.0f;
 
 		m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX, pos[1] - 0.5f, pos[2]);
 

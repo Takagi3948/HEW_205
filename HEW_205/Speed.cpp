@@ -39,7 +39,7 @@ void Speed::Update()
 
 void Speed::SetSpeed(float speed)
 {
-	m_Speed = speed;
+	m_ChangeSpeed = speed;
 }
 
 float Speed::GetSpeed()
@@ -52,7 +52,7 @@ void Speed::StartHitStop(float speed)
 	m_IsHitStop = true;
 
 	//スピードを変更
-	m_Speed = speed;
+	m_ChangeSpeed = speed;
 
 	//時間の変更
 	m_StopTime = HITSTOP_TIME;

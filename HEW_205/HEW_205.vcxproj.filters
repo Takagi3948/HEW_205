@@ -82,6 +82,12 @@
     <Filter Include="ヘッダー ファイル\Scene\BackGround">
       <UniqueIdentifier>{6d5ebca2-7b29-4d1f-b42a-88882f188b66}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\Scene\Game\UI">
+      <UniqueIdentifier>{7e5a8715-c447-4eb1-b97c-3b94a1832584}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Scene\Game\UI">
+      <UniqueIdentifier>{47113373-1e10-4963-88ed-dd02637fdcfa}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sprite.cpp">
@@ -158,9 +164,6 @@
     </ClCompile>
     <ClCompile Include="SceneManager.cpp">
       <Filter>ソース ファイル\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Breeze.cpp">
-      <Filter>ソース ファイル\Application</Filter>
     </ClCompile>
     <ClCompile Include="Model.cpp">
       <Filter>ソース ファイル\System\Model</Filter>
@@ -254,6 +257,15 @@
     </ClCompile>
     <ClCompile Include="DeathFade.cpp">
       <Filter>ソース ファイル\Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="ResultUI.cpp">
+      <Filter>ソース ファイル\Scene\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="GameStartUI.cpp">
+      <Filter>ソース ファイル\Scene\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Breeze.cpp">
+      <Filter>ソース ファイル\Scene\Game\Gimmick</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -406,6 +418,12 @@
     </ClInclude>
     <ClInclude Include="DeathFade.h">
       <Filter>ヘッダー ファイル\Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GameStartUI.h">
+      <Filter>ヘッダー ファイル\Scene\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="ResultUI.h">
+      <Filter>ヘッダー ファイル\Scene\Game\UI</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

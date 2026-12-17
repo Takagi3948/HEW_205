@@ -25,6 +25,7 @@
 #include "Fade.h"
 #include "DeathFade.h"
 #include "GameStartUI.h"
+#include "ResultUI.h"
 
 class SceneGame : public Scene
 {
@@ -67,6 +68,8 @@ private:
 	IXAudio2SourceVoice* m_pBGMVoice;
 	bool m_isGameOver; // ゲームオーバー状態
 	GameStartUI* m_pGameStartUI;
+	ResultUI* m_pResultUI;
+	bool m_isResultFade; //リザルト後のフェードの開始
 
 };
 

@@ -21,7 +21,8 @@ CPlayerManager::CPlayerManager()
     , L_IsSideGround(false)
     , RedType(PLAYER_IDLE)
     , BlueType(PLAYER_IDLE)
-    , Player_AngleFlag(false)       //AngleFlag…false 右向き　true 左向き
+    , LeftPlayer_AngleFlag(false)       //AngleFlag…false 右向き　true 左向き
+    , RightPlayer_AngleFlag(false)       //AngleFlag…false 右向き　true 左向き
     , Player_Angle{ 145.0f,-145.0f }//           0 = 145.0f    1 = -145.0f 
     , m_pSE{ nullptr, nullptr }
     , m_pSEVoice{ nullptr, nullptr }
@@ -97,14 +98,14 @@ void CPlayerManager::Update()
         R_Pos.x -= rightMoveSpeed * m_pSpeed->GetSpeed();
 
         m_isMoving = true;
-        Player_AngleFlag = true;//プレイヤーを左向きに
+        LeftPlayer_AngleFlag = true;//プレイヤーを左向きに
     }
 
     if (IsKeyPress(VK_LEFT) && !L_IsSideGround)
     {
         L_Pos.x -= leftMoveSpeed * m_pSpeed->GetSpeed();
         R_Pos.x -= rightMoveSpeed * m_pSpeed->GetSpeed();
-        Player_AngleFlag = true;//プレイヤーを左向きに
+        RightPlayer_AngleFlag = true;//プレイヤーを左向きに
 
         m_isMoving = true;
     }
@@ -116,14 +117,14 @@ void CPlayerManager::Update()
         R_Pos.x += rightMoveSpeed * m_pSpeed->GetSpeed();
 
         m_isMoving = true;
-        Player_AngleFlag = false; //プレイヤーを右向きに
+        LeftPlayer_AngleFlag = false; //プレイヤーを右向きに
     }
 
     if (IsKeyPress(VK_RIGHT) && !R_IsSideGround)
     {
         L_Pos.x += leftMoveSpeed * m_pSpeed->GetSpeed();
         R_Pos.x += rightMoveSpeed * m_pSpeed->GetSpeed();
-        Player_AngleFlag = false; //プレイヤーを右向きに
+        RightPlayer_AngleFlag = false; //プレイヤーを右向きに
 
         m_isMoving = true;
     }
@@ -215,8 +216,8 @@ void CPlayerManager::Update()
 
 void CPlayerManager::Draw()
 {
-	m_pLeftPlayer->Draw(0 , RedType,Player_Angle[Player_AngleFlag]);
-	m_pRightPlayer->Draw(1 ,BlueType,Player_Angle[Player_AngleFlag]);
+	m_pLeftPlayer->Draw(0 , RedType,Player_Angle[LeftPlayer_AngleFlag]);
+	m_pRightPlayer->Draw(1 ,BlueType,Player_Angle[RightPlayer_AngleFlag]);
 }
 
 DirectX::XMFLOAT4 CPlayerManager::GetPos()
