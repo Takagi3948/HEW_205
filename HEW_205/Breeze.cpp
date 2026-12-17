@@ -38,7 +38,7 @@ void Breeze::Update()
 	//今後ステージとして実装するならここから下をいじってください。
 	//(上のは時間用です。60FPS = 1s計算用)
 
-	if (m_pFruit->CheckRespown())//こちらで現在の値を確認する。
+	if (m_pFruit->CheckRespown())//こちらで現在の値を確認する
 	{
 		ResetBeeze();
 	}

@@ -20,6 +20,7 @@ Goal::Goal()
 	, m_absorbDuration(3.0f)
 	, m_startPos(0.0f, 0.0f, 0.0f)
 	, m_targetPos(0.0f, 0.0f, 0.0f)
+	, m_pSpeed(nullptr)
 {
 	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1], m_pos[2]);
 	m_box.size = DirectX::XMFLOAT3(0.5f, 8.0f, 0.5f);
@@ -38,6 +39,7 @@ Goal::Goal()
 Goal::~Goal()
 {
 	m_pCamera = nullptr;
+	m_pSpeed = nullptr;
 	if (m_pModel)
 	{
 		delete m_pModel;
@@ -60,6 +62,9 @@ void Goal::Update(CFruit* fruit)
 	// フルーツ吸収中
 	if (m_isAbsorbing)
 	{
+		//zikanteisi
+		m_pSpeed->SetSpeed(0.0f);
+
 		//吸収の経過時間
 		m_absorbTime += 1.0f / FPS;
 		// ゴール接触後の停止時間

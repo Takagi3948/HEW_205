@@ -26,6 +26,8 @@ private:
 	float m_absorbDuration;// 吸収完了までの時間
 	DirectX::XMFLOAT3 m_startPos;// 吸収開始時のフルーツ座標
 	DirectX::XMFLOAT3 m_targetPos;// 吸収先の座標
+	Speed* m_pSpeed;
+
 public:
 	Goal();
 	~Goal();
@@ -46,6 +48,10 @@ public:
 	void SetCamera(Camera* pCamera)
 	{
 		m_pCamera = pCamera;
+	}
+	void SetSpeed(Speed* pSpeed)
+	{
+		m_pSpeed = pSpeed;
 	}
 	//吸収中か
 	bool IsAbsorbing()
