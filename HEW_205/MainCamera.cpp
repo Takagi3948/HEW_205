@@ -11,9 +11,14 @@ MainCamera::MainCamera()
 	, m_startPos(0.0f, 0.0f, 0.0f), m_startLook(0.0f, 0.0f, 0.0f)
 	, m_targetPos(0.0f, 0.0f, 0.0f), m_targetLook(0.0f, 0.0f, 0.0f)
 	, m_hitZoomTime(-1.0f), m_hitStartZ(0.0f)
-	
+	,m_isStartCameraFinished(false)
+	, m_normalPos(0.0f, 0.0f, 0.0f)
+	, m_normalLook(0.0f, 0.0f, 0.0f)
 {
 	//m_pLeftPlayer = new CLeftPlayer();
+	// 通常カメラの初期状態を保存
+	m_normalPos = m_pos;
+	m_normalLook = m_look;
 }
 
 MainCamera::~MainCamera()
@@ -190,6 +195,59 @@ bool MainCamera::IsHitStopping()
 {
 	const float hitStopTime = 0.2f;//フルーツの停止時間
 	return m_hitZoomTime >= 0.0f && m_hitZoomTime < hitStopTime;
+}
+
+void MainCamera::UpdateStartCamera(DirectX::XMFLOAT3 fruitPos)
+{
+	if (m_isStartCameraFinished)return;
+	
+	// 切り替え開始・終了の高さ
+	const float startY = 9.0f;
+	const float endY = 4.0f;
+
+	// 通常カメラの基準位置
+	DirectX::XMFLOAT3 normalPos = m_normalPos;
+	DirectX::XMFLOAT3 normalLook = m_normalLook;
+
+	// 現在のプレイヤー追従X座標を反映
+	normalPos.x = m_pos.x;
+	normalLook.x = m_look.x;
+
+	// フルーツ中心との差分
+	DirectX::XMFLOAT3 offset =
+	{
+		fruitPos.x - normalLook.x,
+		fruitPos.y - normalLook.y,
+		fruitPos.z - normalLook.z
+	};
+
+	// 進行割合
+	float t = (startY - fruitPos.y) / (startY - endY);
+
+	if (t < 0.0f)t = 0.0f;
+	if (t > 1.0f)t = 1.0f;
+
+	// SmoothStep
+	float smoothT = t * t * (3.0f - 2.0f * t);
+
+	// カメラ位置
+	m_pos.x = normalPos.x + offset.x * (1.0f - smoothT);
+	m_pos.y = normalPos.y + offset.y * (1.0f - smoothT);
+	m_pos.z = normalPos.z + offset.z * (1.0f - smoothT);
+
+	// 注視点
+	m_look.x = normalLook.x + offset.x * (1.0f - smoothT);
+	m_look.y = normalLook.y + offset.y * (1.0f - smoothT);
+	m_look.z = normalLook.z + offset.z * (1.0f - smoothT);
+
+	if (t >= 1.0f)
+	{
+		// 通常カメラへ完全に戻す
+		m_pos = normalPos;
+		m_look = normalLook;
+
+		m_isStartCameraFinished = true;
+	}
 }
 
 

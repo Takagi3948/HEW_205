@@ -20,7 +20,7 @@ namespace
 }
 
 CFruit::CFruit()
-	:m_pos(0.0f, 3.0f, 0.0f)
+	:m_pos(0.0f, 12.0f, 0.0f)
 	, m_vel(0.0f, 0.0f, 0.0f)
 	, m_rot(0.0f, 0.0f, 0.0f)
 	, m_isRotating(false)
@@ -36,6 +36,8 @@ CFruit::CFruit()
 	, b_CheckRespown(false)
 	, m_pSE{nullptr, nullptr, nullptr}
 	, m_pSEVoice(nullptr)
+	,m_isStandBounce(false)
+	,m_standBounceVelocity(0.0f,0.0f,0.0f)
 {
 	m_pModel = new Model();
 
@@ -151,6 +153,9 @@ void CFruit::Update()
 				{
 					m_vel.x = (reflectX / length) * BASE_BOUNCE_SPEED * bouncePower;
 					m_vel.y = (reflectY / length) * BASE_BOUNCE_SPEED * bouncePower;
+					// 台に反射した瞬間の速度を保存
+					m_standBounceVelocity = m_vel;
+					m_isStandBounce = true;
 				}
 
 				// 台へのめり込み防止
@@ -421,6 +426,16 @@ float CFruit::GetRadius()
 bool CFruit::CheckRespown()
 {
 	return b_CheckRespown;
+}
+
+bool CFruit::ConsumeStandBounce(DirectX::XMFLOAT3& velocity)
+{
+	if (!m_isStandBounce)return false;
+
+	velocity = m_standBounceVelocity;
+	m_isStandBounce = false;
+
+	return true;
 }
 
 // チェックポイントへ移動

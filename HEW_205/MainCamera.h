@@ -18,13 +18,14 @@ private:
 	float m_zoomDuration;//ズーム時間
 	float m_hitZoomTime;//ヒットストップ経過時間
 	float m_hitStartZ;//通常時のカメラZ座標
-	
+	bool m_isStartCameraFinished;// スタートカメラの切り替えが完了したか
 
 	DirectX::XMFLOAT3 m_startPos;// ズーム開始時のカメラ位置
 	DirectX::XMFLOAT3 m_startLook;// ズーム開始時の注視点
 	DirectX::XMFLOAT3 m_targetPos;// ズーム終了時のカメラ位置
 	DirectX::XMFLOAT3 m_targetLook;// フルーツの中心
-	
+	DirectX::XMFLOAT3 m_normalPos;// 通常カメラの基準位置
+	DirectX::XMFLOAT3 m_normalLook;	// 通常カメラの基準注視点
 public:
 	MainCamera();
 	~MainCamera();
@@ -47,4 +48,6 @@ public:
 	void StarHitZoom();
 	//フルーツのヒットストップ中か
 	bool IsHitStopping();
+	// スタート演出用カメラ
+	void UpdateStartCamera(DirectX::XMFLOAT3 fruitPos);
 };
