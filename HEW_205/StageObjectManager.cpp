@@ -38,7 +38,7 @@ CStageObjectManager::CStageObjectManager(int World, int Stage)
 
 		v_Tree.emplace_back(new CTree(
 			DisplayPos,0.0f,PosZ,
-			Size,Size,Size,AngleY
+			Size,Size,Size,AngleY,true     //FOG‚Ì‰e‹¿‚ğó‚¯‚é
 		));
 		//Ÿ‚É•\¦‚·‚éêŠ‚ğ•ÏX(‘½­ƒ‰ƒ“ƒ_ƒ€(-2.5`2.5‚¸‚ê‚é))
 		DisplayPos += OBJECT_INTERVAL + (rand() % 51 - 25) / 10.0f;

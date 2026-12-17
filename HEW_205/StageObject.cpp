@@ -2,13 +2,14 @@
 #include "Geometory.h"
 #include <DirectXMath.h>
 
-CStageObject::CStageObject(float posx, float posy, float posz, float sizex, float sizey, float sizez,float angleY)
+CStageObject::CStageObject(float posx, float posy, float posz, float sizex, float sizey, float sizez,float angleY, bool IsFOG)
     :m_pos{ posx,posy,posz }
     , m_AngleY(angleY)
     , m_scale{ sizex,sizey,sizez }
     , m_modelOffset{ 0.0f,0.0f,0.0f }
     , m_pModel(nullptr)
     , m_pCamera(nullptr)
+    , m_IsFOG(IsFOG)
 {
     m_pModel = new Model();
 }
@@ -61,7 +62,12 @@ void CStageObject::Draw()
 
         // モデルに使用する各種シェーダーを設定 
         m_pModel->SetVertexShader(ShaderList::GetVS(ShaderList::VS_WORLD));
-        m_pModel->SetPixelShader(ShaderList::GetPS(ShaderList::PS_LAMBERT));
+
+        //FOGの影響を受けるかどうか判定
+        if(m_IsFOG)
+            m_pModel->SetPixelShader(ShaderList::GetPS(ShaderList::PS_FOG));
+        else
+            m_pModel->SetPixelShader(ShaderList::GetPS(ShaderList::PS_LAMBERT));
 
         // メッシュ別にモデルを表示 
         for (int i = 0; i < m_pModel->GetMeshNum(); ++i) {
@@ -76,22 +82,14 @@ void CStageObject::Draw()
             //dokowoizireto
             
             // 環境光
-            material.ambient.x = 3.0f; // R
-            material.ambient.y = 3.0f; // G
-            material.ambient.z = 3.0f; // B
-
-            /*
-            // 拡散反射光
-            material.diffuse.x = 0.6f; // R
-            material.diffuse.y = 0.6f; // G
-            material.diffuse.z = 0.6f; // B
-
-            // 鏡面反射光
             
-            material.specular.x = 0.1f;
-            material.specular.y = 0.1f;
-            material.specular.z = 0.15f;
-            */
+            if (!m_IsFOG) {
+                material.ambient.x = 3.0f; // R
+                material.ambient.y = 3.0f; // G
+                material.ambient.z = 3.0f; // B
+
+            }
+            
 
             // シェーダーへマテリアルを設定 
             ShaderList::SetMaterial(material);

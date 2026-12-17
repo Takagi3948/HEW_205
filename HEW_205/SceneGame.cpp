@@ -256,6 +256,9 @@ void SceneGame::Draw()
 	Geometory::SetProjection(m_pCamera->GetProjectionMatrix());
 	ShaderList::SetView(m_pCamera->GetViewMatrix());
 	ShaderList::SetProjection(m_pCamera->GetProjectionMatrix());
+	ShaderList::SetCameraPos(m_pCamera->GetPos());
+	//フォグの設定
+	ShaderList::SetFog(DirectX::XMFLOAT4(0.25f, 0.50f, 0.80f, 1.0f), 2.0f, 40.0f);
 
 	m_pStageObjectManager->Draw();
 	m_pStageManager->Draw();
