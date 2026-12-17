@@ -529,9 +529,9 @@ bool SceneGame::UpdateDeathZoom()
 
 			const float offsetX = -3.0f;
 
-			m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX,pos[1] + 0.5f,pos[2]);
+			m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX, pos[1] + 0.5f, pos[2]);
 
-			m_pFruit->CheckpointRespawn(pos[0] + offsetX,pos[1] + 3.5f,pos[2]);
+			m_pFruit->CheckpointRespawn(pos[0] + offsetX, pos[1] + 3.5f, pos[2]);
 		}
 		else
 		{
@@ -542,7 +542,7 @@ bool SceneGame::UpdateDeathZoom()
 		// カメラを通常位置に戻す
 		m_pCamera->SetPos(m_pPlayerManager->GetPos());
 		return true;
-	
+
 	}
 	//カメラの更新
 	m_pCamera->Update();
