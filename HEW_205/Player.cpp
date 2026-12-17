@@ -30,6 +30,7 @@ CPlayer::CPlayer()
     , m_modelOffset{ 0.0f,0.0f,0.0f }
     , m_pBlueModel{ nullptr }
     , m_pRedModel{ nullptr }
+    , m_pSpeed(nullptr)
     //プレイヤー赤　：　-0.6f,-0.4f,0.5f
     //プレイヤー青　：　0.6f,-0.4f,-1.0f
 {
@@ -75,44 +76,20 @@ CPlayer::~CPlayer()
         }
     }
     m_pModel = nullptr;
+    m_pSpeed = nullptr;
 
 }
 
 void CPlayer::Update(int player, PLAYER_MOVE type)
 {
-    /*
-    // 移動速度
-    const float MOVE_SPEED = 0.05f;
-    const float JUMP_MOVE_SPEED = 0.02f;
-
-    // ジャンプ中かどうかで移動速度を変更
-    float moveSpeed = MOVE_SPEED;
-
-    if (!m_isGround)
-    {
-        moveSpeed = JUMP_MOVE_SPEED;
-    }
-
-    // 移動処理
-    if (IsKeyPress('A') && IsKeyPress(VK_LEFT))
-    {
-        m_pos[0] -= moveSpeed;
-    }
-
-    if (IsKeyPress('D') && IsKeyPress(VK_RIGHT))
-    {
-        m_pos[0] += moveSpeed;
-    }
-    */
-
     switch (player)
     {
     case 0: //青
-        m_pBlueModel[type]->Step(1.0f / 60.0f);
+        m_pBlueModel[type]->Step((1.0f / 60.0f) * m_pSpeed->GetSpeed());
         break;
 
     case 1: //赤
-        m_pRedModel[type]->Step(1.0f / 60.0f);
+        m_pRedModel[type]->Step((1.0f / 60.0f) * m_pSpeed->GetSpeed());
         break;
     }
     
@@ -146,18 +123,18 @@ void CPlayer::Update(int player, PLAYER_MOVE type)
 
 }
 
-void CPlayer::Draw(int player, PLAYER_MOVE type)
+void CPlayer::Draw(int player, PLAYER_MOVE type ,float angle)
 {
     switch (player)
     {
     case 0: //青
         m_pModel = m_pBlueModel[type];
-        m_modelOffset = { 0.6f,-0.4f,-1.0f };
+        m_modelOffset = { 0.0f,-0.4f,-0.25f };
         break;
 
     case 1: //赤
         m_pModel = m_pRedModel[type];
-        m_modelOffset = { -0.6f,-0.4f,0.5f };
+        m_modelOffset = { 0.0f,-0.4f,-0.25f };
         break;
     }
 
@@ -173,7 +150,7 @@ void CPlayer::Draw(int player, PLAYER_MOVE type)
         DirectX::XMMatrixRotationX(0);
 
     DirectX::XMMATRIX Ry =
-        DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(145.0f));
+        DirectX::XMMatrixRotationY(DirectX::XMConvertToRadians(angle));
 
     DirectX::XMMATRIX Rz =
         DirectX::XMMatrixRotationZ(0);

@@ -3,29 +3,45 @@
 #include "MainCamera.h"
 #include "ShaderList.h"
 
+// 死亡時に画面を黒くする時間
+const float DEATH_FADE_OUT_TIME = 1.0f;
+
+// 復帰後に画面を元に戻す時間
+const float DEATH_FADE_IN_TIME = 0.2f;
 
 SceneGame::SceneGame()
 	:m_pGoal(nullptr)
-	,m_pCamera(nullptr)
-	,m_pModel(nullptr)
-	,m_pPlayerManager(nullptr)
-	,m_pStand(nullptr)
-	,m_pFruit(nullptr)
-	,m_pStageManager(nullptr)
-	,m_pBreeze(nullptr)
-	,m_pCheckpoint(nullptr)
-	,m_pMinimap(nullptr)
-	,m_pBGM(nullptr)
-	,m_pBGMVoice(nullptr)
-	,m_isGameOver(false)
-	,m_pGameStartUI(nullptr)
+	, m_pCamera(nullptr)
+	, m_pModel(nullptr)
+	, m_pPlayerManager(nullptr)
+	, m_pStand(nullptr)
+	, m_pFruit(nullptr)
+	, m_pStageManager(nullptr)
+	, m_pBreeze(nullptr)
+	, m_pCheckpoint(nullptr)
+	, m_pMinimap(nullptr)
+	, m_pBackGround(nullptr)
+	, m_pStageObjectManager(nullptr)
+	, m_pSpeed(nullptr)
+	, m_pBGM(nullptr)
+	, m_pBGMVoice(nullptr)
+	, m_isGameOver(false)
+	, m_isDeathStopStarted(false)
+	, m_isRespawnFadeIn(false)
+	, m_pFade(nullptr)
+	, m_pGameStartUI(nullptr)
 {
 	InitSound();
 
-	m_pStageManager = new CStageManager(1, 1);
+	m_pFade = new DeathFade(); //死んだ時用フェード
+	
+	m_pFade->SetFade(1.0f, true);
 
-	m_pGoal = new Goal;
-	m_pGoal->SetPos(30.0f, 2.0f, 0.0f);
+	m_pSpeed = new Speed();
+
+	//ステージマネージャー（ここに面、ステージを入れる）
+	m_pStageManager = new CStageManager(2, 1);
+	m_pStageManager->SetSpeed(m_pSpeed);
 
 	//m_pCamera = new CameraDebug(); //継承されたDebugのクラスを入れる
 
@@ -34,28 +50,40 @@ SceneGame::SceneGame()
 	m_pModel = new Model();
 
 	m_pPlayerManager = new CPlayerManager();
+	m_pPlayerManager->SetSpeed(m_pSpeed);
 
 	m_pStand = new CStand();
 
-
+	m_pBackGround = new BackGround();
 
 	m_pFruit = new CFruit();
 	m_pFruit->SetCamera(m_pCamera);
-	//m_pFruit->SetGround(m_pGround);
 	m_pFruit->SetStand(m_pStand);
+	m_pFruit->SetSpeed(m_pSpeed);
 
 	m_pBreeze = new Breeze();
 	m_pBreeze->SetFruit(m_pFruit);
+
 	m_pCheckpoint = new Checkpoint();
-	m_pCheckpoint->SetPos(12.0f, 1.0f, 0.0f);
+	m_pCheckpoint->SetPos(m_pStageManager->GetCheckPointPos());
+	m_pCheckpoint->SetSpeed(m_pSpeed);
+	m_pCheckpoint->SetCamera(m_pCamera);
+
+	m_pGoal = new Goal;
+	m_pGoal->SetPos(m_pStageManager->GetGoalPos());
+	m_pGoal->SetCamera(m_pCamera);
+
+	//ステージオブジェクトマネージャー（ここに面、ステージを入れる）
+	m_pStageObjectManager = new CStageObjectManager(2, 1);
+	m_pStageObjectManager->SetCamera(m_pCamera);
 
 	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
 
 	m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
 	if (m_pBGM != nullptr)
 	{
-		m_pBGMVoice = PlaySound(m_pBGM);
-		m_pBGMVoice->SetVolume(0.05f);
+		//m_pBGMVoice = PlaySound(m_pBGM);
+		//m_pBGMVoice->SetVolume(0.05f);
 	}
 	m_pGameStartUI =new GameStartUI(m_pFruit,m_pPlayerManager,m_pCamera);
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
@@ -124,12 +152,36 @@ SceneGame::~SceneGame()
 		delete m_pBreeze;
 		m_pBreeze = nullptr;
 	}
+	if (m_pSpeed)
+	{
+		delete m_pSpeed;
+		m_pSpeed = nullptr;
+	}
+
+	if (m_pBackGround)
+	{
+		delete m_pBackGround;
+		m_pBackGround = nullptr;
+	}
+	if (m_pStageObjectManager)
+	{
+		delete m_pStageObjectManager;
+		m_pStageObjectManager = nullptr;
+	}
+	if (m_pFade)
+	{
+		delete m_pFade;
+		m_pFade = nullptr;
+	}
 
 	UninitSound();
 }
 
 void SceneGame::Update()
 {
+	// フェード更新
+	m_pFade->Update();
+
 	// ゲーム開始待機
 	if (m_pGameStartUI->IsWaiting())
 	{
@@ -140,15 +192,26 @@ void SceneGame::Update()
 		m_pCamera->UpdateStartCamera(m_pFruit->GetPos());
 		return;
 	}
-	if (UpdateDeathZoom())return;// 死亡ズーム中は通常更新を停止
+
+	m_pSpeed->Update();
+
+	//フェードイン中速度を0に固定
+	if (m_pFade->IsFadeIn() && !m_pFade->IsFinish())
+		m_pSpeed->AllStop();
+
+	//死亡ズーム中以外は果物のupdate
+	if(!UpdateDeathZoom())
+		m_pFruit->Update();
+
 	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
+
 	m_pStageManager->Update();
 
 	m_pGoal->Update(m_pFruit);
 
 	m_pPlayerManager->Update();
 	m_pPlayerManager->Reset();
-	
+
 	//プレイヤーと地面の当たり判定
 	//長すぎるので別の関数へ左遷
 	R_IsHitGround();
@@ -159,8 +222,7 @@ void SceneGame::Update()
 	// プレイヤーとチェックポイントの接触判定
 	m_pCheckpoint->CheckPlayerCollision(m_pPlayerManager->GetPos());
 	FruitIsHitGround();
-	// 死亡ズームが始まったら残りの更新を停止
-	if (m_pCamera->IsZooming())return;
+
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 	m_pCamera->Update();
 	m_pCamera->UpdateStartCamera(m_pFruit->GetPos());// スタート演出中のカメラ切り替え
@@ -170,12 +232,12 @@ void SceneGame::Update()
 
 	//一旦風を消す
 	//m_pBreeze->Update();
-	if (!m_pCamera->IsHitStopping())
-		m_pFruit->Update();
 	m_pGameStartUI->Update();// START画像の位置更新
 
 	m_pCheckpoint->Update();
 	m_pMinimap->Update();
+	m_pStageObjectManager->Update();
+
 
 	// START演出の更新
 	m_pGameStartUI->Update();
@@ -183,6 +245,10 @@ void SceneGame::Update()
 
 void SceneGame::Draw()
 {
+	//背景を表示するためだけの有効化
+	SetDepthTest(DEPTH_DISABLE);
+	m_pBackGround->Draw();
+
 	//深度テストの有効化
 	SetDepthTest(DEPTH_ENABLE);
 
@@ -191,12 +257,13 @@ void SceneGame::Draw()
 	ShaderList::SetView(m_pCamera->GetViewMatrix());
 	ShaderList::SetProjection(m_pCamera->GetProjectionMatrix());
 
+	m_pStageObjectManager->Draw();
 	m_pStageManager->Draw();
 	//Geometory::DrawBox();
 	m_pGoal->Draw();
 	m_pPlayerManager->Draw();
 	m_pStand->Draw();
-	
+
 	m_pFruit->Draw();
 	m_pCheckpoint->Draw();
 
@@ -206,13 +273,14 @@ void SceneGame::Draw()
 	m_pGameStartUI->Draw();// START演出
 	SetDepthTest(DEPTH_ENABLE);
 
+	// フェードは最後に描画する
+	m_pFade->Draw();
+	//SetDepthTest(DEPTH_ENABLE);
 }
 
 
 
-
-
-void SceneGame::ModelDraw(Model* model,float posX,float posY,float posZ, float sizeX,float sizeY,float sizeZ)
+void SceneGame::ModelDraw(Model* model, float posX, float posY, float posZ, float sizeX, float sizeY, float sizeZ)
 {
 	if (model)
 	{
@@ -438,6 +506,8 @@ void SceneGame::L_IsHitSideGround()
 	}
 }
 
+
+
 void SceneGame::FruitIsHitGround()
 {
 	// ゲームオーバー後は地面判定を行わない
@@ -496,8 +566,16 @@ void SceneGame::FruitIsHitEnemy()
 		//判定
 		if (result.isHit)
 		{
-			m_pFruit->OnEnemyCollision(result,enemyCollision);
-
+			if (m_pFruit->OnEnemyCollision(result, enemyCollision))
+			{
+				//５回当たって死んだ
+				// フルーツの現在位置
+				DirectX::XMFLOAT3 fruitPos = m_pFruit->GetPos();
+				// フルーツの半径
+				float fruitRadius = m_pFruit->GetRadius();
+				// 死亡ズーム開始
+				m_pCamera->StartZoom(fruitPos, fruitRadius);
+			}
 			//実際に反射した場合だけ演出
 			if (m_pFruit->ConsumeEnemyHit())
 			{
@@ -512,43 +590,110 @@ void SceneGame::FruitIsHitEnemy()
 bool SceneGame::UpdateDeathZoom()
 {
 	// ズームしていなければ通常更新
-	if (!m_pCamera->IsZooming())return false;
+	if (!m_pCamera->IsZooming())
+		return false;
 
-	// ズーム完了
-	if (m_pCamera->IsZoomFinished())
+	// ズームが完了していなければカメラを更新
+	if (!m_pCamera->IsZoomFinished())
 	{
-		// カメラを元に戻す
-		m_pCamera->ResetZoom();
-		// 必ずフルーツの死亡処理を実行
-		Collision::Result result = {};
-		m_pFruit->OnGroundCollision(result);
-		// チェックポイントが有効なら復帰
-		if (m_pCheckpoint->IsActive())
-		{
-			float* pos = m_pCheckpoint->GetCheckpoint();
-
-			const float offsetX = -3.0f;
-
-			m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX, pos[1] + 0.5f, pos[2]);
-
-			m_pFruit->CheckpointRespawn(pos[0] + offsetX, pos[1] + 3.5f, pos[2]);
-		}
-		else
-		{
-			// チェックポイントが無効ならゲームオーバー
-			m_isGameOver = true;
-		}
-
-		// カメラを通常位置に戻す
-		m_pCamera->SetPos(m_pPlayerManager->GetPos());
+		m_pCamera->Update();
 		return true;
-
 	}
-	//カメラの更新
-	m_pCamera->Update();
+
+	// ---------------------------------
+	// デスストップ開始
+	// ---------------------------------
+	if (!m_isDeathStopStarted)
+	{
+		Collision::Result result = {};
+
+		// 果物の死亡処理
+		m_pFruit->OnGroundCollision(result);
+
+		// 死亡時のフェードアウト開始
+		m_pFade->SetFade(DEATH_FADE_OUT_TIME, false);
+		m_pFade->Start(false);
+
+		m_isDeathStopStarted = true;
+	}
+
+	// ---------------------------------
+	// デスストップ中・フェードアウト中
+	// ---------------------------------
+	if (!m_isRespawnFadeIn)
+	{
+		// デスストップが終わっていない
+		// または画面がまだ黒くなっていない
+		if (m_pSpeed->IsDeathStop() || !m_pFade->IsFinish())
+		{
+			return true;
+		}
+
+		// ---------------------------------
+		// チェックポイントに復帰
+		// ---------------------------------
+
+		// カメラのズームを解除
+		m_pCamera->ResetZoom();
+
+		// チェックポイントに戻す
+		ReturnPoint();
+
+		// カメラ位置を戻す
+		m_pCamera->SetPos(m_pPlayerManager->GetPos());
+
+		// フェードイン開始
+		m_pFade->SetFade(DEATH_FADE_IN_TIME, true);
+		m_pFade->Start(true);
+
+		m_isRespawnFadeIn = true;
+
+		return true;
+	}
+
+	// ---------------------------------
+	// 復帰後のフェードイン
+	// ---------------------------------
+	if (!m_pFade->IsFinish())
+	{
+		return true;
+	}
+
+	// フェードイン終了
+	m_isDeathStopStarted = false;
+	m_isRespawnFadeIn = false;
 
 	return true;
+}
 
+void SceneGame::ReturnPoint()
+{
+
+		// チェックポイントが有効なら復帰
+	if (m_pCheckpoint->IsActive())
+	{
+		float* pos = m_pCheckpoint->GetCheckpoint();
+
+		const float offsetX = -3.0f;
+
+		m_pPlayerManager->CheckpointRespawn(pos[0] + offsetX, pos[1] - 0.5f, pos[2]);
+
+		m_pFruit->CheckpointRespawn(pos[0] + offsetX, pos[1] + 3.5f, pos[2]);
+	}
+	else
+	{
+		// チェックポイントが無効ならゲームオーバー
+		//初期位置に戻る
+		m_pPlayerManager->CheckpointRespawn(0.0f, 0.65f, 0.0f);
+		m_pFruit->CheckpointRespawn(0.0f, 6.0f, 0.0f);
+
+		//m_isGameOver = true;
+	}
 
 }
+
+
+
+
+
 

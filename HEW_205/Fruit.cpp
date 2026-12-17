@@ -15,12 +15,13 @@ namespace
 	const float RESTITUTION = 1.0f; // 反発係数（1.0 = エネルギー損失なし）
 	const float BASE_BOUNCE_SPEED = 0.1f;  //基準となる強さ
 	const float CENTER_BOUNCE = 1.0f; // 中央の強さ
-	const float EDGE_BOUNCE = 0.35f; // 端の強さ
+	const float EDGE_BOUNCE = 0.5f; // 端の強さ
+	const float HIT_TIME = 10.0f;	//ヒットストップ中の時間停止
 
 }
 
 CFruit::CFruit()
-	:m_pos(0.0f, 12.0f, 0.0f)
+	:m_pos(0.0f, 10.0f, 0.0f)
 	, m_vel(0.0f, 0.0f, 0.0f)
 	, m_rot(0.0f, 0.0f, 0.0f)
 	, m_isRotating(false)
@@ -34,14 +35,17 @@ CFruit::CFruit()
 	, m_isEnemyHit(false)
 	, m_hitCount(5)
 	, b_CheckRespown(false)
-	, m_pSE{nullptr, nullptr, nullptr}
+	, m_pSE{ nullptr, nullptr, nullptr }
 	, m_pSEVoice(nullptr)
+	, m_pSpeed(nullptr)
+	, m_HitTime(HIT_TIME)
+	, m_HitPos(0.0f, 0.0f, 0.0f)
 	,m_isStandBounce(false)
 	,m_standBounceVelocity(0.0f,0.0f,0.0f)
 {
 	m_pModel = new Model();
 
-	if (!m_pModel->Load("Assets/Model/apple/apple.obj", 0.2f))
+	if (!m_pModel->Load("Assets/Model/kazitu/kazitu.fbx", 0.023f))
 	{
 		MessageBox(NULL, "モデル読み込み失敗", "Load Error", MB_OK);
 	}
@@ -65,6 +69,7 @@ CFruit::~CFruit()
 
 	m_pCamera = nullptr;
 	m_pGround = nullptr;
+	m_pSpeed = nullptr;
 
 	if (m_pModel)
 	{
@@ -77,76 +82,90 @@ void CFruit::Update()
 {
 	if (m_pos.y <= OUT_Y) return;//画面外に落ちた物は何もしない
 
-	//動かす前に判定球の中心
-	DirectX::XMFLOAT3 prev = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z};
-
-	//重力→速度→位置
-	m_vel.y -= Fruit_GRAVITY;
-	m_pos.x += m_vel.x;
-	m_pos.y += m_vel.y;
-
-	DirectX::XMFLOAT3 cur = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
-
-	//台との判定
-	if (m_pStand)
+	//ヒットストップ中なら振動する処理
+	if (m_pSpeed->IsHitStop())
 	{
-		DirectX::XMFLOAT3 hitPos, n;
-		/*
-		if (m_pStand->SweptHit(prev, cur, HIT_RADIUS, hitPos, n))
-		{
-			//平面の上に置きなおして、入射角に関係なく台のY軸方向へ固定速度で飛ばす
-			m_pos.x = hitPos.x + n.x * PUSH_OUT;
-			m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
-			m_vel.x = n.x * BOUNCE_SPEED;
-			m_vel.y = n.y * BOUNCE_SPEED;
-		}
-		*/
-		// 台との判定
+		if (m_HitTime > 0.0f)
+			m_HitTime--;
+
+		// 経過フレーム数
+		float elapsed = HIT_TIME - m_HitTime - 5.0f;
+
+		// 振幅：最初は最大の0.1、徐々に小さくする
+		float length = 0.1f * (1.0f - elapsed / 10.0f);
+
+		// 振動速度
+		float angle = elapsed * 2.5f + 10.0f;
+
+		m_HitPos = {
+			sinf(angle) * length,
+			cosf(angle) * length,
+			0.0f
+		};
+	}
+	else	//そうでないなら普通の処理
+	{
+
+		//動かす前に判定球の中心
+		DirectX::XMFLOAT3 prev = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
+
+		//重力→速度→位置
+		m_vel.y -= Fruit_GRAVITY;
+		m_pos.x += m_vel.x * m_pSpeed->GetSpeed();
+		m_pos.y += m_vel.y * m_pSpeed->GetSpeed();
+
+		DirectX::XMFLOAT3 cur = { m_pos.x, m_pos.y + HIT_OFFSET_Y, m_pos.z };
+
+		//台との判定
 		if (m_pStand)
 		{
 			DirectX::XMFLOAT3 hitPos, n;
-
-			if (m_pStand->SweptHit(prev, cur, HIT_RADIUS, hitPos, n))
+			// 台との判定
+			if (m_pStand)
 			{
-				// 初めて台に当たったら回転開始
-				m_isRotating = true;
+				DirectX::XMFLOAT3 hitPos, n;
 
-				// 衝突直前の速度
-				DirectX::XMFLOAT3 inVel = m_vel;
-
-				// 入射角を考慮した反射
-				float dot = inVel.x * n.x + inVel.y * n.y;
-
-				m_vel.x = inVel.x - 2.0f * dot * n.x;
-				m_vel.y = inVel.y - 2.0f * dot * n.y;
-
-				float reflectX = inVel.x - 2.0f * dot * n.x;
-				float reflectY = inVel.y - 2.0f * dot * n.y;
-
-				// 反射方向の長さ
-				float length = sqrtf(reflectX * reflectX + reflectY * reflectY);
-
-
-				// ---------------------------------
-				// 当たった位置による反発力の調整
-				// ---------------------------------
-
-				// Standの中心位置と半分の幅を取得
-				float centerX = m_pStand->GetPos().x;
-				float halfWidth = m_pStand->GetSize().x * 0.5f;
-
-				// 中央からの距離を0～1に正規化
-				float t = fabsf(hitPos.x - centerX) / halfWidth;
-
-				// 範囲外にならないように制限
-				if (t > 1.0f)
+				if (m_pStand->SweptHit(prev, cur, HIT_RADIUS, hitPos, n))
 				{
-					t = 1.0f;
-				}
+					// 初めて台に当たったら回転開始
+					m_isRotating = true;
 
-				// 中央1.5倍、端0.3倍
-				float bouncePower = CENTER_BOUNCE
-					+ (EDGE_BOUNCE - CENTER_BOUNCE) * t;
+					// 衝突直前の速度
+					DirectX::XMFLOAT3 inVel = m_vel;
+
+					// 入射角を考慮した反射
+					float dot = inVel.x * n.x + inVel.y * n.y;
+
+					m_vel.x = inVel.x - 2.0f * dot * n.x;
+					m_vel.y = inVel.y - 2.0f * dot * n.y;
+
+					float reflectX = inVel.x - 2.0f * dot * n.x;
+					float reflectY = inVel.y - 2.0f * dot * n.y;
+
+					// 反射方向の長さ
+					float length = sqrtf(reflectX * reflectX + reflectY * reflectY);
+
+
+					// ---------------------------------
+					// 当たった位置による反発力の調整
+					// ---------------------------------
+
+					// Standの中心位置と半分の幅を取得
+					float centerX = m_pStand->GetPos().x;
+					float halfWidth = m_pStand->GetSize().x * 0.5f;
+
+					// 中央からの距離を0～1に正規化
+					float t = fabsf(hitPos.x - centerX) / halfWidth;
+
+					// 範囲外にならないように制限
+					if (t > 1.0f)
+					{
+						t = 1.0f;
+					}
+
+					// 中央1.5倍、端0.3倍
+					float bouncePower = CENTER_BOUNCE
+						+ (EDGE_BOUNCE - CENTER_BOUNCE) * t;
 
 				// ずっと加算されないように
 				if (length > 0.0001f)
@@ -158,52 +177,57 @@ void CFruit::Update()
 					m_isStandBounce = true;
 				}
 
-				// 台へのめり込み防止
-				m_pos.x = hitPos.x + n.x * PUSH_OUT;
-				m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
+					// 台へのめり込み防止
+					m_pos.x = hitPos.x + n.x * PUSH_OUT;
+					m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
 
-				m_pSEVoice = PlaySound(m_pSE[0]);
-				m_pSEVoice->SetVolume(1.0f);
+					m_pSEVoice = PlaySound(m_pSE[0]);
+					m_pSEVoice->SetVolume(1.0f);
+				}
+			}
+		}
+
+		//当たり判定の計算
+		m_EnemyCollision.sphere.center = m_pos;
+		m_EnemyCollision.sphere.radius = radius;
+
+		m_GroundCollision.line.start = {
+			m_pos.x,
+			m_pos.y,
+			m_pos.z
+		};
+
+		m_GroundCollision.line.end = {
+			m_pos.x,
+			m_pos.y - 0.25f,
+			m_pos.z
+		};
+
+		// 回転開始後はずっと回転
+		if (m_isRotating)
+		{
+			m_rot.x += 0.04;
+			m_rot.y += 0.04;
+			m_rot.z -= 0.07;
+
+			if (m_rot.y >= DirectX::XM_2PI)
+			{
+				m_rot.y -= DirectX::XM_2PI;
 			}
 		}
 	}
-
-	//当たり判定の計算
-	m_EnemyCollision.sphere.center = m_pos;
-	m_EnemyCollision.sphere.radius = radius;
-
-	m_GroundCollision.line.start = {
-		m_pos.x,
-		m_pos.y,
-		m_pos.z
-	};
-
-	m_GroundCollision.line.end = {
-		m_pos.x,
-		m_pos.y - 0.25f,
-		m_pos.z
-	};
-
-	// 回転開始後はずっと回転
-	if (m_isRotating)
-	{
-		m_rot.x += 0.04;
-		m_rot.y += 0.04;
-		m_rot.z -= 0.07;
-
-		if (m_rot.y >= DirectX::XM_2PI)
-		{
-			m_rot.y -= DirectX::XM_2PI;
-		}
-	}
-
 }
 
 void CFruit::Draw()
 {
 
 	//変換行列の計算
-	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(m_pos.x, m_pos.y, m_pos.z);
+	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(
+		m_pos.x + m_HitPos.x, 
+		m_pos.y + m_HitPos.y,
+		m_pos.z + m_HitPos.z
+	);
+
 	DirectX::XMMATRIX Rx = DirectX::XMMatrixRotationX(m_rot.x);
 	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(m_rot.y);
 	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(m_rot.z);
@@ -222,7 +246,7 @@ void CFruit::Draw()
 
 	//モデル
 
-		//シェーダーに必要なデータを設定
+	//シェーダーに必要なデータを設定
 	ShaderList::SetWorld(fMat);
 
 	// モデルに使用する各種シェーダーを設定
@@ -242,44 +266,44 @@ void CFruit::Draw()
 		{
 		case 5:
 			// 通常色
+			material.ambient.x = 2.0f;
+			material.ambient.y = 2.0f;
+			material.ambient.z = 2.0f;
+			break;
+
+		case 4:
+			// ちょいくすんだ色
+			material.ambient.x = 1.0f;
+			material.ambient.y = 1.0f;
+			material.ambient.z = 1.0f;
+			break;
+
+		case 3:
+			// ちょい暗め
+			material.ambient.x = 0.5f;
+			material.ambient.y = 0.5f;
+			material.ambient.z = 0.5f;
+			break;
+
+		case 2:
+			// 暗め
 			material.ambient.x = -0.5f;
 			material.ambient.y = -0.5f;
 			material.ambient.z = -0.5f;
 			break;
 
-		case 4:
-			// 黄色
-			material.ambient.x = 1.0f;
-			material.ambient.y = 1.0f;
-			material.ambient.z = 0.0f;
-			break;
-
-		case 3:
-			// 緑色
-			material.ambient.x = 0.0f;
-			material.ambient.y = 1.0f;
-			material.ambient.z = 0.0f;
-			break;
-
-		case 2:
-			// 青色
-			material.ambient.x = 0.0f;
-			material.ambient.y = 0.0f;
-			material.ambient.z = 1.0f;
-			break;
-
 		case 1:
-			// 赤色
-			material.ambient.x = 1.0f;
-			material.ambient.y = 0.0f;
-			material.ambient.z = 0.0f;
+			// 結構暗め
+			material.ambient.x = -1.5f;
+			material.ambient.y = -1.5f;
+			material.ambient.z = -1.5f;
 			break;
 
 		case 0:
 			// ゲームオーバー
-			material.ambient.x = 0.0f;
-			material.ambient.y = 0.0f;
-			material.ambient.z = 0.0f;
+			material.ambient.x = -2.0f;
+			material.ambient.y = -2.0f;
+			material.ambient.z = -2.0f;
 			break;
 		}
 		// シェーダーへマテリアルを設定
@@ -292,7 +316,7 @@ void CFruit::Draw()
 
 }
 
-void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyBox)
+bool CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyBox)
 {
 	//入射角も含めた反射
 	// EnemyのBOXの範囲を取得
@@ -362,7 +386,7 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	float dot = inVel.x * nx + inVel.y * ny;
 
 	// Enemyから離れる方向なら反射しない
-	if (dot >= 0.0f) return;
+	if (dot >= 0.0f) return false;
 
 	m_vel.x = inVel.x - 2.0f * dot * nx;
 	m_vel.y = inVel.y - 2.0f * dot * ny;
@@ -374,7 +398,7 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	// 障害物に衝突したことを記録
 	m_isEnemyHit = true;
 	// Enemyから離れる方向なら反射しない
-	if (dot >= 0.0f) return;
+	if (dot >= 0.0f) return false;
 	// 障害物に当たった回数を減らす
 	if (m_hitCount > 0)
 	{
@@ -386,13 +410,26 @@ void CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	{
 		m_hitCount = 0;
 
-		MessageBox(NULL, "ゲームオーバー！", "GAME OVER", MB_OK);
+		m_HitTime = HIT_TIME;
+		m_HitPos = { 0.0f, 0.0f, 0.0f };
+		//デスストップの開始
+		m_pSpeed->StartDeathStop(0.2f, 60.0f);
 
-		m_pos.x = -100.0f;
-		return;
+		//死んだらtrue
+		return true;
 	}
 	m_pSEVoice = PlaySound(m_pSE[1]);
 	m_pSEVoice->SetVolume(1.0f);
+
+
+	m_HitTime = HIT_TIME;
+	m_HitPos = { 0.0f, 0.0f, 0.0f };
+
+	//ヒットストップの発生
+	m_pSpeed->StartHitStop(0.1f);
+
+	//死んでないならfalse
+	return false;
 
 }
 
@@ -400,9 +437,9 @@ void CFruit::OnGroundCollision(Collision::Result collision)
 {
 	m_pSEVoice = PlaySound(m_pSE[2]);
 	m_pSEVoice->SetVolume(1.0f);
+	//デスストップの開始
+	m_pSpeed->StartDeathStop(0.2f, 60.0f);
 
-	m_pos.x = -100.0f;
-	MessageBox(NULL, "死！！！", "死！！！", MB_OK);
 	b_CheckRespown = true;
 }
 
@@ -428,6 +465,15 @@ bool CFruit::CheckRespown()
 	return b_CheckRespown;
 }
 
+//死亡を返す
+bool CFruit::IsGameOver()
+{
+	if (m_hitCount == 0)
+		return true;
+	else
+		return false;
+}
+
 bool CFruit::ConsumeStandBounce(DirectX::XMFLOAT3& velocity)
 {
 	if (!m_isStandBounce)return false;
@@ -445,6 +491,8 @@ void CFruit::CheckpointRespawn(float x, float y, float z)
 	m_pos = { x, y, z };
 	// 速度リセット
 	m_vel = { 0.0f, 0.0f, 0.0f };
+	//ヒットカウントリセット
+	m_hitCount = 5;
 	// 敵との当たり判定
 	m_EnemyCollision.sphere.center = m_pos;
 	// 地面との当たり判定

@@ -143,18 +143,24 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BackGround.cpp" />
     <ClCompile Include="Beetle.cpp" />
     <ClCompile Include="Breeze.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="CameraDebug.cpp" />
     <ClCompile Include="Checkpoint.cpp" />
+    <ClCompile Include="Cloud.cpp" />
     <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="DeathFade.cpp" />
     <ClCompile Include="DirectX.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Fade.cpp" />
+    <ClCompile Include="Flower.cpp" />
     <ClCompile Include="Fruit.cpp" />
     <ClCompile Include="GameStartUI.cpp" />
     <ClCompile Include="Geometory.cpp" />
     <ClCompile Include="Goal.cpp" />
+    <ClCompile Include="Grass.cpp" />
     <ClCompile Include="Ground.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Main.cpp" />
@@ -179,28 +185,38 @@
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderList.cpp" />
     <ClCompile Include="Sound.cpp" />
+    <ClCompile Include="Speed.cpp" />
     <ClCompile Include="Sprite.cpp" />
+    <ClCompile Include="StageObject.cpp" />
+    <ClCompile Include="StageObjectManager.cpp" />
     <ClCompile Include="StageManager.cpp" />
     <ClCompile Include="Stand.cpp" />
     <ClCompile Include="Startup.cpp" />
     <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="Tree.cpp" />
     <ClCompile Include="_geometory.cpp" />
     <ClCompile Include="_model.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BackGround.h" />
     <ClInclude Include="Beetle.h" />
     <ClInclude Include="Breeze.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="CameraDebug.h" />
     <ClInclude Include="Checkpoint.h" />
+    <ClInclude Include="Cloud.h" />
     <ClInclude Include="Collision.h" />
+    <ClInclude Include="DeathFade.h" />
     <ClInclude Include="Defines.h" />
     <ClInclude Include="DirectX.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Fade.h" />
+    <ClInclude Include="Flower.h" />
     <ClInclude Include="Fruit.h" />
     <ClInclude Include="GameStartUI.h" />
     <ClInclude Include="Geometory.h" />
     <ClInclude Include="Goal.h" />
+    <ClInclude Include="Grass.h" />
     <ClInclude Include="Ground.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="Main.h" />
@@ -221,10 +237,14 @@
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderList.h" />
     <ClInclude Include="Sound.h" />
+    <ClInclude Include="Speed.h" />
     <ClInclude Include="Sprite.h" />
+    <ClInclude Include="StageObjectManager.h" />
     <ClInclude Include="StageManager.h" />
+    <ClInclude Include="StageObject.h" />
     <ClInclude Include="Stand.h" />
     <ClInclude Include="Texture.h" />
+    <ClInclude Include="Tree.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

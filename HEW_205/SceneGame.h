@@ -17,8 +17,13 @@
 #include"Checkpoint.h"
 #include "SceneManager.h"
 #include"Minimap.h"
+#include "BackGround.h"
 #include "Sound.h"
 #include"MainCamera.h"
+#include "StageObjectManager.h"
+#include "Speed.h"
+#include "Fade.h"
+#include "DeathFade.h"
 #include "GameStartUI.h"
 
 class SceneGame : public Scene
@@ -37,6 +42,9 @@ public:
 	void FruitIsHitEnemy();
 	bool UpdateDeathZoom();// 死亡時のズーム処理
 	
+	//チェックポイント（もしくは初期位置）に戻す
+	void ReturnPoint();
+
 private:
 	Goal* m_pGoal; //ゴールオブジェクト
 	MainCamera* m_pCamera; //継承元のカメラクラスのみ
@@ -48,6 +56,13 @@ private:
 	Breeze* m_pBreeze;
 	Checkpoint* m_pCheckpoint;
 	Minimap* m_pMinimap;
+	BackGround* m_pBackGround;
+	CStageObjectManager* m_pStageObjectManager;
+	Speed* m_pSpeed;
+	bool m_isDeathStopStarted; //デスストップ中の処理の停止フラグ
+	bool m_isRespawnFadeIn;  //復帰後のフェードイン中かチェック
+	Fade* m_pFade;
+
 	XAUDIO2_BUFFER* m_pBGM;	
 	IXAudio2SourceVoice* m_pBGMVoice;
 	bool m_isGameOver; // ゲームオーバー状態

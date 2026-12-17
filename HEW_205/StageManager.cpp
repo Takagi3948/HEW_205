@@ -4,7 +4,10 @@ CStageManager::CStageManager(int World, int Stage)
 	: StageInfo()
 	, v_Ground()
 	, v_Enemy()
+	, CheckPos{ 0.0f,0.0f,0.0f }
+	, GoalPos{0.0f,0.0f,0.0f}
 {
+
 	//CSVファイルの読み込み
 	ifstream file("Stage/Stage.csv"); //開きたいファイル
 
@@ -74,8 +77,8 @@ CStageManager::CStageManager(int World, int Stage)
 			}
 
 
-			//足場か障害物かの仕分け
-			switch (StageInfo.Class)
+			//タイプ別仕分け
+			switch (StageInfo.type)
 			{
 			case 0: //足場
 
@@ -86,12 +89,21 @@ CStageManager::CStageManager(int World, int Stage)
 					StageInfo.Angle, StageInfo.type));
 				break;
 
-			case 1://障害物
+			case 1: //チェックポイント
+				CheckPos = { StageInfo.Pos[0], StageInfo.Pos[1], StageInfo.Pos[2] };
+
+				break;
+
+			case 2: //ゴール
+				GoalPos = { StageInfo.Pos[0], StageInfo.Pos[1], StageInfo.Pos[2] };
+				break;
+
+			case 3: //カブトムシ
 				// 対応するステージのコンテナにEnemyを生成
-				v_Enemy.emplace_back(new CEnemy(
+				v_Enemy.emplace_back(new CBeetle(
 					StageInfo.Pos[0], StageInfo.Pos[1], StageInfo.Pos[2],
-					StageInfo.Size[0], StageInfo.Size[1], StageInfo.Size[2],
-					StageInfo.type));
+					StageInfo.Size[0], StageInfo.Size[1], StageInfo.Size[2]
+				));
 				break;
 
 			}
@@ -121,6 +133,7 @@ CStageManager::~CStageManager()
 		delete enemy;
 		enemy = nullptr;
 	}
+	
 }
 
 void CStageManager::Update()
@@ -135,6 +148,7 @@ void CStageManager::Update()
 	{
 		enemy->Update();
 	}
+
 }
 
 void CStageManager::Draw()
@@ -161,6 +175,14 @@ void CStageManager::SetCamera(Camera* camera)
 	for (CEnemy* enemy : v_Enemy)
 	{
 		enemy->SetCamera(camera);
+	}
+}
+
+void CStageManager::SetSpeed(Speed* pSpeed)
+{
+	for (CEnemy* enemy : v_Enemy)
+	{
+		enemy->SetSpeed(pSpeed);
 	}
 }
 
@@ -241,10 +263,20 @@ int CStageManager::GetEnemyCount()
 //敵の当たり判定の取得
 Collision::Info CStageManager::GetEnemyCollision(int num)
 {
-	if (num < 0 || num >= v_Ground.size())
+	if (num < 0 || num >= v_Enemy.size())
 	{
 		return Collision::Info();
 	}
 
 	return v_Enemy[num]->GetCollision();
+}
+
+DirectX::XMFLOAT3 CStageManager::GetCheckPointPos()
+{
+	return CheckPos;
+}
+
+DirectX::XMFLOAT3 CStageManager::GetGoalPos()
+{
+	return GoalPos;
 }

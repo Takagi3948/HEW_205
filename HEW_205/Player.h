@@ -6,6 +6,7 @@
 #include "Model.h"
 #include "Sprite.h"
 #include "ShaderList.h"
+#include "Speed.h"
 
 enum PLAYER_MOVE
 {
@@ -29,6 +30,7 @@ private:
 	DirectX::XMFLOAT3 m_modelOffset;	// モデルの位置補正
 	Model* m_pRedModel[PLAYER_MAX];	//赤プレイヤーモデル
 	Model* m_pBlueModel[PLAYER_MAX];//青プレイヤーモデル
+	Speed* m_pSpeed;
 
 public:
 	CPlayer();
@@ -46,7 +48,7 @@ public:
 	void Update(int player, PLAYER_MOVE type);
 
 	//描画処理
-	void Draw(int player , PLAYER_MOVE type);
+	void Draw(int player , PLAYER_MOVE type, float angle);
 
 	//座標の設定
 	void SetPos(float x, float y, float z);
@@ -54,6 +56,9 @@ public:
 
 	void SetLineStart(DirectX::XMFLOAT3 Pos);
 
-
+	void SetSpeed(Speed* pSpeed)
+	{
+		m_pSpeed = pSpeed;
+	}
 
 };

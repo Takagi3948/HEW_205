@@ -6,25 +6,27 @@
 #include "Input.h"
 
 CPlayerManager::CPlayerManager()
-	:m_pLeftPlayer(new CPlayer())
-	, m_pRightPlayer(new CPlayer())
-	, Position{ 0.0f,0.0f,0.0f,0.0f }
-	, R_Pos{ 1.0f,0.5f,0.0f }
-	, L_Pos{ -1.0f,0.5f,0.0f }
-	, rightVelocityY(0.0f)
-	, leftVelocityY(0.0f)
-	, rightJump(false)
-	, leftJump(false)
-	, L_isGround(false)
-	, R_isGround(false)
-	, R_IsSideGround(false)
-	, L_IsSideGround(false)
-	, RedType(PLAYER_IDLE)
-	, BlueType(PLAYER_IDLE)
+    :m_pLeftPlayer(new CPlayer())
+    , m_pRightPlayer(new CPlayer())
+    , Position{ 0.0f,0.0f,0.0f,0.0f }
+    , R_Pos{ 1.0f,0.6f,0.0f }
+    , L_Pos{ -1.0f,0.6f,0.0f }
+    , rightVelocityY(0.0f)
+    , leftVelocityY(0.0f)
+    , rightJump(false)
+    , leftJump(false)
+    , L_isGround(false)
+    , R_isGround(false)
+    , R_IsSideGround(false)
+    , L_IsSideGround(false)
+    , RedType(PLAYER_IDLE)
+    , BlueType(PLAYER_IDLE)
+    , Player_AngleFlag(false)       //AngleFlag…false 右向き　true 左向き
+    , Player_Angle{ 145.0f,-145.0f }//           0 = 145.0f    1 = -145.0f 
     , m_pSE{ nullptr, nullptr }
     , m_pSEVoice{ nullptr, nullptr }
     , m_isMoving(false)
-
+    , m_pSpeed(nullptr)
 {
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, L_Pos.z);
     m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, R_Pos.z);
@@ -58,7 +60,7 @@ CPlayerManager::~CPlayerManager()
 		m_pRightPlayer = nullptr;
 	}
 
-
+    m_pSpeed = nullptr;
 }
 
 void CPlayerManager::Update()
@@ -67,7 +69,7 @@ void CPlayerManager::Update()
 
     // 移動速度
     const float MOVE_SPEED = 0.03f;
-    const float JUMP_MOVE_SPEED = MOVE_SPEED * 0.5f;
+    const float JUMP_MOVE_SPEED = MOVE_SPEED * 0.7f;
 
     // 重力
     const float PLAYERGRAVITY = 0.012f;
@@ -91,16 +93,18 @@ void CPlayerManager::Update()
     // 左移動
     if (IsKeyPress('A') && !L_IsSideGround)
     {
-        L_Pos.x -= leftMoveSpeed;
-        R_Pos.x -= rightMoveSpeed;
+        L_Pos.x -= leftMoveSpeed * m_pSpeed->GetSpeed();
+        R_Pos.x -= rightMoveSpeed * m_pSpeed->GetSpeed();
 
         m_isMoving = true;
+        Player_AngleFlag = true;//プレイヤーを左向きに
     }
 
     if (IsKeyPress(VK_LEFT) && !L_IsSideGround)
     {
-        L_Pos.x -= leftMoveSpeed;
-        R_Pos.x -= rightMoveSpeed;
+        L_Pos.x -= leftMoveSpeed * m_pSpeed->GetSpeed();
+        R_Pos.x -= rightMoveSpeed * m_pSpeed->GetSpeed();
+        Player_AngleFlag = true;//プレイヤーを左向きに
 
         m_isMoving = true;
     }
@@ -108,16 +112,18 @@ void CPlayerManager::Update()
     // 右移動
     if (IsKeyPress('D') && !R_IsSideGround)
     {
-        L_Pos.x += leftMoveSpeed;
-        R_Pos.x += rightMoveSpeed;
+        L_Pos.x += leftMoveSpeed * m_pSpeed->GetSpeed();
+        R_Pos.x += rightMoveSpeed * m_pSpeed->GetSpeed();
 
         m_isMoving = true;
+        Player_AngleFlag = false; //プレイヤーを右向きに
     }
 
     if (IsKeyPress(VK_RIGHT) && !R_IsSideGround)
     {
-        L_Pos.x += leftMoveSpeed;
-        R_Pos.x += rightMoveSpeed;
+        L_Pos.x += leftMoveSpeed * m_pSpeed->GetSpeed();
+        R_Pos.x += rightMoveSpeed * m_pSpeed->GetSpeed();
+        Player_AngleFlag = false; //プレイヤーを右向きに
 
         m_isMoving = true;
     }
@@ -130,7 +136,7 @@ void CPlayerManager::Update()
 
             if (m_pSEVoice[0] != nullptr)
             {
-                m_pSEVoice[0]->SetVolume(1.0f);
+                m_pSEVoice[0]->SetVolume(0.125f);
             }
         }
     }
@@ -153,7 +159,7 @@ void CPlayerManager::Update()
         L_isGround = false;
 
         m_pSEVoice[1] = PlaySound(m_pSE[1]);
-        m_pSEVoice[1]->SetVolume(1.0f);
+        m_pSEVoice[1]->SetVolume(0.5f);
     }
 
     // 右プレイヤージャンプ
@@ -164,34 +170,34 @@ void CPlayerManager::Update()
         R_isGround = false;
 
         m_pSEVoice[1] = PlaySound(m_pSE[1]);
-        m_pSEVoice[1]->SetVolume(1.0f);
+        m_pSEVoice[1]->SetVolume(0.5f);
     }
 
     // 地面にいないかつジャンプしていなければ重力処理
     if (!L_isGround && !leftJump)
     {
-        L_Pos.y -= leftVelocityY;
-        leftVelocityY += PLAYERGRAVITY;
+        L_Pos.y -= leftVelocityY * m_pSpeed->GetSpeed();
+        leftVelocityY += PLAYERGRAVITY * m_pSpeed->GetSpeed();
     }
 
     if (!R_isGround && !rightJump)
     {
-        R_Pos.y -= rightVelocityY;
-        rightVelocityY += PLAYERGRAVITY;
+        R_Pos.y -= rightVelocityY * m_pSpeed->GetSpeed();
+        rightVelocityY += PLAYERGRAVITY * m_pSpeed->GetSpeed();
     }
 
     // 左ジャンプ更新
     if (leftJump)
     {
-        L_Pos.y += leftVelocityY;
-        leftVelocityY -= JUMPGRAVITY;
+        L_Pos.y += leftVelocityY * m_pSpeed->GetSpeed();
+        leftVelocityY -= JUMPGRAVITY * m_pSpeed->GetSpeed();
     }
 
 	// 右ジャンプ更新
 	if (rightJump)
 	{
-		R_Pos.y += rightVelocityY;
-		rightVelocityY -= JUMPGRAVITY;
+		R_Pos.y += rightVelocityY * m_pSpeed->GetSpeed();
+		rightVelocityY -= JUMPGRAVITY * m_pSpeed->GetSpeed();
 	}
 	
 	//仮置きのタイプ変更
@@ -209,8 +215,8 @@ void CPlayerManager::Update()
 
 void CPlayerManager::Draw()
 {
-	m_pLeftPlayer->Draw(0 , RedType);
-	m_pRightPlayer->Draw(1 ,BlueType);
+	m_pLeftPlayer->Draw(0 , RedType,Player_Angle[Player_AngleFlag]);
+	m_pRightPlayer->Draw(1 ,BlueType,Player_Angle[Player_AngleFlag]);
 }
 
 DirectX::XMFLOAT4 CPlayerManager::GetPos()
@@ -325,6 +331,7 @@ void CPlayerManager::Reset()
     R_IsSideGround = false;
 }
 
+//リスポーン
 void CPlayerManager::CheckpointRespawn(float x, float y, float z)
 {
     const float PLAYER_DISTANCE = 2.0f;
@@ -340,6 +347,13 @@ void CPlayerManager::CheckpointRespawn(float x, float y, float z)
 
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, 0.0f);
     m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, 0.0f);
+}
+
+void CPlayerManager::SetSpeed(Speed* pSpeed)
+{
+    m_pSpeed = pSpeed;
+    m_pLeftPlayer->SetSpeed(pSpeed);
+    m_pRightPlayer->SetSpeed(pSpeed);
 }
 
 bool CPlayerManager::GetRightJump()
