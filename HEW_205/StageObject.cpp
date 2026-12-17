@@ -74,12 +74,13 @@ void CStageObject::Draw()
 
             //Â‚İ‚ª‚©‚Á‚½”wŒi‚É‚·‚ê‚Î‰œs‚«‚ªo‚Ä‚¢‚¢Š´‚¶‚É‚È‚é‚æ
             //dokowoizireto
-            /*
+            
             // ŠÂ‹«Œõ
-            material.ambient.x = 1.0f; // R
-            material.ambient.y = 1.0f; // G
-            material.ambient.z = 1.0f; // B
+            material.ambient.x = 3.0f; // R
+            material.ambient.y = 3.0f; // G
+            material.ambient.z = 3.0f; // B
 
+            /*
             // ŠgU”½ËŒõ
             material.diffuse.x = 0.6f; // R
             material.diffuse.y = 0.6f; // G
