@@ -35,6 +35,7 @@ private:
 	DirectX::XMFLOAT3 m_HitPos;	//ヒット時の振動の処理
 	bool m_isStandBounce;// 台に反射した瞬間の情報
 	DirectX::XMFLOAT3 m_standBounceVelocity;
+	float m_scale; // フルーツの描画倍率
 
 public:
 
@@ -111,4 +112,6 @@ public:
 
 	// 台への反射情報を取得
 	bool ConsumeStandBounce(DirectX::XMFLOAT3& velocity);
+	//フルーツの描写倍率を設定
+	void SetScale(float scale);
 };
