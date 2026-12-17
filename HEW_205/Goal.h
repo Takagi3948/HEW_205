@@ -19,6 +19,12 @@ private:
 	Camera* m_pCamera;
 	XAUDIO2_BUFFER* m_pSE;
 	IXAudio2SourceVoice* m_pSEVoice;
+	bool m_isAbsorbing;// フルーツの吸収状態
+	bool m_isFinished;// 吸収が完了したか
+	float m_absorbTime;// 吸収開始からの経過時間
+	float m_absorbDuration;// 吸収完了までの時間
+	DirectX::XMFLOAT3 m_startPos;// 吸収開始時のフルーツ座標
+	DirectX::XMFLOAT3 m_targetPos;// 吸収先の座標
 public:
 	Goal();
 	~Goal();
@@ -40,5 +46,16 @@ public:
 	{
 		m_pCamera = pCamera;
 	}
+	//吸収中か
+	bool IsAbsorbing()
+	{
+		return m_isAbsorbing;
+	}
+	//吸収完了したいか
+	bool IsFinished()
+	{
+		return m_isFinished;
+	}
+	
 
 };

@@ -42,6 +42,7 @@ CFruit::CFruit()
 	, m_HitPos(0.0f, 0.0f, 0.0f)
 	,m_isStandBounce(false)
 	,m_standBounceVelocity(0.0f,0.0f,0.0f)
+	, m_scale(3.0f)
 {
 	m_pModel = new Model();
 
@@ -220,10 +221,11 @@ void CFruit::Update()
 
 void CFruit::Draw()
 {
-
+	//フルーツが完全に縮小したら描写しない
+	if (m_scale <= 0.0f)return;
 	//変換行列の計算
 	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(
-		m_pos.x + m_HitPos.x, 
+		m_pos.x + m_HitPos.x,
 		m_pos.y + m_HitPos.y,
 		m_pos.z + m_HitPos.z
 	);
@@ -232,7 +234,7 @@ void CFruit::Draw()
 	DirectX::XMMATRIX Ry = DirectX::XMMatrixRotationY(m_rot.y);
 	DirectX::XMMATRIX Rz = DirectX::XMMatrixRotationZ(m_rot.z);
 	DirectX::XMMATRIX R = Rx * Ry * Rz;
-	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(3.0f, 3.0f, 3.0f);
+	DirectX::XMMATRIX S = DirectX::XMMatrixScaling(m_scale,m_scale,m_scale);
 	// 中心位置の補正
 	DirectX::XMMATRIX C = DirectX::XMMatrixTranslation(0.0f, -0.14f, 0.0f);
 	DirectX::XMMATRIX mat = C * S * R * T;
@@ -482,6 +484,14 @@ bool CFruit::ConsumeStandBounce(DirectX::XMFLOAT3& velocity)
 	m_isStandBounce = false;
 
 	return true;
+}
+
+void CFruit::SetScale(float scale)
+{
+	if (scale < 0.0f)scale = 0.0f;
+
+	m_scale = scale;
+
 }
 
 // チェックポイントへ移動

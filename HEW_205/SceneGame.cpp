@@ -199,9 +199,10 @@ void SceneGame::Update()
 	if (m_pFade->IsFadeIn() && !m_pFade->IsFinish())
 		m_pSpeed->AllStop();
 
-	//死亡ズーム中以外は果物のupdate
-	if(!UpdateDeathZoom())
+	// 死亡ズームとゴール吸収中はフルーツの通常更新を停止
+	if (!UpdateDeathZoom() && !m_pGoal->IsAbsorbing() && !m_pGoal->IsFinished())
 		m_pFruit->Update();
+
 
 	m_pFruit->ResetRespown();//こちらを先に呼び出し、地面接触をリセットする。
 
@@ -218,10 +219,14 @@ void SceneGame::Update()
 	L_IsHitGround();
 	R_IsHitSideGround();
 	L_IsHitSideGround();
-	FruitIsHitEnemy();
+	// ゴール吸収中・吸収完了後は障害物判定を停止
+	if (!m_pGoal->IsAbsorbing() && !m_pGoal->IsFinished())
+		FruitIsHitEnemy();
 	// プレイヤーとチェックポイントの接触判定
 	m_pCheckpoint->CheckPlayerCollision(m_pPlayerManager->GetPos());
-	FruitIsHitGround();
+	// ゴール吸収中・吸収完了後は地面判定を行わない
+	if (!m_pGoal->IsAbsorbing() && !m_pGoal->IsFinished())
+		FruitIsHitGround();
 
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 	m_pCamera->Update();
@@ -238,9 +243,6 @@ void SceneGame::Update()
 	m_pMinimap->Update();
 	m_pStageObjectManager->Update();
 
-
-	// START演出の更新
-	m_pGameStartUI->Update();
 }
 
 void SceneGame::Draw()

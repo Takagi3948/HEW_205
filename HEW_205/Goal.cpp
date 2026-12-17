@@ -14,6 +14,12 @@ Goal::Goal()
 	, m_pCamera(nullptr)
 	, m_pSE(nullptr)
 	, m_pSEVoice(nullptr)
+	, m_isAbsorbing(false)
+	, m_isFinished(false)
+	, m_absorbTime(0.0f)
+	, m_absorbDuration(3.0f)
+	, m_startPos(0.0f, 0.0f, 0.0f)
+	, m_targetPos(0.0f, 0.0f, 0.0f)
 {
 	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1], m_pos[2]);
 	m_box.size = DirectX::XMFLOAT3(0.5f, 8.0f, 0.5f);
@@ -48,7 +54,52 @@ Goal::~Goal()
 void Goal::Update(CFruit* fruit)
 {
 	m_time += 1.0f / FPS;
+	if (!fruit)return;//フルーツが存在しない場合
+	if (m_isFinished)return;//吸収完了後はフルーツ処理を行わない
 
+	// フルーツ吸収中
+	if (m_isAbsorbing)
+	{
+		//吸収の経過時間
+		m_absorbTime += 1.0f / FPS;
+		// ゴール接触後の停止時間
+		const float stopTime = 0.5f;
+		// 0.3秒間はフルーツを停止
+		if (m_absorbTime < stopTime)return;
+		// 停止時間を除いた吸収の進行割合
+		float t = (m_absorbTime - stopTime) / m_absorbDuration;
+		//0.0~1.0に制限
+		if (t > 1.0f)t = 1.0f;
+		if (t < 0.0f)t = 0.0f;
+		// SmoothStep
+		float smoothT = t * t * (3.0f - 2.0f * t);
+		//吸収開始位置
+		DirectX::XMVECTOR start = DirectX::XMLoadFloat3(&m_startPos);
+		//吸収先の位置
+		DirectX::XMVECTOR target = DirectX::XMLoadFloat3(&m_targetPos);
+		//開始位置から吸収の先へ補間
+		DirectX::XMVECTOR result = DirectX::XMVectorLerp(start,target,smoothT);
+		//補間結果を保存
+		DirectX::XMFLOAT3 pos;
+		DirectX::XMStoreFloat3(&pos, result);
+		//フルーツの座標を変更
+		fruit->SetPos(pos.x,pos.y,pos.z);
+		//移動しながら徐々に縮小
+		float scale = 3.0f * (1.0f - smoothT);
+		fruit->SetScale(scale);
+		//吸収完了
+		if (t >= 1.0f)
+		{
+			//吸収先に到達
+			fruit->SetPos(m_targetPos.x,m_targetPos.y,m_targetPos.z);
+			// フルーツを非表示
+			fruit->SetScale(0.0f);
+
+			m_isAbsorbing = false;
+			m_isFinished = true;
+		}
+		return;
+	}
 	// ゴールの当たり判定情報
 	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1] +2.0f, m_pos[2]);
 
@@ -67,7 +118,22 @@ void Goal::Update(CFruit* fruit)
 		m_pSEVoice->SetVolume(1.0f);
 
 		//m_pos[1] = 100.0f;
-		MessageBox(NULL, "ゴール！！！", "ゴール！！！", MB_OK);
+		//MessageBox(NULL, "ゴール！！！", "ゴール！！！", MB_OK);
+		// 吸収開始
+		m_isAbsorbing = true;
+
+		// 経過時間をリセット
+		m_absorbTime = 0.0f;
+
+		// 接触した瞬間のフルーツ位置
+		m_startPos = fruit->GetPos();
+
+		// 青いガラス部分の相対座標（仮）
+		m_targetPos = {
+			m_pos[0] + TexOffset.x - 0.5f,
+			m_pos[1] + TexOffset.y + 3.7f,
+			m_pos[2] + TexOffset.z
+		};
 	}
 }
 
