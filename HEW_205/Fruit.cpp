@@ -21,7 +21,7 @@ namespace
 }
 
 CFruit::CFruit()
-	:m_pos(0.0f, 6.0f, 0.0f)
+	:m_pos(0.0f, 12.0f, 0.0f)
 	, m_vel(0.0f, 0.0f, 0.0f)
 	, m_rot(0.0f, 0.0f, 0.0f)
 	, m_isRotating(false)
@@ -40,6 +40,8 @@ CFruit::CFruit()
 	, m_pSpeed(nullptr)
 	, m_HitTime(HIT_TIME)
 	, m_HitPos(0.0f, 0.0f, 0.0f)
+	,m_isStandBounce(false)
+	,m_standBounceVelocity(0.0f,0.0f,0.0f)
 {
 	m_pModel = new Model();
 
@@ -165,12 +167,15 @@ void CFruit::Update()
 					float bouncePower = CENTER_BOUNCE
 						+ (EDGE_BOUNCE - CENTER_BOUNCE) * t;
 
-					// ずっと加算されないように
-					if (length > 0.0001f)
-					{
-						m_vel.x = (reflectX / length) * BASE_BOUNCE_SPEED * bouncePower;
-						m_vel.y = (reflectY / length) * BASE_BOUNCE_SPEED * bouncePower;
-					}
+				// ずっと加算されないように
+				if (length > 0.0001f)
+				{
+					m_vel.x = (reflectX / length) * BASE_BOUNCE_SPEED * bouncePower;
+					m_vel.y = (reflectY / length) * BASE_BOUNCE_SPEED * bouncePower;
+					// 台に反射した瞬間の速度を保存
+					m_standBounceVelocity = m_vel;
+					m_isStandBounce = true;
+				}
 
 					// 台へのめり込み防止
 					m_pos.x = hitPos.x + n.x * PUSH_OUT;
@@ -467,6 +472,16 @@ bool CFruit::IsGameOver()
 		return true;
 	else
 		return false;
+}
+
+bool CFruit::ConsumeStandBounce(DirectX::XMFLOAT3& velocity)
+{
+	if (!m_isStandBounce)return false;
+
+	velocity = m_standBounceVelocity;
+	m_isStandBounce = false;
+
+	return true;
 }
 
 // チェックポイントへ移動

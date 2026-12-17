@@ -33,6 +33,8 @@ private:
 	Speed* m_pSpeed;		//画面の速さ
 	float m_HitTime;
 	DirectX::XMFLOAT3 m_HitPos;	//ヒット時の振動の処理
+	bool m_isStandBounce;// 台に反射した瞬間の情報
+	DirectX::XMFLOAT3 m_standBounceVelocity;
 
 public:
 
@@ -107,4 +109,6 @@ public:
 
 	bool IsGameOver();
 
+	// 台への反射情報を取得
+	bool ConsumeStandBounce(DirectX::XMFLOAT3& velocity);
 };

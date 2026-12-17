@@ -157,6 +157,7 @@
     <ClCompile Include="Fade.cpp" />
     <ClCompile Include="Flower.cpp" />
     <ClCompile Include="Fruit.cpp" />
+    <ClCompile Include="GameStartUI.cpp" />
     <ClCompile Include="Geometory.cpp" />
     <ClCompile Include="Goal.cpp" />
     <ClCompile Include="Grass.cpp" />
@@ -212,6 +213,7 @@
     <ClInclude Include="Fade.h" />
     <ClInclude Include="Flower.h" />
     <ClInclude Include="Fruit.h" />
+    <ClInclude Include="GameStartUI.h" />
     <ClInclude Include="Geometory.h" />
     <ClInclude Include="Goal.h" />
     <ClInclude Include="Grass.h" />

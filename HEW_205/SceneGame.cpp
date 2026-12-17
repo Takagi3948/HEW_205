@@ -29,6 +29,7 @@ SceneGame::SceneGame()
 	, m_isDeathStopStarted(false)
 	, m_isRespawnFadeIn(false)
 	, m_pFade(nullptr)
+	, m_pGameStartUI(nullptr)
 {
 	InitSound();
 
@@ -84,11 +85,17 @@ SceneGame::SceneGame()
 		//m_pBGMVoice = PlaySound(m_pBGM);
 		//m_pBGMVoice->SetVolume(0.05f);
 	}
-
+	m_pGameStartUI =new GameStartUI(m_pFruit,m_pPlayerManager,m_pCamera);
+	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 }
 
 SceneGame::~SceneGame()
 {
+	if (m_pGameStartUI)
+	{
+		delete m_pGameStartUI;
+		m_pGameStartUI = nullptr;
+	}
 	if (m_pBGMVoice)
 	{
 		m_pBGMVoice->Stop();
@@ -172,6 +179,17 @@ SceneGame::~SceneGame()
 
 void SceneGame::Update()
 {
+	// ゲーム開始待機
+	if (m_pGameStartUI->IsWaiting())
+	{
+		m_pGameStartUI->Update();
+		// Enterが押されるまでは通常更新を停止
+		// フルーツ中心のカメラ
+		m_pCamera->SetPos(m_pPlayerManager->GetPos());
+		m_pCamera->UpdateStartCamera(m_pFruit->GetPos());
+		return;
+	}
+	if (UpdateDeathZoom())return;// 死亡ズーム中は通常更新を停止
 	m_pSpeed->Update();
 
 	// フェード更新
@@ -207,18 +225,22 @@ void SceneGame::Update()
 
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 	m_pCamera->Update();
+	m_pCamera->UpdateStartCamera(m_pFruit->GetPos());// スタート演出中のカメラ切り替え
 
 	m_pStand->SetPos(m_pPlayerManager->GetPos());
 	m_pStand->Update();
 
 	//一旦風を消す
 	//m_pBreeze->Update();
-
+	m_pGameStartUI->Update();// START画像の位置更新
 
 	m_pCheckpoint->Update();
 	m_pMinimap->Update();
 	m_pStageObjectManager->Update();
 
+
+	// START演出の更新
+	m_pGameStartUI->Update();
 }
 
 void SceneGame::Draw()
@@ -229,7 +251,6 @@ void SceneGame::Draw()
 
 	//深度テストの有効化
 	SetDepthTest(DEPTH_ENABLE);
-
 
 	Geometory::SetView(m_pCamera->GetViewMatrix());
 	Geometory::SetProjection(m_pCamera->GetProjectionMatrix());
@@ -248,7 +269,9 @@ void SceneGame::Draw()
 
 	// 深度テストを無効化
 	SetDepthTest(DEPTH_DISABLE);
-	m_pMinimap->Draw();
+	m_pMinimap->Draw();// ミニマップ
+	m_pGameStartUI->Draw();// START演出
+	SetDepthTest(DEPTH_ENABLE);
 
 	// フェードは最後に描画する
 	m_pFade->Draw();
