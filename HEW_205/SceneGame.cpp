@@ -49,7 +49,7 @@ SceneGame::SceneGame()
 
 	m_pModel = new Model();
 
-	m_pPlayerManager = new CPlayerManager();
+	m_pPlayerManager = new CPlayerManager(m_pCamera);
 	m_pPlayerManager->SetSpeed(m_pSpeed);
 
 	m_pStand = new CStand();

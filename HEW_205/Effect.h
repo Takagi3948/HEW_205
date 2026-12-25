@@ -15,13 +15,16 @@ private:
 	//ì«Ç›çûÇﬁEffect
 	Effekseer::EffectRef m_effect;
 
+	Camera* m_pCamera;
+
 public:
 	CEffect();
 	~CEffect();
 
 	void LoadEffect(const char16_t* LoadPath, float size = 1.0f);
 	void PlayEffect(float x, float y, float z);
-	void Draw(Camera* camera);
+	void Draw();
+	void SetCamera(Camera* camera);
 
 
 };

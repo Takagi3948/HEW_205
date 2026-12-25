@@ -4,6 +4,7 @@ CEffect::CEffect()
 	:m_effect()
 	, m_efkMng()
 	, m_efkRenderer()
+	, m_pCamera(nullptr)
 {
 	// エフェクシア関連
 	m_efkMng = Effekseer::Manager::Create(8000);
@@ -45,7 +46,7 @@ CEffect::CEffect()
 
 CEffect::~CEffect()
 {
-
+	m_pCamera = nullptr;
 }
 
 void CEffect::LoadEffect(const char16_t* LoadPath, float size)
@@ -69,12 +70,17 @@ void CEffect::PlayEffect(float x, float y, float z)
 	m_efkMng->Play(m_effect, x, y, z);
 }
 
-void CEffect::Draw(Camera* camera)
+void CEffect::SetCamera(Camera* camera)
+{
+	m_pCamera = camera;
+}
+
+void CEffect::Draw()
 {
 	// Specify a position of view
 	// 視点位置を確定
-	DirectX::XMFLOAT3 camPos = camera->GetPos();
-	DirectX::XMFLOAT3 camLook = camera->GetLook();
+	DirectX::XMFLOAT3 camPos = m_pCamera->GetPos();
+	DirectX::XMFLOAT3 camLook = m_pCamera->GetLook();
 	::Effekseer::Vector3D viewerPosition =
 		::Effekseer::Vector3D(camPos.x, camPos.y, camPos.z);
 	::Effekseer::Vector3D lookPosition =
@@ -84,12 +90,12 @@ void CEffect::Draw(Camera* camera)
 	// 投影行列を設定
 	::Effekseer::Matrix44 projectionMatrix;
 	projectionMatrix.PerspectiveFovLH(
-		camera->GetFovy(), camera->GetAspect(), camera->GetNear(), camera->GetFar());
+		m_pCamera->GetFovy(), m_pCamera->GetAspect(), m_pCamera->GetNear(), m_pCamera->GetFar());
 
-	// Specify a camera matrix
+	// Specify a m_pCamera matrix
 	// カメラ行列を設定
-	::Effekseer::Matrix44 cameraMatrix;
-	cameraMatrix.LookAtLH(viewerPosition, lookPosition, ::Effekseer::Vector3D(0.0f, 1.0f, 0.0f));
+	::Effekseer::Matrix44 m_pCameraMatrix;
+	m_pCameraMatrix.LookAtLH(viewerPosition, lookPosition, ::Effekseer::Vector3D(0.0f, 1.0f, 0.0f));
 
 	// Set layer parameters
 	// レイヤーパラメータの設定
@@ -112,9 +118,9 @@ void CEffect::Draw(Camera* camera)
 	// 投影行列を設定
 	m_efkRenderer->SetProjectionMatrix(projectionMatrix);
 
-	// Specify a camera matrix
+	// Specify a m_pCamera matrix
 	// カメラ行列を設定
-	m_efkRenderer->SetCameraMatrix(cameraMatrix);
+	m_efkRenderer->SetCameraMatrix(m_pCameraMatrix);
 
 	// Begin to rendering effects
 	// エフェクトの描画開始処理を行う。

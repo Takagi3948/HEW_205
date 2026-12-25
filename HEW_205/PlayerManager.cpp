@@ -5,7 +5,7 @@
 #include "Defines.h"
 #include "Input.h"
 
-CPlayerManager::CPlayerManager()
+CPlayerManager::CPlayerManager(Camera* camera)
     :m_pLeftPlayer(new CPlayer())
     , m_pRightPlayer(new CPlayer())
     , Position{ 0.0f,0.0f,0.0f,0.0f }
@@ -28,7 +28,12 @@ CPlayerManager::CPlayerManager()
     , m_pSEVoice{ nullptr, nullptr }
     , m_isMoving(false)
     , m_pSpeed(nullptr)
+    , m_pEffect(nullptr)
 {
+    m_pEffect = new CEffect();
+    m_pEffect->SetCamera(camera);
+    m_pEffect->LoadEffect(u"Assets/Effect/Laser01.efkefc");
+
     m_pLeftPlayer->SetPos(L_Pos.x, L_Pos.y, L_Pos.z);
     m_pRightPlayer->SetPos(R_Pos.x, R_Pos.y, R_Pos.z);
 
@@ -212,12 +217,18 @@ void CPlayerManager::Update()
 	m_pLeftPlayer->Update(0, RedType);
 	m_pRightPlayer->Update(1, BlueType);
 
+    //エンターキーでエフェクト発動
+    if (IsKeyTrigger(VK_RETURN)) {
+        m_pEffect->PlayEffect(0.0f,0.0f,0.0f);
+    }
+
 }
 
 void CPlayerManager::Draw()
 {
 	m_pLeftPlayer->Draw(0 , RedType,Player_Angle[LeftPlayer_AngleFlag]);
 	m_pRightPlayer->Draw(1 ,BlueType,Player_Angle[RightPlayer_AngleFlag]);
+    m_pEffect->Draw();
 }
 
 DirectX::XMFLOAT4 CPlayerManager::GetPos()

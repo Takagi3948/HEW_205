@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "Sound.h"
 #include "Speed.h"
+#include "Effect.h"
 
 class CPlayerManager {
 private:
@@ -31,9 +32,10 @@ private:
 	bool RightPlayer_AngleFlag;
 	float Player_Angle[2];
 	Speed* m_pSpeed;
+	CEffect* m_pEffect;
 	
 public:
-	CPlayerManager();
+	CPlayerManager(Camera* camera);
 	~CPlayerManager();
 
 	//XVˆ—
