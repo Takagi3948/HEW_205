@@ -65,3 +65,23 @@ void Camera::SetPos(DirectX::XMFLOAT4 Pos)
 {
 	
 }
+
+float Camera::GetFovy()
+{
+	return m_fovy;
+}
+
+float Camera::GetAspect()
+{
+	return m_aspect;
+}
+
+float Camera::GetNear()
+{
+	return m_near;
+}
+
+float Camera::GetFar()
+{
+	return m_far;
+}

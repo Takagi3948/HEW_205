@@ -84,9 +84,9 @@ void CStageObject::Draw()
             // ŠÂ‹«Œõ
             
             if (!m_IsFOG) {
-                material.ambient.x = 3.0f; // R
-                material.ambient.y = 3.0f; // G
-                material.ambient.z = 3.0f; // B
+                material.ambient.x = 1.5f; // R
+                material.ambient.y = 1.5f; // G
+                material.ambient.z = 1.5f; // B
 
             }
             

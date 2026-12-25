@@ -43,6 +43,7 @@ CFruit::CFruit()
 	,m_isStandBounce(false)
 	,m_standBounceVelocity(0.0f,0.0f,0.0f)
 	, m_scale(3.0f)
+	, SE_cooltime(0)
 {
 	m_pModel = new Model();
 
@@ -182,11 +183,21 @@ void CFruit::Update()
 					m_pos.x = hitPos.x + n.x * PUSH_OUT;
 					m_pos.y = hitPos.y + n.y * PUSH_OUT - HIT_OFFSET_Y;
 
-					m_pSEVoice = PlaySound(m_pSE[0]);
-					m_pSEVoice->SetVolume(1.0f);
+					//10Fだけ効果音を鳴らさないようにする
+					if (SE_cooltime == 0)
+					{
+						m_pSEVoice = PlaySound(m_pSE[0]);
+						m_pSEVoice->SetVolume(1.0f);
+						SE_cooltime = 10;
+
+					}
+					
 				}
 			}
 		}
+
+		if (SE_cooltime != 0)
+			SE_cooltime--;
 
 		//当たり判定の計算
 		m_EnemyCollision.sphere.center = m_pos;

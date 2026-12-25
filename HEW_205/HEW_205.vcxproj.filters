@@ -267,6 +267,9 @@
     <ClCompile Include="Breeze.cpp">
       <Filter>ソース ファイル\Scene\Game\Gimmick</Filter>
     </ClCompile>
+    <ClCompile Include="Effect.cpp">
+      <Filter>ソース ファイル\System</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -424,6 +427,9 @@
     </ClInclude>
     <ClInclude Include="ResultUI.h">
       <Filter>ヘッダー ファイル\Scene\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect.h">
+      <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

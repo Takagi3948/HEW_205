@@ -29,4 +29,9 @@ public:
 
 	virtual void SetPos(DirectX::XMFLOAT4 Pos);
 
+	//エフェクト表示四銃士を連れてきたよ
+	float GetFovy();
+	float GetAspect();
+	float GetNear();
+	float GetFar();
 };
