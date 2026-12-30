@@ -4,6 +4,7 @@
 #include "Camera.h"
 #include "Model.h"
 #include "SceneGame.h"
+#include "SceneLoading.h"
 #include "SceneGameover.h"
 #include "SceneResult.h"
 #include "SceneSelect.h"
@@ -16,6 +17,7 @@ enum SCENE_LIST {
 	SCENE_TITLE,
 	SCENE_SELECT,
 	SCENE_GAME,
+	SCENE_LOADING,
 	SCENE_RESULT,
 	SCENE_GAMEOVER,
 	SCENE_MAX
@@ -30,7 +32,7 @@ void DrawSceneManager();
 
 //ÉVÅ[ÉìÇÃïœçX
 void ChangeScene(SCENE_LIST nextscene);
-
-
+void RequestSceneChange(SCENE_LIST nextScene);
+void RequestPreparedSceneChange(Scene* nextScene);
 
 
