@@ -32,65 +32,73 @@ SceneGame::SceneGame()
 	, m_pGameStartUI(nullptr)
 	, m_pResultUI(nullptr)
 	, m_isResultFade(false)
+	, m_loadStep(0)
+	, m_isLoadFinished(false)
 {
-	m_pFade = new DeathFade(); //死んだ時用フェード
-
-	m_pFade->SetFade(1.0f, true);
-
-	m_pSpeed = new Speed();
-
-	//ステージマネージャー（ここに面、ステージを入れる）
-	m_pStageManager = new CStageManager(2, 1);
-	m_pStageManager->SetSpeed(m_pSpeed);
-
-	//m_pCamera = new CameraDebug(); //継承されたDebugのクラスを入れる
-
-	m_pCamera = new MainCamera();
-
-	m_pModel = new Model();
-
-	m_pPlayerManager = new CPlayerManager();
-	m_pPlayerManager->SetSpeed(m_pSpeed);
-
-	m_pStand = new CStand();
-
-	m_pBackGround = new BackGround();
-
-	m_pFruit = new CFruit();
-	m_pFruit->SetCamera(m_pCamera);
-	m_pFruit->SetStand(m_pStand);
-	m_pFruit->SetSpeed(m_pSpeed);
-
-	m_pBreeze = new Breeze();
-	m_pBreeze->SetFruit(m_pFruit);
-
-	m_pCheckpoint = new Checkpoint();
-	m_pCheckpoint->SetPos(m_pStageManager->GetCheckPointPos());
-	m_pCheckpoint->SetSpeed(m_pSpeed);
-	m_pCheckpoint->SetCamera(m_pCamera);
-
-	m_pGoal = new Goal;
-	m_pGoal->SetPos(m_pStageManager->GetGoalPos());
-	m_pGoal->SetCamera(m_pCamera);
-	m_pGoal->SetSpeed(m_pSpeed);
-
-	//ステージオブジェクトマネージャー（ここに面、ステージを入れる）
-	m_pStageObjectManager = new CStageObjectManager(2, 1);
-	m_pStageObjectManager->SetCamera(m_pCamera);
-
-	m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
-
-	m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
-	if (m_pBGM != nullptr)
-	{
-		m_pBGMVoice = PlaySound(m_pBGM);
-		m_pBGMVoice->SetVolume(0.05f);
-	}
-	m_pResultUI = new ResultUI(m_pFruit, m_pPlayerManager, m_pCamera, m_pSpeed);
-	m_pGameStartUI = new GameStartUI(m_pFruit, m_pPlayerManager, m_pCamera);
-	m_pCamera->SetPos(m_pPlayerManager->GetPos());
+	//m_pFade = new DeathFade(); //死んだ時用フェード
+	//
+	//m_pFade->SetFade(1.0f, true);
+	//
+	//m_pSpeed = new Speed();
+	//
+	////ステージマネージャー（ここに面、ステージを入れる）
+	//m_pStageManager = new CStageManager(2, 1);
+	//m_pStageManager->SetSpeed(m_pSpeed);
+	//
+	////m_pCamera = new CameraDebug(); //継承されたDebugのクラスを入れる
+	//
+	//m_pCamera = new MainCamera();
+	//
+	//m_pModel = new Model();
+	//
+	//m_pPlayerManager = new CPlayerManager();
+	//m_pPlayerManager->SetSpeed(m_pSpeed);
+	//
+	//m_pStand = new CStand();
+	//
+	//m_pBackGround = new BackGround();
+	//
+	//m_pFruit = new CFruit();
+	//m_pFruit->SetCamera(m_pCamera);
+	//m_pFruit->SetStand(m_pStand);
+	//m_pFruit->SetSpeed(m_pSpeed);
+	//
+	//m_pBreeze = new Breeze();
+	//m_pBreeze->SetFruit(m_pFruit);
+	//
+	//m_pCheckpoint = new Checkpoint();
+	//m_pCheckpoint->SetPos(m_pStageManager->GetCheckPointPos());
+	//m_pCheckpoint->SetSpeed(m_pSpeed);
+	//m_pCheckpoint->SetCamera(m_pCamera);
+	//
+	//m_pGoal = new Goal;
+	//m_pGoal->SetPos(m_pStageManager->GetGoalPos());
+	//m_pGoal->SetCamera(m_pCamera);
+	//m_pGoal->SetSpeed(m_pSpeed);
+	//
+	////ステージオブジェクトマネージャー（ここに面、ステージを入れる）
+	//m_pStageObjectManager = new CStageObjectManager(2, 1);
+	//m_pStageObjectManager->SetCamera(m_pCamera);
+	//
+	//m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
+	//
+	//m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
+	//if (m_pBGM != nullptr)
+	//{
+	//	m_pBGMVoice = PlaySound(m_pBGM);
+	//	m_pBGMVoice->SetVolume(0.05f);
+	//}
+	//m_pResultUI = new ResultUI(m_pFruit, m_pPlayerManager, m_pCamera, m_pSpeed);
+	//m_pGameStartUI = new GameStartUI(m_pFruit, m_pPlayerManager, m_pCamera);
+	//m_pCamera->SetPos(m_pPlayerManager->GetPos());
 }
-
+// ロード画面を表示しながらゲームデータを
+// 読み込むため、ゲーム開始前の生成・読み込み・初期設定(new・Set・データ読み込みなど)
+// はLoadStep()に追加し分割しています
+// 新しくnewする場合LoadStep()のswitch文に生成処理を追加する
+//    ※既存のcaseに追加しても、新しいcaseを作ってもOK
+// 
+//例：case14　m_○○ = new ○○();
 SceneGame::~SceneGame()
 {
 	if (m_pGameStartUI)
@@ -181,6 +189,139 @@ SceneGame::~SceneGame()
 		m_pResultUI = nullptr;
 	}
 }
+void SceneGame::LoadStep()
+{
+	// 初期化が終わっている場合
+	if (m_isLoadFinished)return;
+
+	// 現在の初期化段階に応じて処理する
+	switch (m_loadStep)
+	{
+	case 0:
+		// 死亡時のフェード
+		m_pFade = new DeathFade();
+		m_pFade->SetFade(1.0f, true);
+
+		// ゲーム速度管理
+		m_pSpeed = new Speed();
+		break;
+
+	case 1:
+		// ステージデータの読み込み
+		m_pStageManager = new CStageManager(2, 1);
+		m_pStageManager->SetSpeed(m_pSpeed);
+		break;
+
+	case 2:
+		// カメラ
+		m_pCamera = new MainCamera();
+		// モデル
+		m_pModel = new Model();
+		break;
+
+	case 3:
+		// プレイヤー
+		m_pPlayerManager = new CPlayerManager();
+		m_pPlayerManager->SetSpeed(m_pSpeed);
+		break;
+
+	case 4:
+		// 台
+		m_pStand = new CStand();
+
+		// 背景
+		m_pBackGround = new BackGround();
+		break;
+
+	case 5:
+		// フルーツ
+		m_pFruit = new CFruit();
+
+		m_pFruit->SetCamera(m_pCamera);
+		m_pFruit->SetStand(m_pStand);
+		m_pFruit->SetSpeed(m_pSpeed);
+		break;
+
+	case 6:
+		// 風
+		m_pBreeze = new Breeze();
+		m_pBreeze->SetFruit(m_pFruit);
+		break;
+
+	case 7:
+		// チェックポイント
+		m_pCheckpoint = new Checkpoint();
+
+		m_pCheckpoint->SetPos(m_pStageManager->GetCheckPointPos());
+		m_pCheckpoint->SetSpeed(m_pSpeed);
+		m_pCheckpoint->SetCamera(m_pCamera);
+		break;
+
+	case 8:
+		// ゴール
+		m_pGoal = new Goal();
+
+		m_pGoal->SetPos(m_pStageManager->GetGoalPos());
+
+		m_pGoal->SetCamera(m_pCamera);
+		m_pGoal->SetSpeed(m_pSpeed);
+		break;
+
+	case 9:
+		// ステージ背景オブジェクト
+		m_pStageObjectManager = new CStageObjectManager(2, 1);
+
+		m_pStageObjectManager->SetCamera(m_pCamera);
+		break;
+
+	case 10:
+		// ミニマップ
+		m_pMinimap = new Minimap(m_pPlayerManager, m_pGoal);
+		break;
+
+	case 11:
+		// BGM
+		m_pBGM = LoadSound("Sound/BGM/sceneGame_BGM.mp3", true);
+
+		if (m_pBGM != nullptr)
+		{
+			m_pBGMVoice = PlaySound(m_pBGM);
+
+			if (m_pBGMVoice != nullptr)
+			{
+				m_pBGMVoice->SetVolume(0.05f);
+			}
+		}
+		break;
+
+	case 12:
+		// リザルト演出
+		m_pResultUI =
+			new ResultUI(m_pFruit, m_pPlayerManager, m_pCamera, m_pSpeed);
+		break;
+
+	case 13:
+		// START演出
+		m_pGameStartUI = new GameStartUI(m_pFruit, m_pPlayerManager, m_pCamera);
+
+		// 初期カメラ位置
+		m_pCamera->SetPos(m_pPlayerManager->GetPos());
+		break;
+
+	default:
+		// すべての初期化が完了
+		m_isLoadFinished = true;
+		return;
+	}
+
+	// 次の初期化段階へ
+	++m_loadStep;
+}
+
+bool SceneGame::IsLoadFinished() const
+{
+	return m_isLoadFinished;
+}
 
 void SceneGame::Update()
 {
@@ -201,7 +342,7 @@ void SceneGame::Update()
 		}
 		if (m_pFade->IsFinish())
 		{
-			ChangeScene(SCENE_GAME);
+			RequestSceneChange(SCENE_LOADING);
 		}
 		return;
 	}
@@ -728,6 +869,8 @@ void SceneGame::ReturnPoint()
 	}
 
 }
+
+
 
 
 

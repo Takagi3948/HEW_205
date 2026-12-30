@@ -45,6 +45,10 @@ public:
 	
 	//チェックポイント（もしくは初期位置）に戻す
 	void ReturnPoint();
+	// ゲームの初期化を1段階進める
+	void LoadStep();
+	// すべての初期化が完了したか
+	bool IsLoadFinished() const;
 
 private:
 	Goal* m_pGoal; //ゴールオブジェクト
@@ -70,7 +74,8 @@ private:
 	GameStartUI* m_pGameStartUI;
 	ResultUI* m_pResultUI;
 	bool m_isResultFade; //リザルト後のフェードの開始
-
+	int m_loadStep;// 現在の初期化段階
+	bool m_isLoadFinished;// 初期化完了フラグ
 };
 
 #endif // __SCENE_GAME_H__
