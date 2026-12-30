@@ -26,6 +26,7 @@ private:
 	float m_absorbDuration;// 吸収完了までの時間
 	DirectX::XMFLOAT3 m_startPos;// 吸収開始時のフルーツ座標
 	DirectX::XMFLOAT3 m_targetPos;// 吸収先の座標
+	bool m_IsGoal;
 	Speed* m_pSpeed;
 
 public:
@@ -58,11 +59,14 @@ public:
 	{
 		return m_isAbsorbing;
 	}
-	//吸収完了したいか
+	//吸収完了したか
 	bool IsFinished()
 	{
 		return m_isFinished;
 	}
-	
+	//ゴールに触れたか
+	bool IsGoal() {
+		return m_IsGoal;
+	}
 
 };

@@ -377,3 +377,13 @@ bool CPlayerManager::GetLeftJump()
 {
     return leftJump;
 }
+
+void CPlayerManager::StopSE()
+{
+    for (int i = 0; i < 2; i++)
+    {
+        if (m_pSEVoice[i] != nullptr)
+            m_pSEVoice[i]->SetVolume(0.0f);
+    }
+   
+}

@@ -270,6 +270,9 @@
     <ClCompile Include="Effect.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
+    <ClCompile Include="PauseUI.cpp">
+      <Filter>ソース ファイル\Scene\Game\UI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -430,6 +433,9 @@
     </ClInclude>
     <ClInclude Include="Effect.h">
       <Filter>ヘッダー ファイル\System</Filter>
+    </ClInclude>
+    <ClInclude Include="PauseUI.h">
+      <Filter>ヘッダー ファイル\Scene\Game\UI</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -69,4 +69,8 @@ public:
 	// ジャンプ状態を取得
 	bool GetRightJump();
 	bool GetLeftJump();
+
+
+	//SEのオフ
+	void StopSE();
 };

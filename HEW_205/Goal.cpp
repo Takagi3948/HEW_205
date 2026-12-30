@@ -21,6 +21,7 @@ Goal::Goal()
 	, m_startPos(0.0f, 0.0f, 0.0f)
 	, m_targetPos(0.0f, 0.0f, 0.0f)
 	, m_pSpeed(nullptr)
+	, m_IsGoal(false)
 {
 	m_box.center = DirectX::XMFLOAT3(m_pos[0], m_pos[1], m_pos[2]);
 	m_box.size = DirectX::XMFLOAT3(0.5f, 8.0f, 0.5f);
@@ -124,6 +125,9 @@ void Goal::Update(CFruit* fruit)
 
 		//m_pos[1] = 100.0f;
 		//MessageBox(NULL, "ゴール！！！", "ゴール！！！", MB_OK);
+		// ゴールフラグオン
+		m_IsGoal = true;
+
 		// 吸収開始
 		m_isAbsorbing = true;
 

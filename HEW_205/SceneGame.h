@@ -26,6 +26,7 @@
 #include "DeathFade.h"
 #include "GameStartUI.h"
 #include "ResultUI.h"
+#include "PauseUI.h"
 
 class SceneGame : public Scene
 {
@@ -63,6 +64,7 @@ private:
 	bool m_isDeathStopStarted; //デスストップ中の処理の停止フラグ
 	bool m_isRespawnFadeIn;  //復帰後のフェードイン中かチェック
 	Fade* m_pFade;
+	PauseUI* m_pPauseUI;
 
 	XAUDIO2_BUFFER* m_pBGM;	
 	IXAudio2SourceVoice* m_pBGMVoice;

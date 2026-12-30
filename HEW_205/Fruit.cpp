@@ -17,6 +17,7 @@ namespace
 	const float CENTER_BOUNCE = 1.0f; // 中央の強さ
 	const float EDGE_BOUNCE = 0.5f; // 端の強さ
 	const float HIT_TIME = 10.0f;	//ヒットストップ中の時間停止
+	const int INVINCIBLE_TIME = 60; // 無敵時間（1秒）
 
 }
 
@@ -44,6 +45,7 @@ CFruit::CFruit()
 	,m_standBounceVelocity(0.0f,0.0f,0.0f)
 	, m_scale(3.0f)
 	, SE_cooltime(0)
+	, m_InvincibleTime(0) // 無敵時間
 {
 	m_pModel = new Model();
 
@@ -83,6 +85,12 @@ CFruit::~CFruit()
 void CFruit::Update()
 {
 	if (m_pos.y <= OUT_Y) return;//画面外に落ちた物は何もしない
+
+	// 無敵時間のカウントダウン
+	if (m_InvincibleTime > 0 && !m_pSpeed->IsHitStop())
+	{
+		m_InvincibleTime--;
+	}
 
 	//ヒットストップ中なら振動する処理
 	if (m_pSpeed->IsHitStop())
@@ -234,6 +242,16 @@ void CFruit::Draw()
 {
 	//フルーツが完全に縮小したら描写しない
 	if (m_scale <= 0.0f)return;
+
+	// 無敵時間中は5フレームごとに点滅
+	if (m_InvincibleTime > 0)
+	{
+		if ((m_InvincibleTime / 5) % 2 == 1)
+		{
+			return;
+		}
+	}
+
 	//変換行列の計算
 	DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(
 		m_pos.x + m_HitPos.x,
@@ -401,17 +419,63 @@ bool CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 	// Enemyから離れる方向なら反射しない
 	if (dot >= 0.0f) return false;
 
-	m_vel.x = inVel.x - 2.0f * dot * nx;
-	m_vel.y = inVel.y - 2.0f * dot * ny;
+	// 跳ね返る角度
+	float angle = DirectX::XMConvertToRadians(75.0f);
+
+	// 衝突直前の速度の大きさを取得
+	float speed = sqrtf(inVel.x * inVel.x + inVel.y * inVel.y);
+
+	// 跳ね返る左右の方向
+	float direction = 1.0f;
+
+	// 障害物の中心より左側なら左に跳ね返る
+	if (m_pos.x < enemyBox.box.center.x)
+	{
+		direction = -1.0f;
+	}
+
+	// 指定した角度で斜め上に跳ね返る
+	m_vel.x = cosf(angle) * speed * direction;
+	m_vel.y = sinf(angle) * speed;
 
 	// めり込み防止
-	m_pos.x = closestX + nx * (radius + PUSH_OUT);
-	m_pos.y = closestY + ny * (radius + PUSH_OUT);
+	float offset = radius + PUSH_OUT;
+
+	// 横または下から衝突した場合
+	if (ny <= 0.0f)
+	{
+		if (direction < 0.0f)
+		{
+			m_pos.x = minX - offset;
+		}
+		else
+		{
+			m_pos.x = maxX + offset;
+		}
+	}
+	// 上から衝突した場合
+	else
+	{
+		m_pos.x = closestX + nx * offset;
+		m_pos.y = maxY + ny * offset;
+	}
+
+
+	// 無敵時間中ならダメージ処理を行わない
+	if (m_InvincibleTime > 0)
+	{
+		return false;
+	}
+
+	// 無敵時間の開始
+	m_InvincibleTime = INVINCIBLE_TIME;
 
 	// 障害物に衝突したことを記録
 	m_isEnemyHit = true;
+
 	// Enemyから離れる方向なら反射しない
 	if (dot >= 0.0f) return false;
+
 	// 障害物に当たった回数を減らす
 	if (m_hitCount > 0)
 	{
@@ -431,10 +495,9 @@ bool CFruit::OnEnemyCollision(Collision::Result collision,Collision::Info enemyB
 		//死んだらtrue
 		return true;
 	}
+
 	m_pSEVoice = PlaySound(m_pSE[1]);
 	m_pSEVoice->SetVolume(1.0f);
-
-
 	m_HitTime = HIT_TIME;
 	m_HitPos = { 0.0f, 0.0f, 0.0f };
 

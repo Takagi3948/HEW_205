@@ -36,8 +36,8 @@ private:
 	bool m_isStandBounce;// 台に反射した瞬間の情報
 	DirectX::XMFLOAT3 m_standBounceVelocity;
 	float m_scale; // フルーツの描画倍率
-	DirectX::XMFLOAT3 m_Oldpos;		//1F前の座標
 	int SE_cooltime;
+	int m_InvincibleTime; // 無敵時間
 
 public:
 

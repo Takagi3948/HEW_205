@@ -32,6 +32,7 @@ SceneGame::SceneGame()
 	, m_pGameStartUI(nullptr)
 	, m_pResultUI(nullptr)
 	, m_isResultFade(false)
+	, m_pPauseUI(nullptr)
 {
 	m_pFade = new DeathFade(); //死んだ時用フェード
 
@@ -88,6 +89,8 @@ SceneGame::SceneGame()
 	}
 	m_pResultUI = new ResultUI(m_pFruit, m_pPlayerManager, m_pCamera, m_pSpeed);
 	m_pGameStartUI = new GameStartUI(m_pFruit, m_pPlayerManager, m_pCamera);
+	m_pPauseUI = new PauseUI(m_pCamera, m_pSpeed);
+
 	m_pCamera->SetPos(m_pPlayerManager->GetPos());
 }
 
@@ -180,6 +183,11 @@ SceneGame::~SceneGame()
 		delete m_pResultUI;
 		m_pResultUI = nullptr;
 	}
+	if (m_pPauseUI)
+	{
+		delete m_pPauseUI;
+		m_pPauseUI = nullptr;
+	}
 }
 
 void SceneGame::Update()
@@ -216,6 +224,27 @@ void SceneGame::Update()
 		m_pCamera->UpdateStartCamera(m_pFruit->GetPos());
 		return;
 	}
+
+	//ゴール中じゃないときにPキーでポーズ画面の表示
+	if (!m_pGoal->IsGoal() && !m_pPauseUI->IsPause() && IsKeyTrigger('P'))
+	{
+		m_pPauseUI->StartPause();
+		m_pBGMVoice->Stop(0);
+		m_pPlayerManager->StopSE();
+	}
+
+	//pause中にポーズのUpdateを行う＋処理の停止
+	if (m_pPauseUI->IsPause())
+	{
+		m_pPauseUI->Update();
+		//ポーズ解除されたならBGMの再開
+		if (!m_pPauseUI->IsPause())
+		{
+			m_pBGMVoice->Start(0);
+		}
+		return;
+	}
+
 
 	m_pSpeed->Update();
 
@@ -307,6 +336,9 @@ void SceneGame::Draw()
 	//吸収が終わってから表示
 	if (m_pGoal->IsFinished())
 		m_pResultUI->Draw();
+
+	if (m_pPauseUI->IsPause())
+		m_pPauseUI->Draw();
 
 	SetDepthTest(DEPTH_ENABLE);
 

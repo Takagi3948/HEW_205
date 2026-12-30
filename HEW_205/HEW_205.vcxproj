@@ -177,6 +177,7 @@
     <ClCompile Include="Model_check.cpp" />
     <ClCompile Include="Model_get.cpp" />
     <ClCompile Include="Model_morph.cpp" />
+    <ClCompile Include="PauseUI.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerManager.cpp" />
     <ClCompile Include="ResultUI.cpp" />
@@ -231,6 +232,7 @@
     <ClInclude Include="MeshBuffer.h" />
     <ClInclude Include="Minimap.h" />
     <ClInclude Include="Model.h" />
+    <ClInclude Include="PauseUI.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerManager.h" />
     <ClInclude Include="ResultUI.h" />
